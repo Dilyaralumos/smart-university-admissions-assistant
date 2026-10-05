@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SDU University — Поступление</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Notifications -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="notifications">
+                {% for category, message in messages %}
+                    <div class="notification {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <span>SDU</span>
+
+            <div>
+                <strong>SDU</strong>
+                <small>University</small>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/home" class="active">
+                Главная
+            </a>
+
+            <a href="/programs">
+                Программы
+            </a>
+
+        </nav>
+
+
+        <a href="/" class="logout-button">
+            Выйти
+        </a>
+
+    </header>
+
+
+    <!-- Hero -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <p class="hero-label">
+                    SDU UNIVERSITY ADMISSION 
+                </p>
+
+                <h1>
+                    Твоё будущее
+                    <span>начинается здесь.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Ознакомьтесь с образовательными программами
+                    SDU University и найдите направление,
+                    которое соответствует вашим интересам и целям.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/programs" class="primary-button">
+                        Посмотреть программы →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="gold-symbol">
+                    ✦
+                </div>
+
+                <p>
+                    SDU UNIVERSITY
+                </p>
+
+                <h2>
+                    Учись.
+                    Развивайся.
+                    Достигай.
+                </h2>
+
+                <div class="gold-line"></div>
+
+                <span>
+                    Открой новые возможности
+                    и сделай первый шаг
+                    к своему будущему.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- About -->
+
+        <section class="about-section">
+
+            <div class="about-title">
+
+                <p class="section-label">
+                    ОБ SDU
+                </p>
+
+                <h2>
+                    Построй своё
+                    будущее вместе с SDU.
+                </h2>
+
+            </div>
+
+
+            <div class="about-text">
+
+                <p>
+                    SDU University предлагает современную
+                    образовательную среду и широкий выбор
+                    образовательных программ для студентов,
+                    которые хотят развивать свои знания и навыки.
+                </p>
+
+                <p>
+                    Изучите доступные программы и найдите
+                    направление, которое подходит именно вам.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Programs preview -->
+
+<!-- Programs preview -->
+
+<section class="program-preview">
+
+    <div class="program-search">
+
+        <p class="section-label">
+            ОБРАЗОВАТЕЛЬНЫЕ ПРОГРАММЫ
+        </p>
+
+        <h2>
+            Найдите свою программу.
+        </h2>
+
+        <div class="search-container">
+
+            <div class="search-form">
+
+                <input
+                    type="text"
+                    id="programSearch"
+                    placeholder="Введите название или код программы..."
+                    autocomplete="off"
+                >
+
+                <button type="button">
+                    Поиск
+                </button>
+
+            </div>
+
+            <div id="searchResults" class="search-dropdown"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 SDU University
+        </p>
+
+        <p>
+            Система поступления
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
