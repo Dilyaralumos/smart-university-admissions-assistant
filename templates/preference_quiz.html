@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SDU Preference Quiz</title>
+
+    <!-- Main project styles -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <!-- Quiz-specific styles -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='preference_quiz.css') }}"
+    >
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <span>
+            SDU
+        </span>
+
+        <div>
+
+            <strong>
+                Smart University
+            </strong>
+
+            <small>
+                Admissions Assistant
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="{{ url_for('home_page') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('programs') }}">
+            Programs
+        </a>
+
+        <a
+            href="{{ url_for('preference_quiz') }}"
+            class="active"
+        >
+            Preference Quiz
+        </a>
+
+    </nav>
+
+
+    <div class="auth-buttons">
+
+        <a
+            href="{{ url_for('login') }}"
+            class="login-link"
+        >
+            Log in
+        </a>
+
+        <a
+            href="{{ url_for('signup') }}"
+            class="signup-button"
+        >
+            Sign up
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     QUIZ PAGE
+========================= -->
+
+<main class="quiz-page">
+
+
+    <!-- HEADER -->
+
+    <section class="quiz-header">
+
+        <p class="section-label">
+            PROGRAM PREFERENCE
+        </p>
+
+
+        <h1>
+            Find the SDU program
+            <span>
+                that fits you.
+            </span>
+        </h1>
+
+
+        <p>
+            Answer a few questions about your interests,
+            favorite subjects and future plans.
+            Your answers will help us understand which
+            SDU programs may suit you best.
+        </p>
+
+    </section>
+
+
+
+    <!-- PROGRESS -->
+
+    <section class="quiz-progress">
+
+        <div class="progress-info">
+
+            <span>
+                Preference Quiz
+            </span>
+
+            <span id="progressText">
+                0 of 5 completed
+            </span>
+
+        </div>
+
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                id="progressFill"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FORM
+    ========================= -->
+
+    <form
+        class="quiz-form"
+        id="preferenceQuizForm"
+    >
+
+
+
+        <!-- QUESTION 1 -->
+
+        <section class="quiz-question">
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    01
+                </span>
+
+
+                <div>
+
+                    <p class="question-label">
+                        YOUR INTERESTS
+                    </p>
+
+                    <h2>
+                        What are you most interested in?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="quiz-options">
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="interest_area"
+                        value="Technology and IT"
+                    >
+
+                    <span>
+                        Technology & IT
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="interest_area"
+                        value="Mathematics and Data"
+                    >
+
+                    <span>
+                        Mathematics & Data
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="interest_area"
+                        value="Business and Finance"
+                    >
+
+                    <span>
+                        Business & Finance
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="interest_area"
+                        value="Law and International Relations"
+                    >
+
+                    <span>
+                        Law & International Relations
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="interest_area"
+                        value="Education and Psychology"
+                    >
+
+                    <span>
+                        Education & Psychology
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="interest_area"
+                        value="Languages and Communication"
+                    >
+
+                    <span>
+                        Languages & Communication
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="interest_area"
+                        value="Science"
+                    >
+
+                    <span>
+                        Science
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="interest_area"
+                        value="Media and Journalism"
+                    >
+
+                    <span>
+                        Media & Journalism
+                    </span>
+
+                </label>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- QUESTION 2 -->
+
+        <section class="quiz-question">
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    02
+                </span>
+
+
+                <div>
+
+                    <p class="question-label">
+                        SUBJECTS
+                    </p>
+
+                    <h2>
+                        Which subjects do you enjoy most?
+                    </h2>
+
+                    <p class="question-hint">
+                        Select up to 3 subjects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quiz-options">
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="Mathematics"
+                    >
+
+                    <span>
+                        Mathematics
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="Informatics"
+                    >
+
+                    <span>
+                        Informatics
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="Physics"
+                    >
+
+                    <span>
+                        Physics
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="Biology"
+                    >
+
+                    <span>
+                        Biology
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="Chemistry"
+                    >
+
+                    <span>
+                        Chemistry
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="Geography"
+                    >
+
+                    <span>
+                        Geography
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="English"
+                    >
+
+                    <span>
+                        English
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="History"
+                    >
+
+                    <span>
+                        History
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="Languages and Literature"
+                    >
+
+                    <span>
+                        Languages & Literature
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="checkbox"
+                        name="favorite_subjects"
+                        value="Economics and Business"
+                    >
+
+                    <span>
+                        Economics & Business
+                    </span>
+
+                </label>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- QUESTION 3 -->
+
+        <section class="quiz-question">
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    03
+                </span>
+
+
+                <div>
+
+                    <p class="question-label">
+                        ACTIVITIES
+                    </p>
+
+                    <h2>
+                        What type of activity sounds most interesting to you?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="quiz-options">
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Programming"
+                    >
+
+                    <span>
+                        Programming & building applications
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Data Analysis"
+                    >
+
+                    <span>
+                        Working with data & numbers
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Creative Work"
+                    >
+
+                    <span>
+                        Creating & designing
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Working with People"
+                    >
+
+                    <span>
+                        Working with people
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Teaching"
+                    >
+
+                    <span>
+                        Teaching & explaining
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Business"
+                    >
+
+                    <span>
+                        Business & entrepreneurship
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Writing"
+                    >
+
+                    <span>
+                        Writing & communication
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Law"
+                    >
+
+                    <span>
+                        Law & social issues
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="preferred_activity"
+                        value="Research"
+                    >
+
+                    <span>
+                        Scientific research
+                    </span>
+
+                </label>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- QUESTION 4 -->
+
+        <section class="quiz-question">
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    04
+                </span>
+
+
+                <div>
+
+                    <p class="question-label">
+                        YOUR FUTURE
+                    </p>
+
+                    <h2>
+                        What is most important to you in your future career?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="quiz-options">
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="career_priority"
+                        value="Career Opportunities"
+                    >
+
+                    <span>
+                        Strong career opportunities
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="career_priority"
+                        value="Technology"
+                    >
+
+                    <span>
+                        Working in technology
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="career_priority"
+                        value="Creativity"
+                    >
+
+                    <span>
+                        Creativity
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="career_priority"
+                        value="Helping People"
+                    >
+
+                    <span>
+                        Helping people
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="career_priority"
+                        value="International Career"
+                    >
+
+                    <span>
+                        International career
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="career_priority"
+                        value="Leadership"
+                    >
+
+                    <span>
+                        Business & leadership
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="career_priority"
+                        value="Research"
+                    >
+
+                    <span>
+                        Research & analytics
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="career_priority"
+                        value="Teaching"
+                    >
+
+                    <span>
+                        Teaching
+                    </span>
+
+                </label>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- QUESTION 5 -->
+
+        <section class="quiz-question">
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    05
+                </span>
+
+
+                <div>
+
+                    <p class="question-label">
+                        FINANCING
+                    </p>
+
+                    <h2>
+                        How do you plan to finance your studies?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="quiz-options">
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="financing_plan"
+                        value="grant"
+                    >
+
+                    <span>
+                        State grant
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="financing_plan"
+                        value="scholarship"
+                    >
+
+                    <span>
+                        SDU scholarship
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="financing_plan"
+                        value="both"
+                    >
+
+                    <span>
+                        Grant or paid tuition
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="financing_plan"
+                        value="paid"
+                    >
+
+                    <span>
+                        Paid tuition
+                    </span>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="financing_plan"
+                        value="not_sure"
+                    >
+
+                    <span>
+                        I'm not sure yet
+                    </span>
+
+                </label>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CONDITIONAL BUDGET -->
+
+        <section
+            class="quiz-question hidden"
+            id="budgetQuestion"
+        >
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    06
+                </span>
+
+
+                <div>
+
+                    <p class="question-label">
+                        TUITION
+                    </p>
+
+                    <h2>
+                        What is your approximate yearly tuition budget?
+                    </h2>
+
+                    <p class="question-hint">
+                        This question is only shown if you are considering paid tuition.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="budget-question">
+
+                <div class="budget-input">
+
+                    <input
+                        type="number"
+                        id="budget"
+                        name="budget"
+                        min="0"
+                        placeholder="2000000"
+                    >
+
+                    <span>
+                        ₸ / year
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SUBMIT -->
+
+        <section class="quiz-submit">
+
+            <div>
+
+                <p class="section-label">
+                    READY?
+                </p>
+
+                <h2>
+                    Discover your SDU match.
+                </h2>
+
+            </div>
+
+
+            <button type="submit">
+
+                Complete Quiz
+
+            </button>
+
+        </section>
+
+
+    </form>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <span>
+        Smart University Admissions Assistant
+    </span>
+
+    <span>
+        SDU University
+    </span>
+
+</footer>
+
+
+
+<script
+    src="{{ url_for('static', filename='preference_quiz.js') }}"
+></script>
+
+
+</body>
+
+</html>

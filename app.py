@@ -129,6 +129,10 @@ def home_page():
 def programs():
     return render_template("programs.html")
 
+@app.route("/preference-quiz")
+def preference_quiz():
+    return render_template("preference_quiz.html")
+
 
 @app.route("/search")
 def search_programs():
