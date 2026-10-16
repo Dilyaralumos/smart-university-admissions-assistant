@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
@@ -9,21 +9,20 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>SDU Preference Quiz</title>
+    <title>Тест предпочтений — SDU</title>
 
-    <!-- Main project styles -->
+    <!-- Основные стили проекта -->
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
     >
 
-    <!-- Quiz-specific styles -->
+    <!-- Стили теста -->
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='preference_quiz.css') }}"
     >
 </head>
-
 
 <body>
 
@@ -41,15 +40,8 @@
         </span>
 
         <div>
-
-            <strong>
-                Smart University
-            </strong>
-
-            <small>
-                Admissions Assistant
-            </small>
-
+            <strong>SDU</strong>
+            <small>University</small>
         </div>
 
     </div>
@@ -58,37 +50,38 @@
     <nav>
 
         <a href="{{ url_for('home_page') }}">
-            Home
+            Главная
         </a>
 
         <a href="{{ url_for('programs') }}">
-            Programs
+            Программы
         </a>
 
         <a
             href="{{ url_for('preference_quiz') }}"
             class="active"
         >
-            Preference Quiz
+            Тест предпочтений
         </a>
 
     </nav>
 
 
-    <div class="auth-buttons">
+    <div class="user-menu">
+
+        {% if session.get("username") %}
+
+            <span class="navbar-user">
+                {{ session.get("username") }}
+            </span>
+
+        {% endif %}
 
         <a
-            href="{{ url_for('login') }}"
-            class="login-link"
+            href="{{ url_for('logout') }}"
+            class="logout-button"
         >
-            Log in
-        </a>
-
-        <a
-            href="{{ url_for('signup') }}"
-            class="signup-button"
-        >
-            Sign up
+            Выйти
         </a>
 
     </div>
@@ -109,23 +102,20 @@
     <section class="quiz-header">
 
         <p class="section-label">
-            PROGRAM PREFERENCE
+            ПОДБОР ПРОГРАММЫ
         </p>
-
-
         <h1>
-            Find the SDU program
+            Найдите программу SDU,
             <span>
-                that fits you.
+                которая подходит именно вам.
             </span>
         </h1>
 
-
         <p>
-            Answer a few questions about your interests,
-            favorite subjects and future plans.
-            Your answers will help us understand which
-            SDU programs may suit you best.
+            Ответьте на несколько вопросов о ваших интересах,
+            любимых предметах и планах на будущее.
+            На основе ответов система подберёт образовательные
+            программы SDU, которые могут вам подойти.
         </p>
 
     </section>
@@ -139,11 +129,11 @@
         <div class="progress-info">
 
             <span>
-                Preference Quiz
+                Тест предпочтений
             </span>
 
             <span id="progressText">
-                0 of 5 completed
+                Выполнено 0 из 5
             </span>
 
         </div>
@@ -164,16 +154,19 @@
 
     <!-- =========================
          FORM
-    ========================= -->
+    ========================== -->
 
     <form
         class="quiz-form"
         id="preferenceQuizForm"
+        method="POST"
+        action="{{ url_for('preference_quiz') }}"
     >
 
 
-
-        <!-- QUESTION 1 -->
+        <!-- =========================
+             QUESTION 1
+        ========================== -->
 
         <section class="quiz-question">
 
@@ -183,15 +176,14 @@
                     01
                 </span>
 
-
                 <div>
 
                     <p class="question-label">
-                        YOUR INTERESTS
+                        ВАШИ ИНТЕРЕСЫ
                     </p>
 
                     <h2>
-                        What are you most interested in?
+                        Какая область вас интересует больше всего?
                     </h2>
 
                 </div>
@@ -211,7 +203,7 @@
                     >
 
                     <span>
-                        Technology & IT
+                        Технологии и IT
                     </span>
 
                 </label>
@@ -226,7 +218,7 @@
                     >
 
                     <span>
-                        Mathematics & Data
+                        Математика и данные
                     </span>
 
                 </label>
@@ -241,7 +233,7 @@
                     >
 
                     <span>
-                        Business & Finance
+                        Бизнес и финансы
                     </span>
 
                 </label>
@@ -256,7 +248,7 @@
                     >
 
                     <span>
-                        Law & International Relations
+                        Право и международные отношения
                     </span>
 
                 </label>
@@ -271,7 +263,7 @@
                     >
 
                     <span>
-                        Education & Psychology
+                        Образование и психология
                     </span>
 
                 </label>
@@ -286,7 +278,7 @@
                     >
 
                     <span>
-                        Languages & Communication
+                        Языки и коммуникации
                     </span>
 
                 </label>
@@ -301,7 +293,7 @@
                     >
 
                     <span>
-                        Science
+                        Наука
                     </span>
 
                 </label>
@@ -316,7 +308,7 @@
                     >
 
                     <span>
-                        Media & Journalism
+                        Медиа и журналистика
                     </span>
 
                 </label>
@@ -328,7 +320,9 @@
 
 
 
-        <!-- QUESTION 2 -->
+        <!-- =========================
+             QUESTION 2
+        ========================== -->
 
         <section class="quiz-question">
 
@@ -338,19 +332,18 @@
                     02
                 </span>
 
-
                 <div>
 
                     <p class="question-label">
-                        SUBJECTS
+                        ПРЕДМЕТЫ
                     </p>
 
                     <h2>
-                        Which subjects do you enjoy most?
+                        Какие предметы вам нравятся больше всего?
                     </h2>
 
                     <p class="question-hint">
-                        Select up to 3 subjects.
+                        Выберите до 3 предметов.
                     </p>
 
                 </div>
@@ -370,7 +363,7 @@
                     >
 
                     <span>
-                        Mathematics
+                        Математика
                     </span>
 
                 </label>
@@ -385,7 +378,7 @@
                     >
 
                     <span>
-                        Informatics
+                        Информатика
                     </span>
 
                 </label>
@@ -400,7 +393,7 @@
                     >
 
                     <span>
-                        Physics
+                        Физика
                     </span>
 
                 </label>
@@ -415,7 +408,7 @@
                     >
 
                     <span>
-                        Biology
+                        Биология
                     </span>
 
                 </label>
@@ -430,7 +423,7 @@
                     >
 
                     <span>
-                        Chemistry
+                        Химия
                     </span>
 
                 </label>
@@ -445,7 +438,7 @@
                     >
 
                     <span>
-                        Geography
+                        География
                     </span>
 
                 </label>
@@ -460,7 +453,7 @@
                     >
 
                     <span>
-                        English
+                        Английский язык
                     </span>
 
                 </label>
@@ -475,7 +468,7 @@
                     >
 
                     <span>
-                        History
+                        История
                     </span>
 
                 </label>
@@ -490,7 +483,7 @@
                     >
 
                     <span>
-                        Languages & Literature
+                        Языки и литература
                     </span>
 
                 </label>
@@ -505,7 +498,7 @@
                     >
 
                     <span>
-                        Economics & Business
+                        Экономика и бизнес
                     </span>
 
                 </label>
@@ -517,7 +510,9 @@
 
 
 
-        <!-- QUESTION 3 -->
+        <!-- =========================
+             QUESTION 3
+        ========================== -->
 
         <section class="quiz-question">
 
@@ -527,15 +522,14 @@
                     03
                 </span>
 
-
                 <div>
 
                     <p class="question-label">
-                        ACTIVITIES
+                        ДЕЯТЕЛЬНОСТЬ
                     </p>
 
                     <h2>
-                        What type of activity sounds most interesting to you?
+                        Какая деятельность вам наиболее интересна?
                     </h2>
 
                 </div>
@@ -555,7 +549,7 @@
                     >
 
                     <span>
-                        Programming & building applications
+                        Программирование и разработка приложений
                     </span>
 
                 </label>
@@ -570,7 +564,7 @@
                     >
 
                     <span>
-                        Working with data & numbers
+                        Работа с данными и числами
                     </span>
 
                 </label>
@@ -585,7 +579,7 @@
                     >
 
                     <span>
-                        Creating & designing
+                        Творчество и дизайн
                     </span>
 
                 </label>
@@ -600,7 +594,7 @@
                     >
 
                     <span>
-                        Working with people
+                        Работа с людьми
                     </span>
 
                 </label>
@@ -615,7 +609,7 @@
                     >
 
                     <span>
-                        Teaching & explaining
+                        Обучение и объяснение
                     </span>
 
                 </label>
@@ -630,7 +624,7 @@
                     >
 
                     <span>
-                        Business & entrepreneurship
+                        Бизнес и предпринимательство
                     </span>
 
                 </label>
@@ -645,7 +639,7 @@
                     >
 
                     <span>
-                        Writing & communication
+                        Тексты и коммуникации
                     </span>
 
                 </label>
@@ -660,7 +654,7 @@
                     >
 
                     <span>
-                        Law & social issues
+                        Право и общественные вопросы
                     </span>
 
                 </label>
@@ -675,7 +669,7 @@
                     >
 
                     <span>
-                        Scientific research
+                        Научные исследования
                     </span>
 
                 </label>
@@ -687,7 +681,9 @@
 
 
 
-        <!-- QUESTION 4 -->
+        <!-- =========================
+             QUESTION 4
+        ========================== -->
 
         <section class="quiz-question">
 
@@ -697,15 +693,14 @@
                     04
                 </span>
 
-
                 <div>
 
                     <p class="question-label">
-                        YOUR FUTURE
+                        ВАШЕ БУДУЩЕЕ
                     </p>
 
                     <h2>
-                        What is most important to you in your future career?
+                        Что для вас важнее всего в будущей карьере?
                     </h2>
 
                 </div>
@@ -725,7 +720,7 @@
                     >
 
                     <span>
-                        Strong career opportunities
+                        Хорошие карьерные возможности
                     </span>
 
                 </label>
@@ -740,7 +735,7 @@
                     >
 
                     <span>
-                        Working in technology
+                        Работа в сфере технологий
                     </span>
 
                 </label>
@@ -755,7 +750,7 @@
                     >
 
                     <span>
-                        Creativity
+                        Творчество
                     </span>
 
                 </label>
@@ -770,7 +765,7 @@
                     >
 
                     <span>
-                        Helping people
+                        Помощь людям
                     </span>
 
                 </label>
@@ -785,7 +780,7 @@
                     >
 
                     <span>
-                        International career
+                        Международная карьера
                     </span>
 
                 </label>
@@ -800,7 +795,7 @@
                     >
 
                     <span>
-                        Business & leadership
+                        Бизнес и лидерство
                     </span>
 
                 </label>
@@ -815,7 +810,7 @@
                     >
 
                     <span>
-                        Research & analytics
+                        Исследования и аналитика
                     </span>
 
                 </label>
@@ -830,7 +825,7 @@
                     >
 
                     <span>
-                        Teaching
+                        Преподавание
                     </span>
 
                 </label>
@@ -842,7 +837,9 @@
 
 
 
-        <!-- QUESTION 5 -->
+        <!-- =========================
+             QUESTION 5
+        ========================== -->
 
         <section class="quiz-question">
 
@@ -852,15 +849,14 @@
                     05
                 </span>
 
-
                 <div>
 
                     <p class="question-label">
-                        FINANCING
+                        ФИНАНСИРОВАНИЕ
                     </p>
 
                     <h2>
-                        How do you plan to finance your studies?
+                        Как вы планируете оплачивать обучение?
                     </h2>
 
                 </div>
@@ -880,7 +876,7 @@
                     >
 
                     <span>
-                        State grant
+                        Государственный грант
                     </span>
 
                 </label>
@@ -895,7 +891,7 @@
                     >
 
                     <span>
-                        SDU scholarship
+                        Стипендия SDU
                     </span>
 
                 </label>
@@ -910,7 +906,7 @@
                     >
 
                     <span>
-                        Grant or paid tuition
+                        Грант или платное обучение
                     </span>
 
                 </label>
@@ -925,7 +921,7 @@
                     >
 
                     <span>
-                        Paid tuition
+                        Платное обучение
                     </span>
 
                 </label>
@@ -940,7 +936,7 @@
                     >
 
                     <span>
-                        I'm not sure yet
+                        Пока не уверен(а)
                     </span>
 
                 </label>
@@ -952,7 +948,9 @@
 
 
 
-        <!-- CONDITIONAL BUDGET -->
+        <!-- =========================
+             CONDITIONAL BUDGET
+        ========================== -->
 
         <section
             class="quiz-question hidden"
@@ -965,19 +963,19 @@
                     06
                 </span>
 
-
                 <div>
 
                     <p class="question-label">
-                        TUITION
+                        СТОИМОСТЬ ОБУЧЕНИЯ
                     </p>
 
                     <h2>
-                        What is your approximate yearly tuition budget?
+                        Какой у вас примерный бюджет на обучение в год?
                     </h2>
 
                     <p class="question-hint">
-                        This question is only shown if you are considering paid tuition.
+                        Этот вопрос появляется только в том случае,
+                        если вы рассматриваете платное обучение.
                     </p>
 
                 </div>
@@ -998,7 +996,7 @@
                     >
 
                     <span>
-                        ₸ / year
+                        ₸ / год
                     </span>
 
                 </div>
@@ -1009,34 +1007,33 @@
 
 
 
-        <!-- SUBMIT -->
+        <!-- =========================
+             SUBMIT
+        ========================== -->
 
         <section class="quiz-submit">
 
             <div>
 
                 <p class="section-label">
-                    READY?
+                    ГОТОВО?
                 </p>
 
                 <h2>
-                    Discover your SDU match.
+                    Узнайте, какие программы SDU вам подходят.
                 </h2>
 
             </div>
 
 
             <button type="submit">
-
-                Complete Quiz
-
+                Завершить тест
             </button>
 
         </section>
 
 
     </form>
-
 
 </main>
 
@@ -1049,7 +1046,7 @@
 <footer>
 
     <span>
-        Smart University Admissions Assistant
+        Умный помощник для поступления
     </span>
 
     <span>
@@ -1066,5 +1063,4 @@
 
 
 </body>
-
 </html>

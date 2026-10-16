@@ -155,32 +155,25 @@ form.addEventListener(
     "submit",
     function (event) {
 
-        event.preventDefault();
-
-
         const interest =
             document.querySelector(
                 'input[name="interest_area"]:checked'
             );
-
 
         const subjects =
             document.querySelectorAll(
                 'input[name="favorite_subjects"]:checked'
             );
 
-
         const activity =
             document.querySelector(
                 'input[name="preferred_activity"]:checked'
             );
 
-
         const career =
             document.querySelector(
                 'input[name="career_priority"]:checked'
             );
-
 
         const financing =
             document.querySelector(
@@ -195,6 +188,8 @@ form.addEventListener(
             !career ||
             !financing
         ) {
+
+            event.preventDefault();
 
             alert(
                 "Please answer all questions before completing the quiz."
@@ -213,17 +208,14 @@ form.addEventListener(
             budgetInput.value.trim() === ""
         ) {
 
+            event.preventDefault();
+
             alert(
                 "Please enter your tuition budget."
             );
 
             return;
         }
-
-
-        alert(
-            "Quiz completed successfully!"
-        );
 
     }
 );

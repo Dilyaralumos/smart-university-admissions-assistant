@@ -157,6 +157,10 @@ body {
     justify-content: space-between;
     background: #071525;
     border-bottom: 1px solid #1c3047;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
 }
 
 .logo {
@@ -1017,4 +1021,489 @@ footer {
     color: #9daab8;
     font-size: 13px;
     line-height: 1.7;
+}
+/* =========================
+   ENT PROGRAM SEARCH
+========================= */
+
+.ent-search-box {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto 70px;
+
+    padding: 35px;
+
+    background: #0a1b2d;
+
+    border: 1px solid #1c3047;
+    border-radius: 6px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+.ent-search-box h2 {
+    margin-top: 12px;
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    font-size: 32px;
+    font-weight: 400;
+}
+
+
+.ent-description {
+    max-width: 650px;
+
+    margin-bottom: 30px;
+
+    color: #aeb9c5;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+.ent-search-box form {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+.ent-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+.ent-field label {
+    color: #aeb9c5;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+.ent-field input,
+.ent-field select {
+    width: 100%;
+
+    min-height: 52px;
+
+    padding: 14px 16px;
+
+    background: #071525;
+
+    border: 1px solid #26394e;
+    border-radius: 6px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+
+.ent-field input:focus,
+.ent-field select:focus {
+    border-color: #c9a44c;
+}
+
+
+.ent-field input::placeholder {
+    color: #718091;
+}
+
+
+.ent-field select {
+    cursor: pointer;
+}
+
+
+.ent-search-box button {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #c9a44c;
+
+    color: #071525;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.ent-search-box button:hover {
+    background: #e0c36e;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   ENT ERROR
+========================= */
+
+.search-message {
+    margin-top: 20px;
+
+    padding: 14px 18px;
+
+    background:
+        rgba(220, 53, 69, 0.12);
+
+    border:
+        1px solid
+        rgba(220, 53, 69, 0.35);
+
+    border-radius: 5px;
+
+    color: #ff7b86;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   ENT RESULTS
+========================= */
+
+.search-results {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto 70px;
+}
+
+
+.search-results > .section-label {
+    margin-bottom: 12px;
+}
+
+
+.search-results > h2 {
+    margin-bottom: 25px;
+
+    color: #ffffff;
+
+    font-size: 30px;
+    font-weight: 400;
+}
+
+
+.user-score {
+    width: 100%;
+
+    margin-bottom: 35px;
+
+    padding: 25px 30px;
+
+    background: #0a1b2d;
+
+    border: 1px solid #1c3047;
+    border-radius: 6px;
+
+    text-align: center;
+}
+
+
+.user-score-title {
+    margin-bottom: 8px;
+
+    color: #aeb9c5;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+
+.user-score-number {
+    color: #d4b45c;
+
+    font-size: 42px;
+    font-weight: bold;
+}
+
+
+.program-result {
+    width: 100%;
+
+    margin-bottom: 12px;
+
+    padding: 25px;
+
+    background: #0a1b2d;
+
+    border: 1px solid #1c3047;
+    border-radius: 6px;
+
+    transition: 0.3s ease;
+}
+
+
+.program-result:hover {
+    border-color: #8f7538;
+
+    background: #0b1d31;
+}
+
+
+.program-result-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.program-result-code {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #d4b45c;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+
+.program-result h3 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 400;
+}
+
+
+.ent-score-requirements {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+
+.ent-score-requirements > div {
+    padding: 15px;
+
+    background: #071525;
+
+    border: 1px solid #1c3047;
+    border-radius: 5px;
+}
+
+
+.ent-score-requirements span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #718091;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+.ent-score-requirements strong {
+    color: #d4b45c;
+
+    font-size: 17px;
+}
+
+
+/* =========================
+   ENT STATUS
+========================= */
+
+.status {
+    margin-top: 15px;
+
+    padding: 13px 16px;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+.status.green {
+    background:
+        rgba(40, 167, 69, 0.12);
+
+    border:
+        1px solid
+        rgba(40, 167, 69, 0.35);
+
+    color: #6fd58a;
+}
+
+
+.status.yellow {
+    background:
+        rgba(201, 164, 76, 0.12);
+
+    border:
+        1px solid #8f7538;
+
+    color: #d4b45c;
+}
+
+
+.status.red {
+    background:
+        rgba(220, 53, 69, 0.12);
+
+    border:
+        1px solid
+        rgba(220, 53, 69, 0.35);
+
+    color: #ff7b86;
+}
+
+
+/* =========================
+   ENT RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+    .ent-search-box {
+        padding: 25px 20px;
+    }
+
+
+    .ent-search-box form {
+        grid-template-columns: 1fr;
+    }
+
+
+    .ent-search-box button {
+        grid-column: auto;
+    }
+
+
+    .ent-score-requirements {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================
+   NAVBAR USER
+========================= */
+
+/* =========================
+   NAVBAR USER
+========================= */
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/* User name */
+
+.navbar-user {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding-left: 18px;
+
+    color: #c5ced8;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+/* Small profile dot instead of emoji */
+
+.navbar-user::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #c9a44c;
+}
+
+
+/* Logout */
+
+.user-menu .logout-button {
+    padding: 9px 16px;
+
+    color: #d4b45c;
+
+    background: transparent;
+
+    border: 1px solid #725e30;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+
+.user-menu .logout-button:hover {
+    color: #071525;
+
+    background: #c9a44c;
+
+    border-color: #c9a44c;
 }

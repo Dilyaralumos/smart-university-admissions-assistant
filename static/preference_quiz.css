@@ -4,6 +4,11 @@
     padding: 80px 7% 100px;
 }
 
+
+/* =========================
+   HEADER
+========================= */
+
 .quiz-header {
     max-width: 760px;
     margin-bottom: 60px;
@@ -18,9 +23,11 @@
 
 .quiz-header h1 {
     margin: 18px 0;
+
     font-size: 52px;
     line-height: 1.1;
     font-weight: 400;
+
     color: #ffffff;
 }
 
@@ -31,13 +38,17 @@
 
 .quiz-header p {
     max-width: 650px;
+
     color: #aeb9c5;
+
     font-size: 16px;
     line-height: 1.8;
 }
 
 
-/* progress */
+/* =========================
+   PROGRESS
+========================= */
 
 .quiz-progress {
     max-width: 1000px;
@@ -47,9 +58,11 @@
 .progress-info {
     display: flex;
     justify-content: space-between;
+
     margin-bottom: 10px;
 
     color: #8b98a7;
+
     font-size: 11px;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -58,26 +71,37 @@
 .progress-track {
     width: 100%;
     height: 3px;
+
     background: #1c3047;
 }
 
 .progress-fill {
     width: 0;
     height: 100%;
+
     background: #c9a44c;
+
     transition: width 0.3s ease;
 }
 
 
-/* question blocks */
+/* =========================
+   FORM
+========================= */
 
 .quiz-form {
     max-width: 1000px;
     margin: 0 auto;
 }
 
+
+/* =========================
+   QUESTION BLOCKS
+========================= */
+
 .quiz-question {
     padding: 45px 0;
+
     border-top: 1px solid #26394e;
 }
 
@@ -88,19 +112,24 @@
 .question-top {
     display: grid;
     grid-template-columns: 70px 1fr;
+
     gap: 20px;
+
     margin-bottom: 28px;
 }
 
 .question-number {
     color: #8b98a7;
+
     font-size: 12px;
     letter-spacing: 2px;
 }
 
 .question-label {
     margin-bottom: 8px;
+
     color: #d4b45c;
+
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -108,7 +137,9 @@
 
 .quiz-question h2 {
     margin: 0;
+
     color: #ffffff;
+
     font-size: 28px;
     line-height: 1.3;
     font-weight: 400;
@@ -116,18 +147,23 @@
 
 .question-hint {
     margin-top: 8px;
+
     color: #718091;
+
     font-size: 13px;
 }
 
 
-/* options */
+/* =========================
+   OPTIONS
+========================= */
 
 .quiz-options {
     margin-left: 90px;
 
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+
     gap: 12px;
 }
 
@@ -138,7 +174,9 @@
 
 .quiz-option input {
     position: absolute;
+
     opacity: 0;
+    pointer-events: none;
 }
 
 .quiz-option span {
@@ -147,6 +185,7 @@
     justify-content: space-between;
 
     min-height: 62px;
+
     padding: 17px 20px;
 
     background: #0a1b2d;
@@ -155,9 +194,10 @@
     border-radius: 6px;
 
     color: #c5ced8;
+
     font-size: 14px;
 
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .quiz-option span::after {
@@ -166,12 +206,12 @@
     width: 12px;
     height: 12px;
 
+    margin-left: 15px;
+
     border: 1px solid #718091;
     border-radius: 2px;
 
     flex-shrink: 0;
-
-    margin-left: 15px;
 }
 
 .quiz-option:hover span {
@@ -198,20 +238,25 @@
 
 .quiz-option input:checked + span::after {
     background: #071525;
+
     border-color: #071525;
 }
 
 
-/* budget */
+/* =========================
+   BUDGET
+========================= */
 
 .budget-question {
     margin-left: 90px;
+
     max-width: 540px;
 }
 
 .budget-input {
     display: flex;
     align-items: center;
+
     gap: 15px;
 
     padding: 0 20px;
@@ -247,11 +292,14 @@
 
 .budget-input span {
     color: #d4b45c;
+
     font-size: 13px;
 }
 
 
-/* submit */
+/* =========================
+   SUBMIT
+========================= */
 
 .quiz-submit {
     margin-top: 60px;
@@ -296,23 +344,158 @@
 
     cursor: pointer;
 
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .quiz-submit button:hover {
     background: #e0c36e;
+
     transform: translateY(-2px);
 }
 
 
-/* hidden */
+/* =========================
+   RESULT PAGE
+========================= */
+
+.program-section {
+    margin-top: 50px;
+
+    padding-top: 40px;
+
+    border-top: 1px solid #26394e;
+}
+
+.program-section .section-label {
+    margin-bottom: 10px;
+
+    color: #d4b45c;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.program-section h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.program-section > p {
+    max-width: 650px;
+
+    margin-top: 12px;
+
+    color: #aeb9c5;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   RECOMMENDATIONS
+========================= */
+
+.recommendations-list {
+    margin-top: 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.recommendation-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding: 24px;
+
+    background: #0a1b2d;
+
+    border: 1px solid #1c3047;
+    border-radius: 6px;
+
+    transition: 0.3s ease;
+}
+
+.recommendation-card:hover {
+    background: #0b1d31;
+
+    border-color: #8f7538;
+
+    transform: translateY(-2px);
+}
+
+.recommendation-card h3 {
+    margin: 8px 0 0;
+
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.match-label {
+    color: #718091;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.match-score {
+    color: #d4b45c;
+
+    font-size: 28px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   RESULT ACTIONS
+========================= */
+
+.result-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 35px;
+
+    flex-wrap: wrap;
+}
+
+.result-actions a {
+    text-decoration: none;
+}
+
+
+/* =========================
+   HIDDEN
+========================= */
 
 .hidden {
     display: none;
 }
 
 
-/* responsive */
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (max-width: 800px) {
 
@@ -330,6 +513,7 @@
 
     .quiz-options {
         margin-left: 0;
+
         grid-template-columns: 1fr;
     }
 
@@ -344,5 +528,25 @@
 
     .quiz-submit button {
         width: 100%;
+    }
+
+    .recommendation-card {
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .match-score {
+        font-size: 24px;
+    }
+
+    .result-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .result-actions a {
+        width: 100%;
+        text-align: center;
     }
 }
