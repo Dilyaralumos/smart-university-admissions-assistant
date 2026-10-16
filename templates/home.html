@@ -31,36 +31,60 @@
 
     <header class="navbar">
 
-        <div class="logo">
+    <div class="logo">
 
-            <span>SDU</span>
+        <span>
+            SDU
+        </span>
 
-            <div>
-                <strong>SDU</strong>
-                <small>University</small>
-            </div>
-
+        <div>
+            <strong>SDU</strong>
+            <small>University</small>
         </div>
 
-
-        <nav>
-
-            <a href="/home" class="active">
-                Главная
-            </a>
-
-            <a href="/programs">
-                Программы
-            </a>
-
-        </nav>
+    </div>
 
 
-        <a href="/" class="logout-button">
+    <nav>
+
+        <a
+            href="{{ url_for('home_page') }}"
+            class="active"
+        >
+            Главная
+        </a>
+
+        <a href="{{ url_for('programs') }}">
+            Программы
+        </a>
+
+        <a href="{{ url_for('preference_quiz') }}">
+            Тест предпочтений
+        </a>
+
+    </nav>
+
+
+    <div class="user-menu">
+
+        {% if session.get("username") %}
+
+            <span class="navbar-user">
+                {{ session.get("username") }}
+            </span>
+
+        {% endif %}
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout-button"
+        >
             Выйти
         </a>
 
-    </header>
+    </div>
+
+</header>
 
 
     <!-- Hero -->
@@ -90,6 +114,9 @@
 
                     <a href="/programs" class="primary-button">
                         Посмотреть программы →
+                    </a>
+                    <a href="{{ url_for('preference_quiz') }}" class="gold-button">
+                        Подобрать программу →
                     </a>
 
                 </div>
