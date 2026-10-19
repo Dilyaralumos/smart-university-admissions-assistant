@@ -4,1063 +4,870 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Тест предпочтений — SDU</title>
 
     <!-- Основные стили проекта -->
-    <link$
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-    <!-- `````Стили теста -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='preference_quiz.css') }}"
-    >
+    <!-- Стили теста -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='preference_quiz.css') }}">
 </head>
 
 <body>
 
 
-<!-- =========================
+    <!-- =========================
      NAVBAR
 ========================= -->
 
-<header class="navbar">
+    <header class="navbar">
 
-    <div class="logo">
+        <div class="logo">
 
-        <span>
-            SDU
-        </span>
+            <span>
+                SDU
+            </span>
 
-        <div>
-            <strong>SDU</strong>
-            <small>University</small>
+            <div>
+                <strong>SDU</strong>
+                <small>University</small>
+            </div>
+
         </div>
 
-    </div>
+
+        <nav>
+
+            <a href="{{ url_for('home_page') }}">
+                Главная
+            </a>
+
+            <a href="{{ url_for('programs') }}">
+                Программы
+            </a>
+
+            <a href="{{ url_for('preference_quiz') }}" class="active">
+                Тест предпочтений
+            </a>
+
+        </nav>
 
 
-    <nav>
+        <div class="user-menu">
 
-        <a href="{{ url_for('home_page') }}">
-            Главная
-        </a>
-
-        <a href="{{ url_for('programs') }}">
-            Программы
-        </a>
-
-        <a
-            href="{{ url_for('preference_quiz') }}"
-            class="active"
-        >
-            Тест предпочтений
-        </a>
-
-    </nav>
-
-
-    <div class="user-menu">
-
-        {% if session.get("username") %}
+            {% if session.get("username") %}
 
             <span class="navbar-user">
                 {{ session.get("username") }}
             </span>
 
-        {% endif %}
+            {% endif %}
 
-        <a
-            href="{{ url_for('logout') }}"
-            class="logout-button"
-        >
-            Выйти
-        </a>
-
-    </div>
-
-</header>
-
-
-
-<!-- =========================
-     QUIZ PAGE
-========================= -->
-
-<main class="quiz-page">
-
-
-    <!-- HEADER -->
-
-    <section class="quiz-header">
-
-        <p class="section-label">
-            ПОДБОР ПРОГРАММЫ
-        </p>
-        <h1>
-            Найдите программу SDU,
-            <span>
-                которая подходит именно вам.
-            </span>
-        </h1>
-
-        <p>
-            Ответьте на несколько вопросов о ваших интересах,
-            любимых предметах и планах на будущее.
-            На основе ответов система подберёт образовательные
-            программы SDU, которые могут вам подойти.
-        </p>
-
-    </section>
-
-
-
-    <!-- PROGRESS -->
-
-    <section class="quiz-progress">
-
-        <div class="progress-info">
-
-            <span>
-                Тест предпочтений
-            </span>
-
-            <span id="progressText">
-                Выполнено 0 из 5
-            </span>
+            <a href="{{ url_for('logout') }}" class="logout-button">
+                Выйти
+            </a>
 
         </div>
 
-
-        <div class="progress-track">
-
-            <div
-                class="progress-fill"
-                id="progressFill"
-            ></div>
-
-        </div>
-
-    </section>
+    </header>
 
 
 
     <!-- =========================
+     QUIZ PAGE
+========================= -->
+
+    <main class="quiz-page">
+
+
+        <!-- HEADER -->
+
+        <section class="quiz-header">
+
+            <p class="section-label">
+                ПОДБОР ПРОГРАММЫ
+            </p>
+            <h1>
+                Найдите программу SDU,
+                <span>
+                    которая подходит именно вам.
+                </span>
+            </h1>
+
+            <p>
+                Ответьте на несколько вопросов о ваших интересах,
+                любимых предметах и планах на будущее.
+                На основе ответов система подберёт образовательные
+                программы SDU, которые могут вам подойти.
+            </p>
+
+        </section>
+
+
+
+        <!-- PROGRESS -->
+
+        <section class="quiz-progress">
+
+            <div class="progress-info">
+
+                <span>
+                    Тест предпочтений
+                </span>
+
+                <span id="progressText">
+                    Выполнено 0 из 5
+                </span>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div class="progress-fill" id="progressFill"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
          FORM
     ========================== -->
 
-    <form
-        class="quiz-form"
-        id="preferenceQuizForm"
-        method="POST"
-        action="{{ url_for('preference_quiz') }}"
-    >
+        <form class="quiz-form" id="preferenceQuizForm" method="POST" action="{{ url_for('preference_quiz') }}">
 
 
-        <!-- =========================
+            <!-- =========================
              QUESTION 1
         ========================== -->
 
-        <section class="quiz-question">
+            <section class="quiz-question">
 
-            <div class="question-top">
+                <div class="question-top">
 
-                <span class="question-number">
-                    01
-                </span>
+                    <span class="question-number">
+                        01
+                    </span>
 
-                <div>
+                    <div>
 
-                    <p class="question-label">
-                        ВАШИ ИНТЕРЕСЫ
-                    </p>
+                        <p class="question-label">
+                            ВАШИ ИНТЕРЕСЫ
+                        </p>
 
-                    <h2>
-                        Какая область вас интересует больше всего?
-                    </h2>
+                        <h2>
+                            Какая область вас интересует больше всего?
+                        </h2>
+
+                    </div>
 
                 </div>
 
-            </div>
+
+                <div class="quiz-options">
 
 
-            <div class="quiz-options">
+                    <label class="quiz-option">
+
+                        <input type="radio" name="interest_area" value="Technology and IT">
+
+                        <span>
+                            Технологии и IT
+                        </span>
+
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="interest_area"
-                        value="Technology and IT"
-                    >
+                        <input type="radio" name="interest_area" value="Mathematics and Data">
 
-                    <span>
-                        Технологии и IT
-                    </span>
+                        <span>
+                            Математика и данные
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="interest_area"
-                        value="Mathematics and Data"
-                    >
+                        <input type="radio" name="interest_area" value="Business and Finance">
 
-                    <span>
-                        Математика и данные
-                    </span>
+                        <span>
+                            Бизнес и финансы
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="interest_area"
-                        value="Business and Finance"
-                    >
+                        <input type="radio" name="interest_area" value="Law and International Relations">
 
-                    <span>
-                        Бизнес и финансы
-                    </span>
+                        <span>
+                            Право и международные отношения
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="interest_area"
-                        value="Law and International Relations"
-                    >
+                        <input type="radio" name="interest_area" value="Education and Psychology">
 
-                    <span>
-                        Право и международные отношения
-                    </span>
+                        <span>
+                            Образование и психология
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="interest_area"
-                        value="Education and Psychology"
-                    >
+                        <input type="radio" name="interest_area" value="Languages and Communication">
 
-                    <span>
-                        Образование и психология
-                    </span>
+                        <span>
+                            Языки и коммуникации
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="interest_area"
-                        value="Languages and Communication"
-                    >
+                        <input type="radio" name="interest_area" value="Science">
 
-                    <span>
-                        Языки и коммуникации
-                    </span>
+                        <span>
+                            Наука
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="interest_area"
-                        value="Science"
-                    >
+                        <input type="radio" name="interest_area" value="Media and Journalism">
 
-                    <span>
-                        Наука
-                    </span>
+                        <span>
+                            Медиа и журналистика
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                </div>
 
-                    <input
-                        type="radio"
-                        name="interest_area"
-                        value="Media and Journalism"
-                    >
-
-                    <span>
-                        Медиа и журналистика
-                    </span>
-
-                </label>
-
-
-            </div>
-
-        </section>
+            </section>
 
 
 
-        <!-- =========================
+            <!-- =========================
              QUESTION 2
         ========================== -->
 
-        <section class="quiz-question">
+            <section class="quiz-question">
 
-            <div class="question-top">
+                <div class="question-top">
 
-                <span class="question-number">
-                    02
-                </span>
+                    <span class="question-number">
+                        02
+                    </span>
 
-                <div>
+                    <div>
 
-                    <p class="question-label">
-                        ПРЕДМЕТЫ
-                    </p>
+                        <p class="question-label">
+                            ПРЕДМЕТЫ
+                        </p>
 
-                    <h2>
-                        Какие предметы вам нравятся больше всего?
-                    </h2>
+                        <h2>
+                            Какие предметы вам нравятся больше всего?
+                        </h2>
 
-                    <p class="question-hint">
-                        Выберите до 3 предметов.
-                    </p>
+                        <p class="question-hint">
+                            Выберите до 3 предметов.
+                        </p>
+
+                    </div>
 
                 </div>
 
-            </div>
+
+                <div class="quiz-options">
 
 
-            <div class="quiz-options">
+                    <label class="quiz-option">
+
+                        <input type="checkbox" name="favorite_subjects" value="Mathematics">
+
+                        <span>
+                            Математика
+                        </span>
+
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="Mathematics"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="Informatics">
 
-                    <span>
-                        Математика
-                    </span>
+                        <span>
+                            Информатика
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="Informatics"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="Physics">
 
-                    <span>
-                        Информатика
-                    </span>
+                        <span>
+                            Физика
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="Physics"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="Biology">
 
-                    <span>
-                        Физика
-                    </span>
+                        <span>
+                            Биология
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="Biology"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="Chemistry">
 
-                    <span>
-                        Биология
-                    </span>
+                        <span>
+                            Химия
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="Chemistry"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="Geography">
 
-                    <span>
-                        Химия
-                    </span>
+                        <span>
+                            География
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="Geography"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="English">
 
-                    <span>
-                        География
-                    </span>
+                        <span>
+                            Английский язык
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="English"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="History">
 
-                    <span>
-                        Английский язык
-                    </span>
+                        <span>
+                            История
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="History"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="Languages and Literature">
 
-                    <span>
-                        История
-                    </span>
+                        <span>
+                            Языки и литература
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="Languages and Literature"
-                    >
+                        <input type="checkbox" name="favorite_subjects" value="Economics and Business">
 
-                    <span>
-                        Языки и литература
-                    </span>
+                        <span>
+                            Экономика и бизнес
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                </div>
 
-                    <input
-                        type="checkbox"
-                        name="favorite_subjects"
-                        value="Economics and Business"
-                    >
-
-                    <span>
-                        Экономика и бизнес
-                    </span>
-
-                </label>
-
-
-            </div>
-
-        </section>
+            </section>
 
 
 
-        <!-- =========================
+            <!-- =========================
              QUESTION 3
         ========================== -->
 
-        <section class="quiz-question">
+            <section class="quiz-question">
 
-            <div class="question-top">
+                <div class="question-top">
 
-                <span class="question-number">
-                    03
-                </span>
+                    <span class="question-number">
+                        03
+                    </span>
 
-                <div>
+                    <div>
 
-                    <p class="question-label">
-                        ДЕЯТЕЛЬНОСТЬ
-                    </p>
+                        <p class="question-label">
+                            ДЕЯТЕЛЬНОСТЬ
+                        </p>
 
-                    <h2>
-                        Какая деятельность вам наиболее интересна?
-                    </h2>
+                        <h2>
+                            Какая деятельность вам наиболее интересна?
+                        </h2>
+
+                    </div>
 
                 </div>
 
-            </div>
+
+                <div class="quiz-options">
 
 
-            <div class="quiz-options">
+                    <label class="quiz-option">
+
+                        <input type="radio" name="preferred_activity" value="Programming">
+
+                        <span>
+                            Программирование и разработка приложений
+                        </span>
+
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Programming"
-                    >
+                        <input type="radio" name="preferred_activity" value="Data Analysis">
 
-                    <span>
-                        Программирование и разработка приложений
-                    </span>
+                        <span>
+                            Работа с данными и числами
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Data Analysis"
-                    >
+                        <input type="radio" name="preferred_activity" value="Creative Work">
 
-                    <span>
-                        Работа с данными и числами
-                    </span>
+                        <span>
+                            Творчество и дизайн
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Creative Work"
-                    >
+                        <input type="radio" name="preferred_activity" value="Working with People">
 
-                    <span>
-                        Творчество и дизайн
-                    </span>
+                        <span>
+                            Работа с людьми
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Working with People"
-                    >
+                        <input type="radio" name="preferred_activity" value="Teaching">
 
-                    <span>
-                        Работа с людьми
-                    </span>
+                        <span>
+                            Обучение и объяснение
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Teaching"
-                    >
+                        <input type="radio" name="preferred_activity" value="Business">
 
-                    <span>
-                        Обучение и объяснение
-                    </span>
+                        <span>
+                            Бизнес и предпринимательство
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Business"
-                    >
+                        <input type="radio" name="preferred_activity" value="Writing">
 
-                    <span>
-                        Бизнес и предпринимательство
-                    </span>
+                        <span>
+                            Тексты и коммуникации
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Writing"
-                    >
+                        <input type="radio" name="preferred_activity" value="Law">
 
-                    <span>
-                        Тексты и коммуникации
-                    </span>
+                        <span>
+                            Право и общественные вопросы
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Law"
-                    >
+                        <input type="radio" name="preferred_activity" value="Research">
 
-                    <span>
-                        Право и общественные вопросы
-                    </span>
+                        <span>
+                            Научные исследования
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                </div>
 
-                    <input
-                        type="radio"
-                        name="preferred_activity"
-                        value="Research"
-                    >
-
-                    <span>
-                        Научные исследования
-                    </span>
-
-                </label>
-
-
-            </div>
-
-        </section>
+            </section>
 
 
 
-        <!-- =========================
+            <!-- =========================
              QUESTION 4
         ========================== -->
 
-        <section class="quiz-question">
+            <section class="quiz-question">
 
-            <div class="question-top">
+                <div class="question-top">
 
-                <span class="question-number">
-                    04
-                </span>
+                    <span class="question-number">
+                        04
+                    </span>
 
-                <div>
+                    <div>
 
-                    <p class="question-label">
-                        ВАШЕ БУДУЩЕЕ
-                    </p>
+                        <p class="question-label">
+                            ВАШЕ БУДУЩЕЕ
+                        </p>
 
-                    <h2>
-                        Что для вас важнее всего в будущей карьере?
-                    </h2>
+                        <h2>
+                            Что для вас важнее всего в будущей карьере?
+                        </h2>
+
+                    </div>
 
                 </div>
 
-            </div>
+
+                <div class="quiz-options">
 
 
-            <div class="quiz-options">
+                    <label class="quiz-option">
+
+                        <input type="radio" name="career_priority" value="Career Opportunities">
+
+                        <span>
+                            Хорошие карьерные возможности
+                        </span>
+
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="career_priority"
-                        value="Career Opportunities"
-                    >
+                        <input type="radio" name="career_priority" value="Technology">
 
-                    <span>
-                        Хорошие карьерные возможности
-                    </span>
+                        <span>
+                            Работа в сфере технологий
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="career_priority"
-                        value="Technology"
-                    >
+                        <input type="radio" name="career_priority" value="Creativity">
 
-                    <span>
-                        Работа в сфере технологий
-                    </span>
+                        <span>
+                            Творчество
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="career_priority"
-                        value="Creativity"
-                    >
+                        <input type="radio" name="career_priority" value="Helping People">
 
-                    <span>
-                        Творчество
-                    </span>
+                        <span>
+                            Помощь людям
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="career_priority"
-                        value="Helping People"
-                    >
+                        <input type="radio" name="career_priority" value="International Career">
 
-                    <span>
-                        Помощь людям
-                    </span>
+                        <span>
+                            Международная карьера
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="career_priority"
-                        value="International Career"
-                    >
+                        <input type="radio" name="career_priority" value="Leadership">
 
-                    <span>
-                        Международная карьера
-                    </span>
+                        <span>
+                            Бизнес и лидерство
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="career_priority"
-                        value="Leadership"
-                    >
+                        <input type="radio" name="career_priority" value="Research">
 
-                    <span>
-                        Бизнес и лидерство
-                    </span>
+                        <span>
+                            Исследования и аналитика
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="career_priority"
-                        value="Research"
-                    >
+                        <input type="radio" name="career_priority" value="Teaching">
 
-                    <span>
-                        Исследования и аналитика
-                    </span>
+                        <span>
+                            Преподавание
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                </div>
 
-                    <input
-                        type="radio"
-                        name="career_priority"
-                        value="Teaching"
-                    >
-
-                    <span>
-                        Преподавание
-                    </span>
-
-                </label>
-
-
-            </div>
-
-        </section>
+            </section>
 
 
 
-        <!-- =========================
+            <!-- =========================
              QUESTION 5
         ========================== -->
 
-        <section class="quiz-question">
+            <section class="quiz-question">
 
-            <div class="question-top">
+                <div class="question-top">
 
-                <span class="question-number">
-                    05
-                </span>
+                    <span class="question-number">
+                        05
+                    </span>
 
-                <div>
+                    <div>
 
-                    <p class="question-label">
-                        ФИНАНСИРОВАНИЕ
-                    </p>
+                        <p class="question-label">
+                            ФИНАНСИРОВАНИЕ
+                        </p>
 
-                    <h2>
-                        Как вы планируете оплачивать обучение?
-                    </h2>
+                        <h2>
+                            Как вы планируете оплачивать обучение?
+                        </h2>
+
+                    </div>
 
                 </div>
 
-            </div>
+
+                <div class="quiz-options">
 
 
-            <div class="quiz-options">
+                    <label class="quiz-option">
+
+                        <input type="radio" name="financing_plan" value="grant">
+
+                        <span>
+                            Государственный грант
+                        </span>
+
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="financing_plan"
-                        value="grant"
-                    >
+                        <input type="radio" name="financing_plan" value="scholarship">
 
-                    <span>
-                        Государственный грант
-                    </span>
+                        <span>
+                            Стипендия SDU
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="financing_plan"
-                        value="scholarship"
-                    >
+                        <input type="radio" name="financing_plan" value="both">
 
-                    <span>
-                        Стипендия SDU
-                    </span>
+                        <span>
+                            Грант или платное обучение
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="financing_plan"
-                        value="both"
-                    >
+                        <input type="radio" name="financing_plan" value="paid">
 
-                    <span>
-                        Грант или платное обучение
-                    </span>
+                        <span>
+                            Платное обучение
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                    <label class="quiz-option">
 
-                    <input
-                        type="radio"
-                        name="financing_plan"
-                        value="paid"
-                    >
+                        <input type="radio" name="financing_plan" value="not_sure">
 
-                    <span>
-                        Платное обучение
-                    </span>
+                        <span>
+                            Пока не уверен(а)
+                        </span>
 
-                </label>
+                    </label>
 
 
-                <label class="quiz-option">
+                </div>
 
-                    <input
-                        type="radio"
-                        name="financing_plan"
-                        value="not_sure"
-                    >
-
-                    <span>
-                        Пока не уверен(а)
-                    </span>
-
-                </label>
-
-
-            </div>
-
-        </section>
+            </section>
 
 
 
-        <!-- =========================
+            <!-- =========================
              CONDITIONAL BUDGET
         ========================== -->
 
-        <section
-            class="quiz-question hidden"
-            id="budgetQuestion"
-        >
+            <section class="quiz-question hidden" id="budgetQuestion">
 
-            <div class="question-top">
+                <div class="question-top">
 
-                <span class="question-number">
-                    06
-                </span>
-
-                <div>
-
-                    <p class="question-label">
-                        СТОИМОСТЬ ОБУЧЕНИЯ
-                    </p>
-
-                    <h2>
-                        Какой у вас примерный бюджет на обучение в год?
-                    </h2>
-
-                    <p class="question-hint">
-                        Этот вопрос появляется только в том случае,
-                        если вы рассматриваете платное обучение.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="budget-question">
-
-                <div class="budget-input">
-
-                    <input
-                        type="number"
-                        id="budget"
-                        name="budget"
-                        min="0"
-                        placeholder="2000000"
-                    >
-
-                    <span>
-                        ₸ / год
+                    <span class="question-number">
+                        06
                     </span>
 
+                    <div>
+
+                        <p class="question-label">
+                            СТОИМОСТЬ ОБУЧЕНИЯ
+                        </p>
+
+                        <h2>
+                            Какой у вас примерный бюджет на обучение в год?
+                        </h2>
+
+                        <p class="question-hint">
+                            Этот вопрос появляется только в том случае,
+                            если вы рассматриваете платное обучение.
+                        </p>
+
+                    </div>
+
                 </div>
 
-            </div>
 
-        </section>
+                <div class="budget-question">
+
+                    <div class="budget-input">
+
+                        <input type="number" id="budget" name="budget" min="0" placeholder="2000000">
+
+                        <span>
+                            ₸ / год
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
 
 
 
-        <!-- =========================
+            <!-- =========================
              SUBMIT
         ========================== -->
 
-        <section class="quiz-submit">
+            <section class="quiz-submit">
 
-            <div>
+                <div>
 
-                <p class="section-label">
-                    ГОТОВО?
-                </p>
+                    <p class="section-label">
+                        ГОТОВО?
+                    </p>
 
-                <h2>
-                    Узнайте, какие программы SDU вам подходят.
-                </h2>
+                    <h2>
+                        Узнайте, какие программы SDU вам подходят.
+                    </h2>
 
-            </div>
-
-
-            <button type="submit">
-                Завершить тест
-            </button>
-
-        </section>
+                </div>
 
 
-    </form>
+                <button type="submit">
+                    Завершить тест
+                </button>
 
-</main>
+            </section>
+
+
+        </form>
+
+    </main>
 
 
 
-<!-- =========================
+    <!-- =========================
      FOOTER
 ========================= -->
 
-<footer>
+    <footer>
 
-    <span>
-        Умный помощник для поступления
-    </span>
+        <span>
+            Умный помощник для поступления
+        </span>
 
-    <span>
-        SDU University
-    </span>
+        <span>
+            SDU University
+        </span>
 
-</footer>
+    </footer>
 
 
 
-<script
-    src="{{ url_for('static', filename='preference_quiz.js') }}"
-></script>
+    <script src="{{ url_for('static', filename='preference_quiz.js') }}"></script>
 
 
 </body>
+
 </html>
