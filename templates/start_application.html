@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Начать подачу заявки — SDU
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <span>SDU</span>
+
+        <div>
+            <strong>SDU</strong>
+            <small>University</small>
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="{{ url_for('home_page') }}">
+            Главная
+        </a>
+
+        <a href="{{ url_for('programs') }}">
+            Программы
+        </a>
+
+        <a href="{{ url_for('preference_quiz') }}">
+            Тест предпочтений
+        </a>
+
+    </nav>
+
+
+    <div class="user-menu">
+
+        {% if session.get("username") %}
+
+            <span class="navbar-user">
+                {{ session.get("username") }}
+            </span>
+
+        {% endif %}
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout-button"
+        >
+            Выйти
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="application-start-page">
+
+    <div class="application-back">
+
+        <a href="{{ url_for('programs') }}">
+            ← Назад к программам
+        </a>
+
+    </div>
+
+
+    <section class="application-start-card">
+
+        <div class="application-step-label">
+            ШАГ 1 ИЗ 4
+        </div>
+
+
+        <div class="application-progress">
+
+            <div class="application-progress-item active">
+
+                <span>1</span>
+                <p>Программа</p>
+
+            </div>
+
+            <div class="application-progress-line"></div>
+
+            <div class="application-progress-item">
+
+                <span>2</span>
+                <p>Документы</p>
+
+            </div>
+
+            <div class="application-progress-line"></div>
+
+            <div class="application-progress-item">
+
+                <span>3</span>
+                <p>Проверка</p>
+
+            </div>
+
+            <div class="application-progress-line"></div>
+
+            <div class="application-progress-item">
+
+                <span>4</span>
+                <p>Отправка</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="application-heading">
+
+            <p class="section-label">
+                ПОДАЧА ЗАЯВКИ
+            </p>
+
+            <h1>
+                Начать подачу заявки
+            </h1>
+
+            <p>
+                Проверьте выбранную программу
+                перед началом процесса поступления.
+            </p>
+
+        </div>
+
+
+        <div class="selected-program-card">
+
+            <div class="selected-program-code">
+                {{ program.code }}
+            </div>
+
+            <h2>
+                {{ program.name }}
+            </h2>
+
+
+            <div class="selected-program-meta">
+
+                <div>
+                    <span>Степень</span>
+                    <strong>
+                        {{ program.degree or "—" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Продолжительность</span>
+                    <strong>
+                        {{ program.duration or "—" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Язык</span>
+                    <strong>
+                        {{ program.language or "—" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Мин. балл на грант</span>
+                    <strong>
+                        {{ program.grant_score or "—" }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="application-note">
+
+            <div class="application-note-icon">
+                i
+            </div>
+
+            <p>
+                После начала подачи заявка будет
+                сохранена в статусе
+                <strong>Draft</strong>.
+                Вы сможете продолжить её позже.
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+            <div class="application-actions">
+
+                <a
+                    href="{{ url_for('programs') }}"
+                    class="application-cancel-button"
+                >
+                    Отмена
+                </a>
+
+                <button
+                    type="submit"
+                    class="application-primary-button"
+                >
+                    Начать заявку →
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>© 2026 SDU University</p>
+
+    <p>
+        Умный помощник для поступления
+    </p>
+
+</footer>
+
+
+</body>
+</html>

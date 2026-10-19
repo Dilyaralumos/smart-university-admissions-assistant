@@ -1507,3 +1507,702 @@ footer {
 
     border-color: #c9a44c;
 }
+/* =====================================================
+   START APPLICATION
+===================================================== */
+
+.program-application-action {
+    margin-top: 30px;
+}
+
+
+.apply-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 0 26px;
+
+    background: #d4b45c;
+    color: #071525;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+
+.apply-button:hover {
+    background: #e0c36e;
+    transform: translateY(-1px);
+}
+
+
+
+/* PAGE */
+
+.application-start-page,
+.application-dashboard {
+    min-height: calc(100vh - 82px);
+
+    padding: 70px 7% 100px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #071525 0%,
+            #091a2d 100%
+        );
+
+    color: #ffffff;
+}
+
+
+
+.application-back {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto 24px;
+}
+
+
+.application-back a {
+    color: #aeb9c5;
+
+    font-size: 13px;
+
+    text-decoration: none;
+}
+
+
+.application-back a:hover {
+    color: #d4b45c;
+}
+
+
+
+/* MAIN CARD */
+
+.application-start-card {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 42px;
+
+    background: #0a1b2d;
+
+    border: 1px solid #1c3047;
+    border-radius: 12px;
+}
+
+
+.application-step-label {
+    color: #d4b45c;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+
+    margin-bottom: 20px;
+}
+
+
+
+/* PROGRESS */
+
+.application-progress {
+    display: flex;
+    align-items: flex-start;
+
+    margin-bottom: 50px;
+}
+
+
+.application-progress-item {
+    width: 100px;
+
+    text-align: center;
+
+    color: #718091;
+}
+
+
+.application-progress-item span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    margin: 0 auto 8px;
+
+    border: 1px solid #34485d;
+    border-radius: 50%;
+
+    font-size: 12px;
+}
+
+
+.application-progress-item p {
+    margin: 0;
+
+    font-size: 11px;
+}
+
+
+.application-progress-item.active {
+    color: #ffffff;
+}
+
+
+.application-progress-item.active span {
+    background: #d4b45c;
+    border-color: #d4b45c;
+
+    color: #071525;
+
+    font-weight: 700;
+}
+
+
+.application-progress-line {
+    flex: 1;
+
+    height: 1px;
+
+    margin-top: 16px;
+
+    background: #26394e;
+}
+
+
+
+/* HEADING */
+
+.application-heading {
+    margin-bottom: 30px;
+}
+
+
+.application-heading h1 {
+    margin: 8px 0 10px;
+
+    font-size: 34px;
+    font-weight: 500;
+}
+
+
+.application-heading > p:last-child {
+    max-width: 650px;
+
+    color: #aeb9c5;
+
+    line-height: 1.6;
+}
+
+
+
+/* SELECTED PROGRAM */
+
+.selected-program-card {
+    padding: 28px;
+
+    background: #071525;
+
+    border: 1px solid #26394e;
+    border-radius: 10px;
+}
+
+
+.selected-program-code {
+    margin-bottom: 8px;
+
+    color: #d4b45c;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.selected-program-card h2 {
+    margin: 0 0 26px;
+
+    font-size: 24px;
+    font-weight: 500;
+}
+
+
+.selected-program-meta {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+
+.selected-program-meta > div {
+    padding: 16px;
+
+    background: #0a1b2d;
+
+    border: 1px solid #1c3047;
+    border-radius: 7px;
+}
+
+
+.selected-program-meta span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #718091;
+
+    font-size: 11px;
+}
+
+
+.selected-program-meta strong {
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+
+/* NOTE */
+
+.application-note {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin-top: 22px;
+    padding: 17px 18px;
+
+    background: rgba(212, 180, 92, 0.07);
+
+    border: 1px solid rgba(212, 180, 92, 0.25);
+    border-radius: 7px;
+}
+
+
+.application-note-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    border: 1px solid #d4b45c;
+    border-radius: 50%;
+
+    color: #d4b45c;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.application-note p {
+    margin: 0;
+
+    color: #aeb9c5;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+
+
+/* ACTION BUTTONS */
+
+.application-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+
+.application-cancel-button,
+.application-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding: 0 24px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+
+.application-cancel-button {
+    background: transparent;
+
+    border: 1px solid #34485d;
+
+    color: #c5ced8;
+}
+
+
+.application-primary-button {
+    background: #d4b45c;
+
+    border: 1px solid #d4b45c;
+
+    color: #071525;
+}
+
+
+.application-primary-button:hover {
+    background: #e0c36e;
+}
+
+
+.application-primary-button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+
+/* =====================================================
+   APPLICATION DETAILS
+===================================================== */
+
+.application-dashboard {
+    max-width: none;
+}
+
+
+.application-dashboard-header,
+.application-status-card,
+.application-next-step {
+    width: 100%;
+    max-width: 1000px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.application-dashboard-header {
+    margin-bottom: 26px;
+}
+
+
+.application-dashboard-header h1 {
+    margin: 8px 0;
+
+    font-size: 36px;
+    font-weight: 500;
+}
+
+
+.application-dashboard-header > p:last-child {
+    color: #d4b45c;
+}
+
+
+
+.application-status-card {
+    padding: 30px;
+
+    background: #0a1b2d;
+
+    border: 1px solid #1c3047;
+    border-radius: 10px;
+}
+
+
+.application-status-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+}
+
+
+.application-status-label {
+    color: #718091;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+.application-status-top h2 {
+    margin: 7px 0 0;
+
+    font-size: 25px;
+}
+
+
+.draft-badge {
+    padding: 7px 13px;
+
+    background: rgba(212, 180, 92, 0.08);
+
+    border: 1px solid #725e30;
+    border-radius: 999px;
+
+    color: #d4b45c;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+
+.application-status-progress {
+    display: flex;
+    align-items: flex-start;
+}
+
+
+.status-step {
+    width: 110px;
+
+    text-align: center;
+
+    color: #718091;
+}
+
+
+.status-step span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    margin: auto;
+
+    border: 1px solid #34485d;
+    border-radius: 50%;
+
+    font-size: 11px;
+}
+
+
+.status-step p {
+    margin-top: 8px;
+
+    font-size: 11px;
+}
+
+
+.status-step.active {
+    color: #ffffff;
+}
+
+
+.status-step.active span {
+    background: #d4b45c;
+    border-color: #d4b45c;
+
+    color: #071525;
+}
+
+
+.status-line {
+    flex: 1;
+
+    height: 1px;
+
+    margin-top: 15px;
+
+    background: #26394e;
+}
+
+
+
+.application-next-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-top: 22px;
+
+    padding: 28px;
+
+    background: #0a1b2d;
+
+    border: 1px solid #1c3047;
+    border-radius: 10px;
+}
+
+
+.application-next-step h2 {
+    margin: 8px 0;
+}
+
+
+.application-next-step p:last-child {
+    max-width: 580px;
+
+    color: #aeb9c5;
+
+    line-height: 1.55;
+}
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .application-start-card {
+        padding: 24px;
+    }
+
+
+    .selected-program-meta {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    .application-progress-item p,
+    .status-step p {
+        font-size: 9px;
+    }
+
+
+    .application-next-step {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .selected-program-meta {
+        grid-template-columns: 1fr;
+    }
+
+
+    .application-progress-line,
+    .status-line {
+        min-width: 15px;
+    }
+
+
+    .application-actions {
+        flex-direction: column-reverse;
+    }
+
+
+    .application-actions > * {
+        width: 100%;
+    }
+
+}
+/* =====================================================
+   APPLY PILL BUTTON
+===================================================== */
+
+.application-cta-wrap {
+    margin-top: 34px;
+}
+
+.application-pill-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 22px;
+
+    background: #d4b45c;
+
+    border: 1px solid rgba(212, 180, 92, 0.45);
+    border-radius: 999px;
+
+    color: #071525;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+}
+
+.application-pill-button:hover {
+    background: #d4b45c;
+    color: #071525;
+
+    border-color: #d4b45c;
+
+    transform: translateY(-1px);
+}
+
+.application-pill-button:active {
+    transform: translateY(0);
+}
+
+.programs-content a.application-pill-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+
+    padding: 14px 32px;
+
+    background: #d4b45c;
+    border: 1px solid #d4b45c;
+    border-radius: 999px;
+
+    color: #071525;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+
+    box-shadow: 0 8px 24px rgba(212, 180, 92, 0.25);
+    transition: 0.25s ease;
+}
+
+.programs-content a.application-pill-button:hover {
+    background: #e0c36e;
+    border-color: #e0c36e;
+    color: #071525;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(212, 180, 92, 0.35);
+}

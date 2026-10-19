@@ -1258,6 +1258,198 @@ def ent_search():
     selected_combination=combination,
     search_performed=True
 )
+
+
+# =========================================================
+# START APPLICATION
+# =========================================================
+
+@app.route(
+    "/apply/<int:program_id>",
+    methods=["GET", "POST"]
+)
+def start_application(program_id):
+
+    if not session.get("user_id"):
+
+        flash(
+            "Пожалуйста, войдите в аккаунт, чтобы подать заявку.",
+            "error"
+        )
+
+        return redirect(
+            url_for("login")
+        )
+
+    user_id = session["user_id"]
+
+    connection = get_db_connection()
+
+    cursor = connection.cursor(
+        cursor_factory=psycopg2.extras.RealDictCursor
+    )
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            code,
+            name,
+            degree,
+            duration,
+            language,
+            grant_score,
+            paid_score
+
+        FROM programs
+
+        WHERE id = %s
+        """,
+        (program_id,)
+    )
+
+    program = cursor.fetchone()
+
+    if program is None:
+
+        cursor.close()
+        connection.close()
+
+        return "Program not found", 404
+
+    if request.method == "POST":
+
+        cursor.execute(
+            """
+            SELECT id
+            FROM applications
+            WHERE user_id = %s
+              AND program_id = %s
+              AND status = 'Draft'
+            """,
+            (
+                user_id,
+                program_id
+            )
+        )
+
+        existing_application = cursor.fetchone()
+
+        if existing_application:
+
+            application_id = existing_application["id"]
+
+        else:
+
+            cursor.execute(
+                """
+                INSERT INTO applications (
+                    user_id,
+                    program_id,
+                    status
+                )
+                VALUES (
+                    %s,
+                    %s,
+                    'Draft'
+                )
+                RETURNING id
+                """,
+                (
+                    user_id,
+                    program_id
+                )
+            )
+
+            application_id = cursor.fetchone()["id"]
+
+            connection.commit()
+
+        cursor.close()
+        connection.close()
+
+        return redirect(
+            url_for(
+                "application_details",
+                application_id=application_id
+            )
+        )
+
+    cursor.close()
+    connection.close()
+
+    return render_template(
+        "start_application.html",
+        program=program
+    )
+
+# =========================================================
+# APPLICATION DETAILS
+# =========================================================
+
+@app.route(
+    "/application/<int:application_id>"
+)
+def application_details(application_id):
+
+    if not session.get("user_id"):
+
+        return redirect(
+            url_for("login")
+        )
+
+    user_id = session["user_id"]
+
+    connection = get_db_connection()
+
+    cursor = connection.cursor(
+        cursor_factory=psycopg2.extras.RealDictCursor
+    )
+
+    cursor.execute(
+        """
+        SELECT
+            a.id,
+            a.status,
+            a.created_at,
+
+            p.id AS program_id,
+            p.code,
+            p.name,
+            p.degree,
+            p.duration,
+            p.language
+
+        FROM applications a
+
+        JOIN programs p
+            ON p.id = a.program_id
+
+        WHERE
+            a.id = %s
+            AND
+            a.user_id = %s
+        """,
+        (
+            application_id,
+            user_id
+        )
+    )
+
+    application = cursor.fetchone()
+
+    cursor.close()
+    connection.close()
+
+    if application is None:
+
+        return "Application not found", 404
+
+    return render_template(
+        "application_details.html",
+        application=application
+    )
+
 # =========================================================
 # PREFERENCE QUIZ
 # =========================================================

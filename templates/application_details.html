@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Моя заявка — SDU
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <span>SDU</span>
+
+        <div>
+            <strong>SDU</strong>
+            <small>University</small>
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="{{ url_for('home_page') }}">
+            Главная
+        </a>
+
+        <a href="{{ url_for('programs') }}">
+            Программы
+        </a>
+
+        <a href="{{ url_for('preference_quiz') }}">
+            Тест предпочтений
+        </a>
+
+    </nav>
+
+
+    <div class="user-menu">
+
+        <span class="navbar-user">
+            {{ session.get("username") }}
+        </span>
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout-button"
+        >
+            Выйти
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="application-dashboard">
+
+
+    <section class="application-dashboard-header">
+
+        <p class="section-label">
+            МОЯ ЗАЯВКА
+        </p>
+
+        <h1>
+            {{ application.name }}
+        </h1>
+
+        <p>
+            {{ application.code }}
+        </p>
+
+    </section>
+
+
+    <section class="application-status-card">
+
+        <div class="application-status-top">
+
+            <div>
+
+                <span class="application-status-label">
+                    ТЕКУЩИЙ СТАТУС
+                </span>
+
+                <h2>
+                    Черновик
+                </h2>
+
+            </div>
+
+            <span class="draft-badge">
+                Draft
+            </span>
+
+        </div>
+
+
+        <div class="application-status-progress">
+
+            <div class="status-step active">
+
+                <span>✓</span>
+                <p>Draft</p>
+
+            </div>
+
+            <div class="status-line"></div>
+
+            <div class="status-step">
+
+                <span>2</span>
+                <p>Submitted</p>
+
+            </div>
+
+            <div class="status-line"></div>
+
+            <div class="status-step">
+
+                <span>3</span>
+                <p>Under Review</p>
+
+            </div>
+
+            <div class="status-line"></div>
+
+            <div class="status-step">
+
+                <span>4</span>
+                <p>Decision</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="application-next-step">
+
+        <div>
+
+            <p class="section-label">
+                СЛЕДУЮЩИЙ ШАГ
+            </p>
+
+            <h2>
+                Подготовьте документы
+            </h2>
+
+            <p>
+                Следующим шагом вы сможете загрузить
+                документы, необходимые для поступления.
+            </p>
+
+        </div>
+
+        <button
+            class="application-primary-button"
+            disabled
+        >
+            Загрузка документов — Sprint 4
+        </button>
+
+    </section>
+
+
+</main>
+
+
+</body>
+</html>

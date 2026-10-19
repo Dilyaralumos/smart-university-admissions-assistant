@@ -5,19 +5,13 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
         SDU University — Образовательные программы
     </title>
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 
@@ -59,10 +53,7 @@
                 Главная
             </a>
 
-            <a
-                href="{{ url_for('programs') }}"
-                class="active"
-            >
+            <a href="{{ url_for('programs') }}" class="active">
                 Программы
             </a>
 
@@ -77,17 +68,14 @@
 
             {% if session.get("username") %}
 
-                <span class="navbar-user">
-                    {{ session.get("username") }}
-                </span>
+            <span class="navbar-user">
+                {{ session.get("username") }}
+            </span>
 
             {% endif %}
 
 
-            <a
-                href="{{ url_for('logout') }}"
-                class="logout-button"
-            >
+            <a href="{{ url_for('logout') }}" class="logout-button">
                 Выйти
             </a>
 
@@ -139,32 +127,68 @@
             {% if program_groups %}
 
 
-                {% for group in program_groups %}
+            {% for group in program_groups %}
 
 
-                    <details class="subject-card">
+            <details class="subject-card">
 
 
-                        <!-- SUBJECT GROUP HEADER -->
+                <!-- SUBJECT GROUP HEADER -->
+
+                <summary>
+
+
+                    <span class="subject-number">
+
+                        {{ "%02d"|format(loop.index) }}
+
+                    </span>
+
+
+                    <strong class="subject-title">
+
+                        {{ group.label }}
+
+                    </strong>
+
+
+                    <span class="subject-arrow">
+                        +
+                    </span>
+
+
+                </summary>
+
+
+
+                <!-- PROGRAMS INSIDE SUBJECT GROUP -->
+
+                <div class="programs-content">
+
+
+                    {% for program in group.programs %}
+
+
+                    <details class="program-item">
+
+
+                        <!-- PROGRAM HEADER -->
 
                         <summary>
 
 
-                            <span class="subject-number">
+                            <span class="program-summary-title">
 
-                                {{ "%02d"|format(loop.index) }}
+                                <strong>
+                                    {{ program.code }}
+                                </strong>
+
+                                {{ program.name }}
 
                             </span>
 
 
-                            <strong class="subject-title">
-
-                                {{ group.label }}
-
-                            </strong>
-
-
-                            <span class="subject-arrow">
+                            <span class="program-arrow">
                                 +
                             </span>
 
@@ -173,354 +197,324 @@
 
 
 
-                        <!-- PROGRAMS INSIDE SUBJECT GROUP -->
-
-                        <div class="programs-content">
-
-
-                            {% for program in group.programs %}
-
-
-                                <details class="program-item">
-
-
-                                    <!-- PROGRAM HEADER -->
-
-                                    <summary>
-
-
-                                        <span class="program-summary-title">
-
-                                            <strong>
-                                                {{ program.code }}
-                                            </strong>
-
-                                            {{ program.name }}
-
-                                        </span>
-
-
-                                        <span class="program-arrow">
-                                            +
-                                        </span>
-
-
-                                    </summary>
-
-
-
-                                    <!-- =========================================
+                        <!-- =========================================
                                          PROGRAM DETAILS
                                     ========================================== -->
 
-                                    <div class="program-details">
+                        <div class="program-details">
 
 
-                                        <!-- PROGRAM DETAILS HEADER -->
+                            <!-- PROGRAM DETAILS HEADER -->
 
-                                        <div class="program-details-header">
+                            <div class="program-details-header">
 
-                                            <p class="program-label">
-                                                ОБРАЗОВАТЕЛЬНАЯ ПРОГРАММА
-                                            </p>
+                                <p class="program-label">
+                                    ОБРАЗОВАТЕЛЬНАЯ ПРОГРАММА
+                                </p>
 
-                                            <h3>
-                                                {{ program.name }}
-                                            </h3>
+                                <h3>
+                                    {{ program.name }}
+                                </h3>
 
-                                            <p class="program-code">
-                                                {{ program.code }}
-                                            </p>
+                                <p class="program-code">
+                                    {{ program.code }}
+                                </p>
 
-                                        </div>
+                            </div>
 
 
 
-                                        <!-- DESCRIPTION -->
+                            <!-- DESCRIPTION -->
 
-                                        {% if program.description %}
+                            {% if program.description %}
 
-                                            <div class="program-description">
+                            <div class="program-description">
 
-                                                <p>
-                                                    {{ program.description }}
-                                                </p>
+                                <p>
+                                    {{ program.description }}
+                                </p>
 
-                                            </div>
+                            </div>
+
+                            {% endif %}
+
+
+
+                            <!-- GENERAL INFO -->
+
+                            <div class="program-info-grid">
+
+
+                                <!-- DEGREE -->
+
+                                <div class="info-card">
+
+                                    <span>
+                                        Степень
+                                    </span>
+
+                                    <strong>
+
+                                        {% if program.degree %}
+
+                                        {{ program.degree }}
+
+                                        {% else %}
+
+                                        —
 
                                         {% endif %}
 
+                                    </strong>
 
+                                </div>
 
-                                        <!-- GENERAL INFO -->
 
-                                        <div class="program-info-grid">
 
+                                <!-- DURATION -->
 
-                                            <!-- DEGREE -->
+                                <div class="info-card">
 
-                                            <div class="info-card">
+                                    <span>
+                                        Продолжительность
+                                    </span>
 
-                                                <span>
-                                                    Степень
-                                                </span>
+                                    <strong>
 
-                                                <strong>
+                                        {% if program.duration %}
 
-                                                    {% if program.degree %}
+                                        {{ program.duration }}
 
-                                                        {{ program.degree }}
+                                        {% else %}
 
-                                                    {% else %}
-
-                                                        —
-
-                                                    {% endif %}
-
-                                                </strong>
-
-                                            </div>
-
-
-
-                                            <!-- DURATION -->
-
-                                            <div class="info-card">
-
-                                                <span>
-                                                    Продолжительность
-                                                </span>
-
-                                                <strong>
-
-                                                    {% if program.duration %}
-
-                                                        {{ program.duration }}
-
-                                                    {% else %}
-
-                                                        —
-
-                                                    {% endif %}
-
-                                                </strong>
-
-                                            </div>
-
-
-
-                                            <!-- ECTS -->
-
-                                            <div class="info-card">
-
-                                                <span>
-                                                    ECTS
-                                                </span>
-
-                                                <strong>
-
-                                                    {% if program.ects %}
-
-                                                        {{ program.ects }}
-
-                                                    {% else %}
-
-                                                        —
-
-                                                    {% endif %}
-
-                                                </strong>
-
-                                            </div>
-
-
-
-                                            <!-- GRANT SCORE -->
-
-                                            <div class="info-card">
-
-                                                <span>
-                                                    Минимальный балл на грант
-                                                </span>
-
-                                                <strong>
-
-                                                    {% if program.grant_score is not none %}
-
-                                                        {{ program.grant_score }}
-
-                                                    {% else %}
-
-                                                        —
-
-                                                    {% endif %}
-
-                                                </strong>
-
-                                            </div>
-
-
-
-                                            <!-- PAID SCORE -->
-
-                                            <div class="info-card">
-
-                                                <span>
-                                                    Минимальный балл на платное обучение
-                                                </span>
-
-                                                <strong>
-
-                                                    {% if program.paid_score is not none %}
-
-                                                        {{ program.paid_score }}
-
-                                                    {% else %}
-
-                                                        —
-
-                                                    {% endif %}
-
-                                                </strong>
-
-                                            </div>
-
-
-
-                                            <!-- LANGUAGE -->
-
-                                            <div class="info-card">
-
-                                                <span>
-                                                    Язык обучения
-                                                </span>
-
-                                                <strong>
-
-                                                    {% if program.language %}
-
-                                                        {{ program.language }}
-
-                                                    {% else %}
-
-                                                        —
-
-                                                    {% endif %}
-
-                                                </strong>
-
-                                            </div>
-
-
-                                        </div>
-
-
-
-                                        <!-- DIRECTIONS -->
-
-                                        {% if program.directions %}
-
-                                            <div class="program-section">
-
-                                                <h4>
-                                                    Основные направления обучения
-                                                </h4>
-
-                                                <p>
-                                                    {{ program.directions }}
-                                                </p>
-
-                                            </div>
+                                        —
 
                                         {% endif %}
 
+                                    </strong>
 
-
-                                        <!-- SKILLS -->
-
-                                        {% if program.skills %}
-
-                                            <div class="program-section">
-
-                                                <h4>
-                                                    Практические навыки
-                                                </h4>
-
-                                                <p>
-                                                    {{ program.skills }}
-                                                </p>
-
-                                            </div>
-
-                                        {% endif %}
+                                </div>
 
 
 
-                                        <!-- CAREER -->
+                                <!-- ECTS -->
 
-                                        {% if program.career %}
+                                <div class="info-card">
 
-                                            <div class="program-section">
+                                    <span>
+                                        ECTS
+                                    </span>
 
-                                                <h4>
-                                                    Карьерные возможности
-                                                </h4>
+                                    <strong>
 
-                                                <p>
-                                                    {{ program.career }}
-                                                </p>
+                                        {% if program.ects %}
 
-                                            </div>
+                                        {{ program.ects }}
+
+                                        {% else %}
+
+                                        —
 
                                         {% endif %}
 
+                                    </strong>
+
+                                </div>
 
 
-                                        <!-- DISCIPLINES -->
 
-                                        {% if program.disciplines %}
+                                <!-- GRANT SCORE -->
 
-                                            <div class="program-section">
+                                <div class="info-card">
 
-                                                <h4>
-                                                    Изучаемые дисциплины
-                                                </h4>
+                                    <span>
+                                        Минимальный балл на грант
+                                    </span>
 
-                                                <p>
-                                                    {{ program.disciplines }}
-                                                </p>
+                                    <strong>
 
-                                            </div>
+                                        {% if program.grant_score is not none %}
+
+                                        {{ program.grant_score }}
+
+                                        {% else %}
+
+                                        —
 
                                         {% endif %}
 
+                                    </strong>
 
-                                    </div>
-
-
-                                </details>
+                                </div>
 
 
-                            {% endfor %}
+
+                                <!-- PAID SCORE -->
+
+                                <div class="info-card">
+
+                                    <span>
+                                        Минимальный балл на платное обучение
+                                    </span>
+
+                                    <strong>
+
+                                        {% if program.paid_score is not none %}
+
+                                        {{ program.paid_score }}
+
+                                        {% else %}
+
+                                        —
+
+                                        {% endif %}
+
+                                    </strong>
+
+                                </div>
 
 
-                        </div>
+
+                                <!-- LANGUAGE -->
+
+                                <div class="info-card">
+
+                                    <span>
+                                        Язык обучения
+                                    </span>
+
+                                    <strong>
+
+                                        {% if program.language %}
+
+                                        {{ program.language }}
+
+                                        {% else %}
+
+                                        —
+
+                                        {% endif %}
+
+                                    </strong>
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <!-- DIRECTIONS -->
+
+                            {% if program.directions %}
+
+                            <div class="program-section">
+
+                                <h4>
+                                    Основные направления обучения
+                                </h4>
+
+                                <p>
+                                    {{ program.directions }}
+                                </p>
+
+                            </div>
+
+                            {% endif %}
+
+
+
+                            <!-- SKILLS -->
+
+                            {% if program.skills %}
+
+                            <div class="program-section">
+
+                                <h4>
+                                    Практические навыки
+                                </h4>
+
+                                <p>
+                                    {{ program.skills }}
+                                </p>
+
+                            </div>
+
+                            {% endif %}
+
+
+
+                            <!-- CAREER -->
+
+                            {% if program.career %}
+
+                            <div class="program-section">
+
+                                <h4>
+                                    Карьерные возможности
+                                </h4>
+
+                                <p>
+                                    {{ program.career }}
+                                </p>
+
+                            </div>
+
+                            {% endif %}
+
+
+
+                            <!-- DISCIPLINES -->
+
+                            {% if program.disciplines %}
+
+                            <div class="program-section">
+
+                                <h4>
+                                    Изучаемые дисциплины
+                                </h4>
+
+                                <p>
+                                    {{ program.disciplines }}
+                                </p>
+
+                            </div>
+
+                            {% endif %}
+
+                            <div class="application-cta-wrap">
+
+                                <a href="{{ url_for('start_application', program_id=program.id) }}"
+                                    class="application-pill-button">
+                                    ПОДАТЬ ЗАЯВКУ
+                                </a>
+
+                            </div>
 
 
                     </details>
 
 
-                {% endfor %}
+                    {% endfor %}
+
+
+                </div>
+
+
+            </details>
+
+
+            {% endfor %}
 
 
             {% else %}
 
 
-                <div class="search-message">
+            <div class="search-message">
 
-                    Образовательные программы пока не найдены.
+                Образовательные программы пока не найдены.
 
-                </div>
+            </div>
 
 
             {% endif %}
@@ -558,10 +552,7 @@
 
 
 
-            <form
-                action="{{ url_for('ent_search') }}"
-                method="GET"
-            >
+            <form action="{{ url_for('ent_search') }}" method="GET">
 
 
                 <!-- ENT SCORE -->
@@ -573,16 +564,8 @@
                     </label>
 
 
-                    <input
-                        type="number"
-                        id="score"
-                        name="score"
-                        min="0"
-                        max="140"
-                        placeholder="Например: 120"
-                        value="{{ search_score if search_score is defined else '' }}"
-                        required
-                    >
+                    <input type="number" id="score" name="score" min="0" max="140" placeholder="Например: 120"
+                        value="{{ search_score if search_score is defined else '' }}" required>
 
                 </div>
 
@@ -597,11 +580,7 @@
                     </label>
 
 
-                    <select
-                        id="combination"
-                        name="combination"
-                        required
-                    >
+                    <select id="combination" name="combination" required>
 
 
                         <option value="">
@@ -612,23 +591,12 @@
                         {% for combination in combinations %}
 
 
-                            <option
-                                value="{{ combination.value }}"
+                        <option value="{{ combination.value }}" {% if selected_combination is defined and
+                            selected_combination==combination.value %} selected {% endif %}>
 
-                                {% if
-                                    selected_combination is defined
-                                    and
-                                    selected_combination == combination.value
-                                %}
+                            {{ combination.label }}
 
-                                    selected
-
-                                {% endif %}
-                            >
-
-                                {{ combination.label }}
-
-                            </option>
+                        </option>
 
 
                         {% endfor %}
@@ -658,11 +626,11 @@
 
             {% if search_error %}
 
-                <div class="search-message">
+            <div class="search-message">
 
-                    {{ search_error }}
+                {{ search_error }}
 
-                </div>
+            </div>
 
             {% endif %}
 
@@ -678,191 +646,191 @@
         {% if search_performed %}
 
 
-            <section class="search-results">
+        <section class="search-results">
 
 
-                <div class="results-heading">
+            <div class="results-heading">
 
 
-                    <p class="section-label">
-                        РЕЗУЛЬТАТЫ ПОДБОРА
-                    </p>
+                <p class="section-label">
+                    РЕЗУЛЬТАТЫ ПОДБОРА
+                </p>
 
 
-                    <h2>
-                        Программы по вашим результатам ЕНТ
-                    </h2>
+                <h2>
+                    Программы по вашим результатам ЕНТ
+                </h2>
 
 
-                    {% if search_score is defined %}
+                {% if search_score is defined %}
 
-                        <p class="user-score-text">
+                <p class="user-score-text">
 
-                            Ваш балл ЕНТ:
+                    Ваш балл ЕНТ:
 
-                            <strong>
-                                {{ search_score }}
-                            </strong>
+                    <strong>
+                        {{ search_score }}
+                    </strong>
 
-                        </p>
+                </p>
 
-                    {% endif %}
+                {% endif %}
+
+
+            </div>
+
+
+
+            {% if ent_results %}
+
+
+            {% for program in ent_results %}
+
+
+            <div class="program-result">
+
+
+                <!-- RESULT HEADER -->
+
+                <div class="program-result-header">
+
+
+                    <div>
+
+
+                        <span class="program-result-code">
+
+                            {{ program.code }}
+
+                        </span>
+
+
+                        <h3>
+
+                            {{ program.name }}
+
+                        </h3>
+
+
+                    </div>
 
 
                 </div>
 
 
 
-                {% if ent_results %}
+                <!-- SCORE REQUIREMENTS -->
 
+                <div class="ent-score-requirements">
 
-                    {% for program in ent_results %}
 
+                    <div>
 
-                        <div class="program-result">
+                        <span>
+                            Минимальный балл на грант
+                        </span>
 
+                        <strong>
 
-                            <!-- RESULT HEADER -->
+                            {% if program.grant_min_score is not none %}
 
-                            <div class="program-result-header">
-
-
-                                <div>
-
-
-                                    <span class="program-result-code">
-
-                                        {{ program.code }}
-
-                                    </span>
-
-
-                                    <h3>
-
-                                        {{ program.name }}
-
-                                    </h3>
-
-
-                                </div>
-
-
-                            </div>
-
-
-
-                            <!-- SCORE REQUIREMENTS -->
-
-                            <div class="ent-score-requirements">
-
-
-                                <div>
-
-                                    <span>
-                                        Минимальный балл на грант
-                                    </span>
-
-                                    <strong>
-
-                                        {% if program.grant_min_score is not none %}
-
-                                            {{ program.grant_min_score }}
-
-                                        {% else %}
-
-                                            —
-
-                                        {% endif %}
-
-                                    </strong>
-
-                                </div>
-
-
-
-                                <div>
-
-                                    <span>
-                                        Минимальный балл на платное обучение
-                                    </span>
-
-                                    <strong>
-
-                                        {% if program.paid_min_score is not none %}
-
-                                            {{ program.paid_min_score }}
-
-                                        {% else %}
-
-                                            —
-
-                                        {% endif %}
-
-                                    </strong>
-
-                                </div>
-
-
-                            </div>
-
-
-
-                            <!-- STATUS -->
-
-                            {% if program.status == "eligible_grant" %}
-
-
-                                <div class="status green">
-
-                                    ✓ {{ program.message }}
-
-                                </div>
-
-
-                            {% elif program.status == "eligible_paid" %}
-
-
-                                <div class="status yellow">
-
-                                    {{ program.message }}
-
-                                </div>
-
+                            {{ program.grant_min_score }}
 
                             {% else %}
 
-
-                                <div class="status red">
-
-                                    {{ program.message }}
-
-                                </div>
-
+                            —
 
                             {% endif %}
 
+                        </strong>
 
-                        </div>
+                    </div>
 
 
-                    {% endfor %}
+
+                    <div>
+
+                        <span>
+                            Минимальный балл на платное обучение
+                        </span>
+
+                        <strong>
+
+                            {% if program.paid_min_score is not none %}
+
+                            {{ program.paid_min_score }}
+
+                            {% else %}
+
+                            —
+
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                {% if program.status == "eligible_grant" %}
+
+
+                <div class="status green">
+
+                    ✓ {{ program.message }}
+
+                </div>
+
+
+                {% elif program.status == "eligible_paid" %}
+
+
+                <div class="status yellow">
+
+                    {{ program.message }}
+
+                </div>
 
 
                 {% else %}
 
 
-                    <div class="search-message">
+                <div class="status red">
 
-                        По выбранной комбинации
-                        программ не найдено.
+                    {{ program.message }}
 
-                    </div>
+                </div>
 
 
                 {% endif %}
 
 
-            </section>
+            </div>
+
+
+            {% endfor %}
+
+
+            {% else %}
+
+
+            <div class="search-message">
+
+                По выбранной комбинации
+                программ не найдено.
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
 
 
         {% endif %}
