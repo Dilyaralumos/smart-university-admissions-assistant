@@ -1,0 +1,65 @@
+.sdu-chat { --chat-navy:#142b35; --chat-gold:#a9c582; --chat-ink:#243348; font-family:Arial,sans-serif; position:fixed; right:28px; bottom:24px; z-index:1100; color:var(--chat-ink); }
+.sdu-chat *, .sdu-chat *::before, .sdu-chat *::after { box-sizing:border-box; }
+.sdu-chat [hidden] { display:none !important; }
+.sdu-chat button { font:inherit; cursor:pointer; margin:0; }
+.sdu-chat button:disabled { cursor:wait; opacity:.55; }
+.sdu-chat button:focus-visible, .sdu-chat textarea:focus-visible, .sdu-chat a:focus-visible { outline:3px solid #417260; outline-offset:3px; }
+.sdu-chat-launcher { display:flex; align-items:center; gap:12px; width:auto; padding:16px 21px; border:1px solid #c7daa7; border-radius:50px; background:var(--chat-navy); color:#e2edbc; box-shadow:0 8px 28px #142b3526; font-size:14px !important; font-weight:600 !important; transition:transform .2s,box-shadow .2s; }
+.sdu-chat-launcher:hover { background:#285943; transform:translateY(-2px); box-shadow:0 12px 30px #142b3538; }
+.sdu-chat-online { width:6px; height:6px; border-radius:50%; background:#c7daa7; margin-left:4px; }
+.sdu-chat-panel { position:absolute; right:0; bottom:76px; width:420px; height:640px; max-height:calc(100dvh - 124px); display:flex; flex-direction:column; overflow:hidden; border:1px solid #ddd8cb; border-radius:20px; background:#fafbf8; box-shadow:0 22px 70px #142b3533; }
+.sdu-chat-header { display:flex; align-items:center; gap:12px; padding:21px 20px; background:var(--chat-navy); color:#fff; flex-shrink:0; }
+.sdu-chat-avatar { display:grid; place-items:center; width:39px; height:42px; border:1px solid #9db58d; border-radius:11px 11px 18px 18px; color:#e2edbc; font:27px Georgia,serif; }
+.sdu-chat-heading { flex:1; }
+.sdu-chat-heading h2 { color:#fff; font-size:16px; line-height:1.4; margin:0 0 3px; font-weight:600; }
+.sdu-chat-heading p { margin:0; color:#b7c0cc; font-size:11px; line-height:1.4; }
+.sdu-chat .sdu-chat-icon { display:grid; place-items:center; width:30px; height:30px; padding:0; border:0; background:transparent; color:#bcc6d3; font-size:27px; border-radius:8px; }
+.sdu-chat .sdu-chat-icon:hover { background:#ffffff12; color:#fff; }
+.sdu-chat-source-note { display:flex; align-items:center; gap:8px; padding:11px 20px; color:#4d6342; background:#edf2e5; font-size:10px; border-bottom:1px solid #d6e2cb; flex-shrink:0; }
+.sdu-chat-source-note span { color:#527444; font-size:13px; }
+.sdu-chat-messages { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:23px 20px; scrollbar-width:thin; scrollbar-color:#d4d7da transparent; }
+.sdu-chat-welcome { padding:4px 2px 10px; }
+.sdu-chat-eyebrow { color:#446b3b; font-size:9px; font-weight:700; letter-spacing:1.8px; }
+.sdu-chat-welcome h3 { font:30px/1.15 Georgia,serif; color:var(--chat-navy); margin:14px 0; letter-spacing:-.6px; }
+.sdu-chat-welcome p { color:#79808b; font-size:12px; line-height:1.75; margin:0 0 23px; max-width:310px; }
+.sdu-chat-suggestions { display:grid; gap:8px; }
+.sdu-chat-suggestions button { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border:1px solid #e5e2d9; background:#fff; border-radius:9px; color:#475467; font-size:12px; text-align:left; }
+.sdu-chat-suggestions button:hover { background:#f0f5e8; border-color:#b2c798; }
+.sdu-chat-suggestions span { color:#527444; font-size:16px; }
+.sdu-chat-message { margin:0 0 18px; font-size:13px; line-height:1.65; overflow-wrap:anywhere; }
+.sdu-chat-message-label { display:block; margin:0 0 6px 2px; color:#8b929e; font-size:9px; letter-spacing:1.2px; text-transform:uppercase; }
+.sdu-chat-message-text { padding:13px 15px; background:#fff; border:1px solid #e9e6dd; border-radius:2px 13px 13px; color:#344054; white-space:pre-wrap; }
+.sdu-chat-message.user { margin-left:32px; }
+.sdu-chat-message.user .sdu-chat-message-label { text-align:right; }
+.sdu-chat-message.user .sdu-chat-message-text { background:#e9edf2; border-color:#e1e6ed; border-radius:13px 2px 13px 13px; color:#26374d; }
+.sdu-chat-sources { display:grid; gap:5px; margin-top:10px; }
+.sdu-chat-sources a { display:block; padding:8px 10px; color:#3c6234; font-size:10px; line-height:1.5; background:#edf3e5; border:1px solid #d2dfc5; border-radius:6px; text-decoration:none; }
+.sdu-chat-sources a:hover { background:#e2edce; }
+.sdu-chat-source-date { color:#8a8f98; font-size:9px; margin-top:7px; }
+.sdu-chat-typing { display:flex; align-items:center; gap:6px; padding:14px; width:66px; border-radius:12px; background:#fff; border:1px solid #e9e6dd; }
+.sdu-chat-typing i { width:5px; height:5px; background:#6b8b50; border-radius:50%; animation:sdu-pulse 1.1s infinite alternate; }
+.sdu-chat-typing i:nth-child(2) { animation-delay:.2s; }
+.sdu-chat-typing i:nth-child(3) { animation-delay:.4s; }
+@keyframes sdu-pulse { to { opacity:.25; transform:translateY(-3px); } }
+.sdu-chat .sdu-chat-form { display:block; margin:0; padding:15px 18px 13px; border-top:1px solid #e8e4d9; background:#fff; flex-shrink:0; }
+.sdu-chat-input-row { display:flex; align-items:flex-end; padding:6px; border:1px solid #dfded8; border-radius:12px; background:#fafaf8; }
+.sdu-chat-input-row:focus-within { border-color:#6b8b50; box-shadow:0 0 0 2px #a9c58215; }
+.sdu-chat textarea { flex:1; min-width:0; max-height:100px; resize:none; border:0; padding:9px 7px; background:transparent; color:#243348; font:12px/1.5 Arial,sans-serif; box-shadow:none; outline:none; }
+.sdu-chat textarea::placeholder { color:#959ba3; }
+.sdu-chat .sdu-chat-send { display:grid; place-items:center; flex-shrink:0; width:35px; height:35px; padding:0; background:var(--chat-navy); color:#e2edbc; border:0; border-radius:8px; }
+.sdu-chat .sdu-chat-send:hover { background:#293f5b; }
+.sdu-chat-bottom { display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; }
+.sdu-chat-bottom span { font-size:8px; color:#9297a0; line-height:1.5; }
+.sdu-chat-bottom button { width:auto; padding:3px 0; background:transparent; color:#3c6234; font-size:9px; white-space:nowrap; border:0; border-radius:0; }
+.sdu-chat-bottom button:hover { background:transparent; text-decoration:underline; }
+.sdu-chat-error { color:#a44232; font-size:11px; line-height:1.5; background:#fff0ec; padding:9px 18px; }
+.sdu-chat-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:520px) { .sdu-chat { right:14px; bottom:14px; } .sdu-chat-panel { width:calc(100vw - 28px); bottom:70px; max-height:calc(100dvh - 108px); } .sdu-chat-launcher { padding:14px 18px; } .sdu-chat-header { padding:17px; } }
+@media(prefers-reduced-motion:reduce) { .sdu-chat * { animation:none !important; transition:none !important; } }
+
+/* Align the assistant with the shared interface. */
+.sdu-chat-heading h2{font-size:17px}.sdu-chat-heading p{font-size:12px}.sdu-chat-source-note{font-size:11px}.sdu-chat-welcome p{font-size:13px}.sdu-chat-suggestions button{font-size:13px;min-height:44px}.sdu-chat-message{font-size:14px}.sdu-chat-message-label{font-size:10px}.sdu-chat-sources a{font-size:12px;min-height:44px}.sdu-chat-source-date{font-size:10px}.sdu-chat textarea{font-size:14px}.sdu-chat-bottom span{font-size:10px}.sdu-chat-bottom button{font-size:11px;min-height:44px}.sdu-chat .sdu-chat-icon{width:44px;height:44px}.sdu-chat .sdu-chat-send{width:44px;height:44px}.sdu-chat-error{font-size:13px}.sdu-chat-eyebrow{font-size:10px}.sdu-chat-launcher{min-height:52px}.sdu-chat .sdu-chat-form{padding-bottom:8px}
+@media(max-width:640px){.sdu-chat{right:14px;bottom:14px}.sdu-chat-panel{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 100px)}.has-comparison .sdu-chat-panel{max-height:calc(100dvh - 170px)}.sdu-chat-bottom span{font-size:9px}}
+.wizard-page .sdu-chat-launcher{width:56px;height:56px;padding:16px;justify-content:center}.wizard-page .sdu-chat-launcher>span{display:none}
+@media(max-width:640px){.sdu-chat-launcher{width:54px;height:54px;padding:15px;justify-content:center}.sdu-chat-launcher>span{display:none}}
+.wizard-page .sdu-chat-launcher{display:none}.wizard-page .sdu-chat-panel{bottom:0;max-height:calc(100dvh - 48px)}

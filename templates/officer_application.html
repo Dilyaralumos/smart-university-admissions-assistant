@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Заявка №{{ application.id }} — SDU Guide{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}">{% endblock %}
+{% block content %}
+{% set can_decide = application.status in ['Submitted', 'Under Review'] %}
+<div class="admissions-shell officer-application">
+  <div class="officer-breadcrumb">
+    <span class="admissions-status">{{ application_statuses.get(application.status, application.status) }}</span></div>
+  <header class="officer-page-bar">
+    <div><p class="admissions-kicker">ЗАЯВКА №{{ application.id }}</p><h1>{{ application.applicant_name }}</h1></div>
+    {% if can_decide %}
+      {% if active_tab == 'overview' %}<button class="button primary officer-primary-action" type="submit" form="decision-form">Сохранить решение →</button>
+      {% else %}<a class="button primary officer-primary-action" href="{{ url_for('review.officer_application', application_id=application.id) }}#decision-panel">Перейти к решению →</a>{% endif %}
+    {% endif %}
+  </header>
+  <p class="admissions-note officer-program-caption">{{ application.program_code }} · {{ application.program_name }}</p>
+  <nav class="officer-tabs" aria-label="Разделы заявки">
+    <a href="{{ url_for('review.officer_application', application_id=application.id) }}" {% if active_tab == 'overview' %}aria-current="page"{% endif %}>Данные и решение</a>
+    <a href="{{ url_for('review.officer_application', application_id=application.id, tab='history') }}" {% if active_tab == 'history' %}aria-current="page"{% endif %}>История статусов <span>{{ events|length }}</span></a>
+    <a href="{{ url_for('review.officer_application', application_id=application.id, tab='documents') }}" {% if active_tab == 'documents' %}aria-current="page"{% endif %}>Документы <span>{{ documents|length }}</span></a>
+  </nav>
+
+  {% if active_tab == 'overview' %}
+    {% if can_decide %}
+    <section class="admissions-panel decision-panel" id="decision-panel" aria-labelledby="decision-title">
+      <h2 id="decision-title">Решение по заявке</h2>
+      <p class="admissions-note">{% if application.status == 'Submitted' %}Начните рассмотрение заявки. Абитуриент увидит обновление в своей истории.{% else %}Выберите итоговый статус. При отклонении обязательно укажите причину.{% endif %}</p>
+      <form id="decision-form" method="post" action="{{ url_for('review.decide_application', application_id=application.id) }}" class="decision-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="decision-status">Новый статус</label>
+          <select id="decision-status" name="status" required>
+            {% if application.status == 'Submitted' %}<option value="Under Review">На рассмотрении</option>
+            {% else %}<option value="Accepted">Принята</option><option value="Rejected">Отклонена</option>{% endif %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="decision-note">Комментарий для абитуриента</label>
+          <textarea id="decision-note" name="note" rows="1" maxlength="500" placeholder="Напишите комментарий или причину отказа" aria-describedby="decision-note-hint"></textarea>
+          <p class="field-hint" id="decision-note-hint">До 500 символов. При отклонении причина обязательна.</p>
+        </div>
+      </form>
+    </section>
+    {% else %}<p class="admissions-note officer-final-notice">Решение уже принято. Подробности доступны во вкладке «История статусов».</p>{% endif %}
+    <section class="admissions-panel" aria-labelledby="facts-title"><h2 id="facts-title">Данные абитуриента</h2>
+      {% include 'partials/application_facts.html' %}
+      <p class="admissions-note">Отправлена {{ application.submitted_at|local_time }} · время Алматы</p>
+    </section>
+  {% elif active_tab == 'history' %}
+    <section class="admissions-panel" aria-labelledby="history-title">
+      <h2 id="history-title">История статусов</h2>
+      <ol class="admissions-timeline">
+        <li><strong>Черновик создан</strong><time>{{ application.created_at|local_time }}</time></li>
+        {% for event in events %}<li><strong>{{ application_statuses.get(event.status, event.status) }}</strong><time>{{ event.occurred_at|local_time }}</time>{% if event.note %}<p class="admissions-event-note">{{ event.note }}</p>{% endif %}</li>{% endfor %}
+      </ol>
+    </section>
+  {% else %}
+    <section class="admissions-panel" aria-labelledby="documents-title">
+      <h2 id="documents-title">Документы заявки</h2>
+      <p class="admissions-note">Скачайте файл для просмотра. Открытие документа не меняет статус заявки.</p>
+      <ul class="admissions-list">{% for document in documents %}<li>
+        <div>{{ document_types.get(document.doc_type, document.doc_type) }}<small>{{ document.original_filename }} · {{ (document.file_size / 1024)|round(1) }} КБ</small></div>
+        {% if document.available %}<a class="button secondary" href="{{ url_for('review.officer_document', application_id=application.id, document_id=document.id) }}" aria-label="Скачать {{ document.original_filename }}">Скачать ↓</a>
+        {% else %}<span class="admissions-missing">Файл недоступен</span>{% endif %}
+      </li>{% else %}<li>Документы не найдены.</li>{% endfor %}</ul>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+<div class="sdu-chat" id="sduChat" data-api="{{ url_for('chat.send_message') }}">
+    <button class="sdu-chat-launcher" id="chatLauncher" type="button" title="Помощник SDU" aria-label="Открыть помощника SDU" aria-controls="chatPanel" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3V11.5a9.5 9.5 0 0 1 19 0Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 10h8M6 14h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Спросить об SDU</span>
+        <span class="sdu-chat-online" aria-hidden="true"></span>
+    </button>
+    <section class="sdu-chat-panel" id="chatPanel" aria-label="Чат с помощником SDU" hidden>
+        <header class="sdu-chat-header">
+            <span class="sdu-chat-avatar" aria-hidden="true">S</span>
+            <div class="sdu-chat-heading"><h2>Помощник SDU</h2><p>Поступление начинается с вопроса</p></div>
+            <button class="sdu-chat-icon" id="chatClose" type="button" aria-label="Закрыть чат">×</button>
+        </header>
+        <div class="sdu-chat-source-note"><span aria-hidden="true">✦</span> По официальным материалам университета</div>
+        <div class="sdu-chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Сообщения чата">
+            <div class="sdu-chat-welcome" id="chatWelcome">
+                <span class="sdu-chat-eyebrow">ВАШ СЛЕДУЮЩИЙ ШАГ</span>
+                <h3>Разберёмся с<br>поступлением вместе.</h3>
+                <p>Спросите о документах, программах и условиях поступления. К ответу я добавлю источники.</p>
+                <div class="sdu-chat-suggestions">
+                    <button type="button" data-question="Какие документы нужны для поступления после школы на платное обучение?">Какие документы нужны? <span aria-hidden="true">↗</span></button>
+                    <button type="button" data-question="Как поступить на государственный грант в SDU?">Как поступить на грант? <span aria-hidden="true">↗</span></button>
+                    <button type="button" data-question="Какой уровень английского нужен для поступления в SDU?">Какой английский нужен? <span aria-hidden="true">↗</span></button>
+                </div>
+            </div>
+        </div>
+        <div class="sdu-chat-error" id="chatError" role="alert" hidden></div>
+        <form class="sdu-chat-form" id="chatForm">
+            <label class="sdu-chat-sr" for="chatInput">Ваш вопрос о поступлении</label>
+            <div class="sdu-chat-input-row">
+                <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Ваш вопрос о поступлении…" required></textarea>
+                <button class="sdu-chat-send" id="chatSend" type="submit" aria-label="Отправить вопрос">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 5 7 7M12 5l-7 7M12 5v15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+            <div class="sdu-chat-bottom"><span>Уточняйте сроки и условия в приёмной комиссии.</span><button id="chatReset" type="button">Новый чат</button></div>
+        </form>
+    </section>
+</div>
+<script src="{{ url_for('static', filename='chat.js') }}" defer></script>

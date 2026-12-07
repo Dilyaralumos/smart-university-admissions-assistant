@@ -1,0 +1,710 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Оформление заявки — SDU
+{% endblock %}
+
+{% block content %}
+
+<style>
+.application-workspace {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 30px 24px 55px;
+}
+
+.workspace-eyebrow {
+    color: #d4b45c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin: 0 0 9px;
+}
+
+.workspace-heading {
+    color: #ffffff;
+    font-size: clamp(24px, 3vw, 32px);
+    margin: 0 0 8px;
+    line-height: 1.25;
+}
+
+.workspace-code {
+    color: #9fafc2;
+    font-size: 13px;
+}
+
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.workspace-badge {
+    background: #4a3c21;
+    color: #eac56c;
+    border: 1px solid #756039;
+    padding: 7px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.workspace-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #294257;
+    margin-bottom: 20px;
+}
+
+.workspace-tab {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: #9fafc2;
+    padding: 13px 8px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.workspace-tab.active {
+    border-color: #d4b45c;
+    color: #d4b45c;
+    font-weight: 700;
+}
+
+.workspace-panel {
+    background: #102337;
+    border: 1px solid #294257;
+    border-radius: 14px;
+    padding: 26px;
+}
+
+.workspace-panel[hidden] {
+    display: none;
+}
+
+.workspace-panel h2 {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 0 0 22px;
+}
+
+.workspace-info-row,
+.workspace-document {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid #294257;
+}
+
+.workspace-info-row span,
+.workspace-document-name {
+    color: #b8c7d6;
+    font-size: 14px;
+}
+
+.workspace-info-row strong {
+    color: #ffffff;
+    font-size: 14px;
+    text-align: right;
+}
+
+.workspace-document-name {
+    flex: 1;
+}
+
+.workspace-doc-status {
+    color: #eac56c;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.workspace-doc-status.uploaded {
+    color: #8ed4b1;
+}
+
+.workspace-description {
+    color: #a9b8c9;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.workspace-action {
+    display: inline-block;
+    background: #d4b45c;
+    color: #071525;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.workspace-action:hover {
+    background: #e8c970;
+    color: #071525;
+}
+
+.workspace-footer {
+    margin-top: 22px;
+}
+
+.workspace-back {
+    color: #d4b45c;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .application-workspace {
+        padding: 24px 16px 40px;
+    }
+
+    .workspace-header {
+        flex-wrap: wrap;
+    }
+
+    .workspace-panel {
+        padding: 18px;
+    }
+
+    .workspace-tab {
+        font-size: 12px;
+    }
+
+    .workspace-info-row,
+    .workspace-document {
+        align-items: flex-start;
+    }
+
+    .workspace-info-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .workspace-info-row strong {
+        text-align: left;
+    }
+}
+
+/* Прогресс документов */
+
+.documents-progress {
+    margin-bottom: 24px;
+}
+
+.documents-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.documents-progress-top span {
+    color: #b8c7d6;
+    font-size: 14px;
+}
+
+.documents-progress-top strong {
+    color: #d4b45c;
+    font-size: 15px;
+}
+
+.documents-progress-track {
+    height: 8px;
+    background: #294257;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.documents-progress-fill {
+    height: 100%;
+    background: #d4b45c;
+    border-radius: 8px;
+    transition: width 0.3s ease;
+}
+
+.existing-documents {
+    margin-top: 22px;
+    padding: 18px;
+    background: #1a3043;
+    border-radius: 10px;
+}
+
+.existing-documents h3 {
+    color: white;
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.existing-documents p {
+    color: #b8c7d6;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.existing-document-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid #294257;
+}
+
+.existing-document-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.existing-document-info strong {
+    color: white;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.existing-document-info span {
+    color: #a9b8c9;
+    font-size: 12px;
+}
+
+.attach-button {
+    padding: 9px 14px;
+    background: #d4b45c;
+    color: #071525;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+</style>
+
+<div class="application-workspace">
+
+    <div class="workspace-header">
+
+        <div>
+            <p class="workspace-eyebrow">
+                ОФОРМЛЕНИЕ ЗАЯВКИ №{{ application.id }}
+            </p>
+
+            <h1 class="workspace-heading">
+                {{ application.program_name }}
+            </h1>
+
+            <p class="workspace-code">
+                {{ application.program_code }}
+            </p>
+        </div>
+
+        <span class="workspace-badge">
+            {% if application.status == 'Draft' %}
+                Черновик
+            {% else %}
+                {{ application.status }}
+            {% endif %}
+        </span>
+
+    </div>
+
+    <div class="workspace-tabs" role="tablist"
+         aria-label="Этапы оформления заявки">
+
+        <button class="workspace-tab active"
+                type="button"
+                id="tab-data"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-data"
+                data-tab="data">
+            1. Данные
+        </button>
+
+        <button class="workspace-tab"
+                type="button"
+                id="tab-checklist"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-checklist"
+                data-tab="checklist"
+                tabindex="-1">
+            2. Чек-лист
+        </button>
+
+        <button class="workspace-tab"
+                type="button"
+                id="tab-upload"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-upload"
+                data-tab="upload"
+                tabindex="-1">
+            3. Загрузка
+        </button>
+
+    </div>
+
+    <!-- US-08: ДАННЫЕ -->
+
+    <section class="workspace-panel"
+             id="panel-data"
+             role="tabpanel"
+             aria-labelledby="tab-data">
+
+        <h2>Основные сведения</h2>
+
+        <div class="workspace-info-row">
+            <span>Балл ЕНТ</span>
+            <strong>
+                {{ application.ent_score
+                   if application.ent_score is not none
+                   else 'Не указан' }}
+            </strong>
+        </div>
+
+        <div class="workspace-info-row">
+            <span>Профильные предметы</span>
+            <strong>
+                {{ application.profile_subjects|subject_label }}
+            </strong>
+        </div>
+
+        <div class="workspace-info-row">
+            <span>Финансирование</span>
+            <strong>
+                {{ financing_labels.get(
+                    application.financing_plan,
+                    'Не указано'
+                ) }}
+            </strong>
+        </div>
+
+        <p class="workspace-description">
+            Эти данные были указаны при создании
+            черновика заявки.
+        </p>
+
+    </section>
+
+    
+<!-- US-09: ЧЕК-ЛИСТ -->
+
+<section
+    class="workspace-panel"
+    id="panel-checklist"
+    role="tabpanel"
+    aria-labelledby="tab-checklist"
+    hidden
+>
+
+    <h2>Необходимые документы</h2>
+
+    <!-- Прогресс -->
+    <div class="documents-progress">
+
+        <div class="documents-progress-top">
+
+            <span>Прогресс загрузки документов</span>
+
+            <strong>
+                {{ uploaded_count }} из {{ total_count }}
+            </strong>
+
+        </div>
+
+        <div
+            class="documents-progress-track"
+            role="progressbar"
+            aria-label="Прогресс загрузки документов"
+            aria-valuenow="{{ uploaded_count }}"
+            aria-valuemin="0"
+            aria-valuemax="{{ total_count }}"
+        >
+            <div
+                class="documents-progress-fill"
+                style="width: {{ progress }}%;"
+            ></div>
+        </div>
+
+    </div>
+
+    <!-- Чек-лист -->
+    {% for item in checklist %}
+
+    <div class="workspace-document">
+
+        <span class="workspace-document-name">
+            {{ item.name }}
+        </span>
+
+        {% if item.uploaded %}
+
+            <span class="workspace-doc-status uploaded">
+                ✓ Загружен
+            </span>
+
+        {% else %}
+
+            <span class="workspace-doc-status">
+                Не загружен
+            </span>
+
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+    <!-- Ранее загруженные документы -->
+    {% if available_documents and application.status == 'Draft' %}
+
+    <div class="existing-documents">
+
+        <h3>Ваши ранее загруженные документы</h3>
+
+        <p>
+            Вы можете использовать эти файлы
+            для текущей заявки без повторной загрузки.
+        </p>
+
+        {% for doc in available_documents %}
+
+        <div class="existing-document-row">
+
+            <div class="existing-document-info">
+
+                <strong>
+                    {{ doc.original_filename }}
+                </strong>
+
+                <span>
+                    {{ document_types[doc.doc_type] }}
+                </span>
+
+            </div>
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'attach_existing_document',
+                    application_id=application.id
+                ) }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="document_id"
+                    value="{{ doc.id }}"
+                >
+
+                <button
+                    type="submit"
+                    class="attach-button"
+                >
+                    Прикрепить
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    {% if application.status == 'Draft' %}
+
+    <div style="margin-top: 22px;">
+
+        <button
+            type="button"
+            class="workspace-action"
+            data-go-tab="upload"
+        >
+            Перейти к загрузке →
+        </button>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+    <!-- US-10: ЗАГРУЗКА -->
+
+    <section class="workspace-panel"
+             id="panel-upload"
+             role="tabpanel"
+             aria-labelledby="tab-upload"
+             hidden>
+
+        <h2>Загрузка документов</h2>
+
+        <p class="workspace-description">
+            Загрузите необходимые документы
+            для выбранной заявки.
+            Допустимые форматы: PDF, JPG, PNG.
+        </p>
+
+        <a class="workspace-action"
+           href="{{ url_for(
+               'upload_document',
+               application_id=application.id
+           ) }}">
+            Загрузить документ →
+        </a>
+
+        <h2 style="margin-top: 28px;">
+            Загруженные файлы
+        </h2>
+
+        {% if documents %}
+
+            {% for doc in documents %}
+
+            <div class="workspace-document">
+
+                <span class="workspace-document-name">
+                    {{ doc.original_filename }}
+                </span>
+
+                <a class="workspace-back"
+                   href="{{ url_for(
+                       'download_document',
+                       doc_id=doc.id
+                   ) }}">
+                    Скачать
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="workspace-description">
+                Для этой заявки пока нет
+                загруженных документов.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <div class="workspace-footer">
+        <a class="workspace-action" href="{{ url_for('review.submit', application_id=application.id) }}">
+            Проверить и отправить заявку →
+        </a>
+        <a class="workspace-back"
+           href="{{ url_for('my_applications') }}">
+            ← Вернуться к моим заявкам
+        </a>
+    </div>
+
+</div>
+
+<script>
+(function () {
+    const tabs = Array.from(
+        document.querySelectorAll(".workspace-tab")
+    );
+
+    const panels = {
+        data: document.getElementById("panel-data"),
+        checklist: document.getElementById("panel-checklist"),
+        upload: document.getElementById("panel-upload")
+    };
+
+    function showTab(name) {
+        if (!panels[name]) return;
+
+        const location = document.querySelector('[data-application-tab-crumb]');
+        if (location) location.textContent = {
+            data: 'Данные', checklist: 'Чек-лист', upload: 'Загрузка документов'
+        }[name];
+
+        tabs.forEach(function (tab) {
+            const active = tab.dataset.tab === name;
+
+            tab.classList.toggle("active", active);
+            tab.setAttribute("aria-selected", String(active));
+            tab.tabIndex = active ? 0 : -1;
+
+            panels[tab.dataset.tab].hidden = !active;
+        });
+    }
+
+    tabs.forEach(function (tab, index) {
+        tab.addEventListener("click", function () {
+            showTab(tab.dataset.tab);
+        });
+
+        tab.addEventListener("keydown", function (event) {
+            let next = index;
+
+            if (event.key === "ArrowRight") {
+                next = (index + 1) % tabs.length;
+            } else if (event.key === "ArrowLeft") {
+                next = (index - 1 + tabs.length) % tabs.length;
+            } else if (event.key === "Home") {
+                next = 0;
+            } else if (event.key === "End") {
+                next = tabs.length - 1;
+            } else {
+                return;
+            }
+
+            event.preventDefault();
+            tabs[next].focus();
+            showTab(tabs[next].dataset.tab);
+        });
+    });
+
+    document.querySelectorAll("[data-go-tab]")
+        .forEach(function (button) {
+            button.addEventListener("click", function () {
+                const name = button.dataset.goTab;
+                showTab(name);
+
+                const target = tabs.find(function (tab) {
+                    return tab.dataset.tab === name;
+                });
+
+                if (target) target.focus();
+            });
+        });
+
+    const requestedTab = new URLSearchParams(
+        window.location.search
+    ).get("tab");
+
+    if (requestedTab && panels[requestedTab]) {
+        showTab(requestedTab);
+    }
+})();
+</script>
+
+{% endblock %}

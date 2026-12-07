@@ -1,862 +1,154 @@
-<!DOCTYPE html>
-<html lang="ru">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>
-        SDU University — Образовательные программы
-    </title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-</head>
-
-
-<body>
-
-
-    <!-- =====================================================
-         NAVBAR
-    ====================================================== -->
-
-    <header class="navbar">
-
-
-        <div class="logo">
-
-            <span>
-                SDU
-            </span>
-
-            <div>
-
-                <strong>
-                    SDU
-                </strong>
-
-                <small>
-                    University
-                </small>
-
-            </div>
-
+{% extends 'base.html' %}
+{% block title %}Каталог программ — SDU Guide{% endblock %}
+{% block content %}
+<div class="shell page-space">
+  <div class="page-heading catalog-heading">
+    <div>
+      <p class="eyebrow">БАКАЛАВРИАТ SDU
+      </p>
+      <h1>Найдите то,
+        <br>
+        <em>что интересно вам.
+        </em>
+      </h1>
+      <p class="lead">Изучайте содержание программ и сравнивайте условия обучения.
+      </p>
+    </div>
+    <a class="small-guide" href="{{ url_for('preference_quiz') }}">
+      <span aria-hidden="true">✳
+      </span>
+      <span>Не знаете, с чего начать?
+        <strong>Подбор за 4 шага ↗
+        </strong>
+      </span>
+    </a>
+  </div>
+  <div class="catalog-layout">
+    <aside class="filter-sidebar">
+      <form method="get" action="{{ url_for('programs') }}#resultsTitle" class="filter-form">
+        <div class="filter-title">
+          <h2>Найти программу
+          </h2>
+          <a href="{{ url_for('programs') }}">Сбросить
+          </a>
         </div>
-
-
-        <nav>
-
-            <a href="{{ url_for('home_page') }}">
-                Главная
-            </a>
-
-            <a href="{{ url_for('programs') }}" class="active">
-                Программы
-            </a>
-
-            <a href="{{ url_for('preference_quiz') }}">
-                Тест предпочтений
-            </a>
-
-        </nav>
-
-
-        <div class="user-menu">
-
-            {% if session.get("username") %}
-
-            <span class="navbar-user">
-                {{ session.get("username") }}
-            </span>
-
-            {% endif %}
-
-
-            <a href="{{ url_for('logout') }}" class="logout-button">
-                Выйти
-            </a>
-
+        <div class="field">
+          <label for="catalogSearch">Название или код
+          </label>
+          <input type="search" id="catalogSearch" name="q" value="{{ choices.q }}" placeholder="Например, информатика">
         </div>
-
-
-    </header>
-
-
-
-    <!-- =====================================================
-         MAIN CONTENT
-    ====================================================== -->
-
-    <main class="programs-page">
-
-
-        <!-- =================================================
-             PAGE HEADER
-        ================================================== -->
-
-        <section class="programs-header">
-
-            <p class="section-label">
-                SDU UNIVERSITY
-            </p>
-
-            <h1>
-                Образовательные программы
-            </h1>
-
-            <p>
-                Выберите профильные предметы,
-                чтобы увидеть доступные образовательные
-                программы SDU University.
-            </p>
-
-        </section>
-
-
-
-        <!-- =================================================
-             PROGRAMS BY PROFILE SUBJECTS
-        ================================================== -->
-
-        <section class="subjects-list">
-
-
-            {% if program_groups %}
-
-
-            {% for group in program_groups %}
-
-
-            <details class="subject-card">
-
-
-                <!-- SUBJECT GROUP HEADER -->
-
-                <summary>
-
-
-                    <span class="subject-number">
-
-                        {{ "%02d"|format(loop.index) }}
-
-                    </span>
-
-
-                    <strong class="subject-title">
-
-                        {{ group.label }}
-
-                    </strong>
-
-
-                    <span class="subject-arrow">
-                        +
-                    </span>
-
-
-                </summary>
-
-
-
-                <!-- PROGRAMS INSIDE SUBJECT GROUP -->
-
-                <div class="programs-content">
-
-
-                    {% for program in group.programs %}
-
-
-                    <details class="program-item">
-
-
-                        <!-- PROGRAM HEADER -->
-
-                        <summary>
-
-
-                            <span class="program-summary-title">
-
-                                <strong>
-                                    {{ program.code }}
-                                </strong>
-
-                                {{ program.name }}
-
-                            </span>
-
-
-                            <span class="program-arrow">
-                                +
-                            </span>
-
-
-                        </summary>
-
-
-
-                        <!-- =========================================
-                                         PROGRAM DETAILS
-                                    ========================================== -->
-
-                        <div class="program-details">
-
-
-                            <!-- PROGRAM DETAILS HEADER -->
-
-                            <div class="program-details-header">
-
-                                <p class="program-label">
-                                    ОБРАЗОВАТЕЛЬНАЯ ПРОГРАММА
-                                </p>
-
-                                <h3>
-                                    {{ program.name }}
-                                </h3>
-
-                                <p class="program-code">
-                                    {{ program.code }}
-                                </p>
-
-                            </div>
-
-
-
-                            <!-- DESCRIPTION -->
-
-                            {% if program.description %}
-
-                            <div class="program-description">
-
-                                <p>
-                                    {{ program.description }}
-                                </p>
-
-                            </div>
-
-                            {% endif %}
-
-
-
-                            <!-- GENERAL INFO -->
-
-                            <div class="program-info-grid">
-
-
-                                <!-- DEGREE -->
-
-                                <div class="info-card">
-
-                                    <span>
-                                        Степень
-                                    </span>
-
-                                    <strong>
-
-                                        {% if program.degree %}
-
-                                        {{ program.degree }}
-
-                                        {% else %}
-
-                                        —
-
-                                        {% endif %}
-
-                                    </strong>
-
-                                </div>
-
-
-
-                                <!-- DURATION -->
-
-                                <div class="info-card">
-
-                                    <span>
-                                        Продолжительность
-                                    </span>
-
-                                    <strong>
-
-                                        {% if program.duration %}
-
-                                        {{ program.duration }}
-
-                                        {% else %}
-
-                                        —
-
-                                        {% endif %}
-
-                                    </strong>
-
-                                </div>
-
-
-
-                                <!-- ECTS -->
-
-                                <div class="info-card">
-
-                                    <span>
-                                        ECTS
-                                    </span>
-
-                                    <strong>
-
-                                        {% if program.ects %}
-
-                                        {{ program.ects }}
-
-                                        {% else %}
-
-                                        —
-
-                                        {% endif %}
-
-                                    </strong>
-
-                                </div>
-
-
-
-                                <!-- GRANT SCORE -->
-
-                                <div class="info-card">
-
-                                    <span>
-                                        Минимальный балл на грант
-                                    </span>
-
-                                    <strong>
-
-                                        {% if program.grant_score is not none %}
-
-                                        {{ program.grant_score }}
-
-                                        {% else %}
-
-                                        —
-
-                                        {% endif %}
-
-                                    </strong>
-
-                                </div>
-
-
-
-                                <!-- PAID SCORE -->
-
-                                <div class="info-card">
-
-                                    <span>
-                                        Минимальный балл на платное обучение
-                                    </span>
-
-                                    <strong>
-
-                                        {% if program.paid_score is not none %}
-
-                                        {{ program.paid_score }}
-
-                                        {% else %}
-
-                                        —
-
-                                        {% endif %}
-
-                                    </strong>
-
-                                </div>
-
-
-
-                                <!-- LANGUAGE -->
-
-                                <div class="info-card">
-
-                                    <span>
-                                        Язык обучения
-                                    </span>
-
-                                    <strong>
-
-                                        {% if program.language %}
-
-                                        {{ program.language }}
-
-                                        {% else %}
-
-                                        —
-
-                                        {% endif %}
-
-                                    </strong>
-
-                                </div>
-
-
-                            </div>
-
-
-
-                            <!-- DIRECTIONS -->
-
-                            {% if program.directions %}
-
-                            <div class="program-section">
-
-                                <h4>
-                                    Основные направления обучения
-                                </h4>
-
-                                <p>
-                                    {{ program.directions }}
-                                </p>
-
-                            </div>
-
-                            {% endif %}
-
-
-
-                            <!-- SKILLS -->
-
-                            {% if program.skills %}
-
-                            <div class="program-section">
-
-                                <h4>
-                                    Практические навыки
-                                </h4>
-
-                                <p>
-                                    {{ program.skills }}
-                                </p>
-
-                            </div>
-
-                            {% endif %}
-
-
-
-                            <!-- CAREER -->
-
-                            {% if program.career %}
-
-                            <div class="program-section">
-
-                                <h4>
-                                    Карьерные возможности
-                                </h4>
-
-                                <p>
-                                    {{ program.career }}
-                                </p>
-
-                            </div>
-
-                            {% endif %}
-
-
-
-                            <!-- DISCIPLINES -->
-
-                            {% if program.disciplines %}
-
-                            <div class="program-section">
-
-                                <h4>
-                                    Изучаемые дисциплины
-                                </h4>
-
-                                <p>
-                                    {{ program.disciplines }}
-                                </p>
-
-                            </div>
-
-                            {% endif %}
-
-                            <div class="application-cta-wrap">
-
-                                <a href="{{ url_for('start_application', program_id=program.id) }}"
-                                    class="application-pill-button">
-                                    ПОДАТЬ ЗАЯВКУ
-                                </a>
-
-                            </div>
-
-
-                    </details>
-
-
-                    {% endfor %}
-
-
-                </div>
-
-
-            </details>
-
-
+        <div class="field">
+          <label for="area">Направление
+          </label>
+          <select id="area" name="area">
+            <option value="">Все направления
+            </option>
+            {% for key, area in areas.items() %}
+            <option value="{{ key }}" {% if choices.area == key %}selected{% endif %}>{{ area[0] }}
+            </option>
             {% endfor %}
-
-
-            {% else %}
-
-
-            <div class="search-message">
-
-                Образовательные программы пока не найдены.
-
-            </div>
-
-
-            {% endif %}
-
-
-        </section>
-
-
-
-        <!-- =================================================
-             ENT SEARCH
-        ================================================== -->
-
-        <section class="ent-search-box">
-
-
-            <p class="section-label">
-                ПОДБОР ПРОГРАММ ПО ЕНТ
-            </p>
-
-
-            <h2>
-                Найдите программы по результатам ЕНТ
-            </h2>
-
-
-            <p class="ent-description">
-
-                Введите свой балл ЕНТ
-                и выберите профильные предметы,
-                чтобы узнать, какие образовательные
-                программы SDU вам доступны.
-
-            </p>
-
-
-
-            <form action="{{ url_for('ent_search') }}" method="GET">
-
-
-                <!-- ENT SCORE -->
-
-                <div class="ent-field">
-
-                    <label for="score">
-                        Балл ЕНТ
-                    </label>
-
-
-                    <input type="number" id="score" name="score" min="0" max="140" placeholder="Например: 120"
-                        value="{{ search_score if search_score is defined else '' }}" required>
-
-                </div>
-
-
-
-                <!-- SUBJECT COMBINATION -->
-
-                <div class="ent-field">
-
-                    <label for="combination">
-                        Профильные предметы
-                    </label>
-
-
-                    <select id="combination" name="combination" required>
-
-
-                        <option value="">
-                            Выберите профильные предметы
-                        </option>
-
-
-                        {% for combination in combinations %}
-
-
-                        <option value="{{ combination.value }}" {% if selected_combination is defined and
-                            selected_combination==combination.value %} selected {% endif %}>
-
-                            {{ combination.label }}
-
-                        </option>
-
-
-                        {% endfor %}
-
-
-                    </select>
-
-
-                </div>
-
-
-
-                <!-- BUTTON -->
-
-                <button type="submit">
-
-                    Найти программы
-
-                </button>
-
-
-            </form>
-
-
-
-            <!-- ERROR -->
-
-            {% if search_error %}
-
-            <div class="search-message">
-
-                {{ search_error }}
-
-            </div>
-
-            {% endif %}
-
-
-        </section>
-
-
-
-        <!-- =================================================
-             ENT SEARCH RESULTS
-        ================================================== -->
-
-        {% if search_performed %}
-
-
-        <section class="search-results">
-
-
-            <div class="results-heading">
-
-
-                <p class="section-label">
-                    РЕЗУЛЬТАТЫ ПОДБОРА
-                </p>
-
-
-                <h2>
-                    Программы по вашим результатам ЕНТ
-                </h2>
-
-
-                {% if search_score is defined %}
-
-                <p class="user-score-text">
-
-                    Ваш балл ЕНТ:
-
-                    <strong>
-                        {{ search_score }}
-                    </strong>
-
-                </p>
-
-                {% endif %}
-
-
-            </div>
-
-
-
-            {% if ent_results %}
-
-
-            {% for program in ent_results %}
-
-
-            <div class="program-result">
-
-
-                <!-- RESULT HEADER -->
-
-                <div class="program-result-header">
-
-
-                    <div>
-
-
-                        <span class="program-result-code">
-
-                            {{ program.code }}
-
-                        </span>
-
-
-                        <h3>
-
-                            {{ program.name }}
-
-                        </h3>
-
-
-                    </div>
-
-
-                </div>
-
-
-
-                <!-- SCORE REQUIREMENTS -->
-
-                <div class="ent-score-requirements">
-
-
-                    <div>
-
-                        <span>
-                            Минимальный балл на грант
-                        </span>
-
-                        <strong>
-
-                            {% if program.grant_min_score is not none %}
-
-                            {{ program.grant_min_score }}
-
-                            {% else %}
-
-                            —
-
-                            {% endif %}
-
-                        </strong>
-
-                    </div>
-
-
-
-                    <div>
-
-                        <span>
-                            Минимальный балл на платное обучение
-                        </span>
-
-                        <strong>
-
-                            {% if program.paid_min_score is not none %}
-
-                            {{ program.paid_min_score }}
-
-                            {% else %}
-
-                            —
-
-                            {% endif %}
-
-                        </strong>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <!-- STATUS -->
-
-                {% if program.status == "eligible_grant" %}
-
-
-                <div class="status green">
-
-                    ✓ {{ program.message }}
-
-                </div>
-
-
-                {% elif program.status == "eligible_paid" %}
-
-
-                <div class="status yellow">
-
-                    {{ program.message }}
-
-                </div>
-
-
-                {% else %}
-
-
-                <div class="status red">
-
-                    {{ program.message }}
-
-                </div>
-
-
-                {% endif %}
-
-
-            </div>
-
-
+          </select>
+        </div>
+        <div class="field">
+          <label for="combination">Профильные предметы
+          </label>
+          <select id="combination" name="combination">
+            <option value="">Все комбинации
+            </option>
+            {% for item in combinations %}
+            <option value="{{ item.value }}" {% if choices.combination == item.value %}selected{% endif %}>{{ item.label }}
+            </option>
             {% endfor %}
-
-
-            {% else %}
-
-
-            <div class="search-message">
-
-                По выбранной комбинации
-                программ не найдено.
-
-            </div>
-
-
-            {% endif %}
-
-
-        </section>
-
-
-        {% endif %}
-
-
-    </main>
-
-
-
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
-    <footer>
-
-        <p>
-            © 2026 SDU University
+          </select>
+        </div>
+        <div class="field">
+          <label for="language">Язык обучения
+          </label>
+          <select id="language" name="language">
+            <option value="">Любой язык
+            </option>
+            {% for key, label in languages.items() %}
+            <option value="{{ key }}" {% if choices.language == key %}selected{% endif %}>{{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field score-filter">
+          <label for="score">Балл ЕНТ
+            <span class="optional">· необязательно
+            </span>
+          </label>
+          <input type="number" id="score" name="score" min="0" max="140" step="1" inputmode="numeric" value="{{ score_text }}" placeholder="От 0 до 140" aria-describedby="scoreHint{% if search_error %} scoreError{% endif %}" {% if search_error %}aria-invalid="true"{% endif %}>
+          <p class="field-hint" id="scoreHint">Покажем сравнение с ориентирами каталога. Программы не скрываются.
+          </p>
+          {% if search_error %}
+          <p class="field-error" id="scoreError" role="alert">{{ search_error }}
+          </p>
+          {% endif %}
+        </div>
+        <button class="button primary full-width" type="submit">Показать программы
+          <span aria-hidden="true">→
+          </span>
+        </button>
+      </form>
+      <p class="filter-note">Выбирайте по условиям обучения, а не по «проценту совместимости».
+      </p>
+    </aside>
+    <section class="catalog-results" aria-labelledby="resultsTitle">
+      <div class="results-heading">
+        <h2 id="resultsTitle">
+          {% if choices.q or choices.area or choices.combination or choices.language %}Результаты поиска{% else %}Все программы{% endif %}
+          <span>{{ result_total }}
+          </span>
+        </h2>
+        <span>Из {{ total }} в каталоге · страница {{ page }} из {{ pages }}
+        </span>
+      </div>
+      {% if pages > 1 %}
+      <nav class="catalog-pagination" aria-label="Страницы каталога">
+        {% if page > 1 %}<a class="button secondary" href="{{ url_for('programs', q=choices.q, area=choices.area, combination=choices.combination, language=choices.language, score=score_text, page=page - 1) }}">← Назад</a>{% else %}<span></span>{% endif %}
+        <span>Показаны {{ (page - 1) * 4 + 1 }}–{{ [page * 4, result_total]|min }} из {{ result_total }}</span>
+        {% if page < pages %}<a class="button secondary" href="{{ url_for('programs', q=choices.q, area=choices.area, combination=choices.combination, language=choices.language, score=score_text, page=page + 1) }}">Дальше →</a>{% else %}<span></span>{% endif %}
+      </nav>
+      {% endif %}
+      {% if score_text %}
+      <div class="info-panel compact">
+        <span aria-hidden="true">i
+        </span>
+        <p>Год действия баллов не указан. Сравнение с каталогом не подтверждает зачисление или получение гранта.
         </p>
-
-        <p>
-            Умный помощник для поступления
+      </div>
+      {% endif %}
+      {% if programs %}
+      <div class="program-grid">
+        {% for program in programs %}
+        {% include '_program_card.html' %}
+        {% endfor %}
+      </div>
+      {% if pages > 1 %}
+      <nav class="catalog-pagination" aria-label="Страницы каталога">
+        {% if page > 1 %}<a class="button secondary" href="{{ url_for('programs', q=choices.q, area=choices.area, combination=choices.combination, language=choices.language, score=score_text, page=page - 1) }}">← Назад</a>{% else %}<span></span>{% endif %}
+        <span>Страница {{ page }} из {{ pages }}</span>
+        {% if page < pages %}<a class="button secondary" href="{{ url_for('programs', q=choices.q, area=choices.area, combination=choices.combination, language=choices.language, score=score_text, page=page + 1) }}">Дальше →</a>{% else %}<span></span>{% endif %}
+      </nav>
+      {% endif %}
+      {% else %}
+      <div class="empty-state">
+        <span class="empty-symbol" aria-hidden="true">⌕
+        </span>
+        <h2>По этим условиям программ нет
+        </h2>
+        <p>Попробуйте убрать один фильтр или сократить запрос. Выбранные условия сохранены слева.
         </p>
-
-    </footer>
-
-
-</body>
-
-</html>
+        <a class="button primary" href="{{ url_for('programs') }}">Сбросить фильтры
+        </a>
+      </div>
+      {% endif %}
+      <p class="data-note">Содержание и условия приведены по каталогу проекта. Перед подачей документов сверьте их с
+        <a href="https://sdu.edu.kz/ru/admission/" target="_blank" rel="noopener noreferrer">официальными материалами SDU ↗
+        </a>.
+      </p>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,347 @@
+/* ПРЕЖНЯЯ ГАММА SDU. Цвета отделены от расположения элементов в style.css. */
+:root {
+    --site-sticky-header-height: 137px;
+    color-scheme: dark;
+    --navy: #071525;
+    --surface: #0a1b2d;
+    --gold: #c9a44c;
+    --ink: #ffffff;
+    --muted: #aeb9c5;
+    --paper: #071525;
+    --white: #0a1b2d;
+    --line: #26394e;
+    --accent: #d4b45c;
+    --accent-fill: #c9a44c;
+    --soft: #0b1d31;
+    --error: #ffb2a8;
+    --shadow: 0 12px 35px #00000026;
+    font-family: Arial, sans-serif;
+}
+
+/* Логотип и заголовки — в стиле исходного сайта. */
+h1, h2 { font-weight: 400; }
+h1 em { font-family: Arial, sans-serif; color: #d4b45c; }
+.brand { gap: 12px; }
+.brand-mark {
+    display: grid; place-items: center; width: 48px; height: 48px;
+    background: var(--gold); color: var(--navy); border-radius: 8px;
+    font-size: 13px; letter-spacing: 0; font-weight: 700;
+}
+.brand-caption { display: block; color: var(--ink); }
+.brand-caption strong { display: block; font-size: 15px; }
+.brand-caption small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+.home-hero h1 { font-weight: 400; letter-spacing: -1.5px; }
+.footer-brand { color: var(--ink); letter-spacing: 0; }
+.footer-brand > span { color: var(--muted); font-size: 13px; letter-spacing: 0; }
+
+/* Навигация, ссылки, кнопки. */
+.site-header { background: #071525f5; border-color: #1c3047; }
+.main-nav > a { color: #c5ced8; }
+.main-nav > a:hover, .main-nav > a[aria-current] { color: #d4b45c; }
+.main-nav .nav-account, .menu-toggle { border-color: #8f7538; color: #d4b45c; }
+.count-badge { background: #1c3047; color: #e0c36e; }
+.button.primary, .button.light, .compare-tray > a {
+    background: var(--gold); color: var(--navy); border-color: var(--gold);
+}
+.button.primary:hover, .button.light:hover { background: #e0c36e; color: var(--navy); }
+.button.secondary { background: transparent; border-color: #8f7538; color: #e0c36e; }
+.button.secondary:hover { background: #15283b; }
+.skip-link { background: var(--gold); color: var(--navy); }
+:focus-visible { outline-color: #e0c36e; }
+.site-footer { background: #0a1b2d; }
+
+/* Поверхности карточек, форм и таблиц. */
+.entry-card, .program-card, .filter-form, .facts-panel, .auth-panel,
+.selection-summary, .comparison-scroll, .help-button, .choice,
+.home-search, .home-search button, .field input, .field select, .score-entry input {
+    background: var(--surface); color: var(--ink); border-color: var(--line);
+}
+.entry-card.featured, .search-band, .intro-roadmap, .admission-note,
+.empty-state, .score-panel, .choice-any, .info-panel, .detail-content .detail-next {
+    background: #0b1d31; border-color: #3e4c50;
+}
+.program-card:hover, .entry-card:hover { border-color: #8f7538; }
+.help-button:hover { background: #10243a; }
+.direction-symbol { background: #10243a; color: #d4b45c; }
+.area-tag, .area-tag.it, .area-tag.education, .area-tag.humanities, .area-tag.law {
+    background: #172b3e; color: #e0c36e;
+}
+.results-heading h2 span, .intro-facts > span { background: #172b3e; color: #e0c36e; border-color: #41505a; }
+.compare-button { background: #0a1b2d; color: #d4b45c; border-color: #8f7538; }
+.compare-button:hover { background: #15283b; }
+.compare-button.selected { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.compare-tray { background: #0a1b2d; color: #fff; border-color: #8f7538; }
+.comparison-table thead th { background: #14283d; }
+.comparison-table tbody th { background: #0b1d31; }
+.comparison-table tbody td, .comparison-table .text-button { color: #c5ced8; }
+.small-guide { background: #0b1d31; border: 1px solid #8f7538; }
+.small-guide > span:first-child, .large-number, .auth-aside-symbol { color: #d4b45c; }
+
+/* Вторичный текст: читаемый на тёмном фоне. */
+.hero-footnote, .choice-content > span:not(.choice-icon), .intro-roadmap small,
+.roadmap-result, .info-panel p, .step-list li, .summary-grid a > span:first-child {
+    color: #aeb9c5;
+}
+.intro-roadmap > div:not(:nth-last-child(2)):after, .step-list li:not(:last-child):after {
+    border-color: #405469;
+}
+.roadmap-result, .admission-note > p:last-child { border-color: #405469; }
+.roadmap-number { background: #0b1d31; color: #d4b45c; border-color: #8f7538; }
+.current .step-number { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.done .step-number { background: #172b3e; color: #e0c36e; border-color: #8f7538; }
+.step-number { border-color: #52677d; }
+.step-list .current { color: #ffffff; }
+.info-panel > span, .result-explanation > span { color: #d4b45c; border-color: #8f7538; }
+
+/* Поля и выбранные ответы. */
+.field input, .field select, .score-entry input { border-color: #52677d; }
+input::placeholder, textarea::placeholder { color: #a2afbd; opacity: 1; }
+.field input:hover, .field select:hover, .home-search { border-color: #718091; }
+.home-search button:hover { background: var(--gold); color: var(--navy); }
+.choice:hover { background: #10243a; border-color: #8f7538; }
+.choice:has(input:checked) { background: #1a2b3a; border-color: #d4b45c; box-shadow: 0 0 0 1px #d4b45c; }
+.choice:has(input:focus-visible) { outline-color: #e0c36e; }
+.choice-indicator { background: #071525; border-color: #718091; }
+.choice input:checked ~ .choice-indicator { border-color: #d4b45c; }
+progress, progress::-webkit-progress-bar { background: #26394e; }
+progress::-webkit-progress-value { background: var(--gold); }
+progress::-moz-progress-bar { background: var(--gold); }
+input[aria-invalid=true] { background: #321d25 !important; border-color: #ffb2a8 !important; }
+.notice { background: #142c33; color: #dcece8; border-color: #526c68; }
+.notice.error, .form-error { background: #321d25; color: #ffcbc3; border-color: #9f6261; }
+.notice.info, .score-note { background: #14283d; color: #c5d5e8; border-color: #455e76; }
+.score-note.positive { background: #143137; color: #c7e6d9; }
+.score-note.caution { background: #382c1c; color: #f1d59b; }
+
+/* Иллюстрация маршрута и блок помощника. */
+.route-visual { background: #0b1d31; border: 1px solid #725e30; }
+.route-orbit, .route-orbit:before, .route-orbit:after { border-color: #48535a; }
+.route-orbit > span, .route-top, .route-bottom { color: #d4b45c; }
+.route-stop { background: #152b40; color: #fff; border-color: #48535a; }
+.route-stop div > span { color: #aeb9c5; }
+.route-index { background: #26394e; color: #e0c36e; }
+.stop-three { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.stop-three div > span { color: #273b4b; }
+.stop-three .route-index { background: #e0c36e; color: var(--navy); }
+.assistant-banner { background: #0b1d31; border: 1px solid #725e30; }
+.assistant-banner .eyebrow, .assistant-emblem { color: #d4b45c; }
+.assistant-banner p { color: #aeb9c5; }
+
+/* Чат использует ту же синюю и золотую гамму. */
+body .sdu-chat { --chat-navy: #071525; --chat-gold: #c9a44c; --chat-ink: #ffffff; font-family: Arial,sans-serif; }
+body .sdu-chat-launcher { background: #0a1b2d; color: #e0c36e; border-color: #c9a44c; }
+body .sdu-chat-launcher:hover { background: #15283b; }
+body .sdu-chat-online { background: #d4b45c; }
+body .sdu-chat-panel { background: #071525; border-color: #52677d; }
+body .sdu-chat-header { background: #0a1b2d; }
+body .sdu-chat-avatar { border-color: #8f7538; color: #e0c36e; }
+body .sdu-chat-source-note { background: #172b3e; color: #e0c36e; border-color: #26394e; }
+body .sdu-chat-source-note span, body .sdu-chat-eyebrow { color: #d4b45c; }
+body .sdu-chat-welcome h3 { color: #fff; font-family: Arial,sans-serif; font-size:27px; }
+body .sdu-chat-welcome p, body .sdu-chat-heading p { color: #aeb9c5; }
+body .sdu-chat-suggestions button { background: #0a1b2d; color: #fff; border-color: #52677d; }
+body .sdu-chat-suggestions button:hover { background: #15283b; border-color: #c9a44c; }
+body .sdu-chat-suggestions span { color: #d4b45c; }
+body .sdu-chat-message-text { background: #0a1b2d; color: #e5ebf1; border-color: #26394e; }
+body .sdu-chat-message.user .sdu-chat-message-text { background: #172e45; color: #fff; border-color: #52677d; }
+body .sdu-chat-message-label, body .sdu-chat-source-date { color: #aeb9c5; }
+body .sdu-chat-sources a { color: #e0c36e; background: #172b3e; border-color: #536055; }
+body .sdu-chat-sources a:hover { background: #24384a; }
+body .sdu-chat-typing { background: #0a1b2d; border-color: #52677d; }
+body .sdu-chat-typing i { background: #c9a44c; }
+body .sdu-chat .sdu-chat-form { background: #0a1b2d; border-color: #26394e; }
+body .sdu-chat-input-row { background: #071525; border-color: #718091; }
+body .sdu-chat textarea { color: #fff; }
+body .sdu-chat textarea::placeholder { color: #aeb9c5; }
+body .sdu-chat .sdu-chat-send { background: var(--gold); color: var(--navy); }
+body .sdu-chat .sdu-chat-send:hover { background: #e0c36e; }
+body .sdu-chat-bottom span { color: #aeb9c5; }
+body .sdu-chat-bottom button { color: #e0c36e; }
+body .sdu-chat-error { background: #321d25; color: #ffcbc3; }
+body .sdu-chat button:focus-visible, body .sdu-chat textarea:focus-visible,
+body .sdu-chat a:focus-visible { outline-color: #e0c36e; }
+
+@media (max-width:850px) { .main-nav { background: #071525; } }
+@media (max-width:640px) { .brand-mark { width:42px; height:42px; } }
+@media (max-width:380px) { .header-inner:has(.account-identity) .brand-caption { display:none; } }
+@media print { :root { --paper:#fff; --ink:#111; --muted:#444; --line:#bbb; } body { background:#fff; color:#111; } .program-card,.comparison-table th,.comparison-table td { background:#fff; color:#111; } }
+
+
+
+/* ==========================================
+   SDU — Личный кабинет
+   ========================================== */
+
+.account-dropdown {
+    position: relative;
+    flex-shrink: 0;
+    z-index: 120;
+}
+
+.account-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    list-style: none;
+    color: #ffffff;
+}
+
+.account-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.account-trigger::marker {
+    content: "";
+}
+
+.account-trigger:hover,
+.account-dropdown[open] .account-trigger {
+    background: #12283d;
+    border-color: #30465b;
+}
+
+.account-trigger:focus-visible {
+    outline: 2px solid #d4b45c;
+    outline-offset: 3px;
+}
+
+.account-trigger .account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #d4b45c;
+    color: #071525;
+    font-weight: 700;
+}
+
+.account-trigger .account-name {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.account-chevron {
+    color: #d4b45c;
+    font-size: 16px;
+}
+
+.account-dropdown[open] .account-chevron {
+    transform: rotate(180deg);
+}
+
+/* Выпадающее меню */
+
+.account-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 230px;
+    padding: 10px;
+    background: #102337;
+    border: 1px solid #2a4358;
+    border-radius: 12px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+    z-index: 200;
+}
+
+.account-menu-heading {
+    padding: 10px 12px 12px;
+    color: #d4b45c;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.account-dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: #dce5ee;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.account-dropdown-menu a:hover,
+.account-dropdown-menu a[aria-current="page"] {
+    background: #20384c;
+    color: #d4b45c;
+}
+
+.account-dropdown-menu a span {
+    color: #d4b45c;
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+.account-menu-divider {
+    height: 1px;
+    background: #294257;
+    margin: 8px 0;
+}
+
+.account-dropdown-menu .account-logout {
+    color: #e5b5b5;
+}
+
+.account-dropdown-menu .account-logout:hover {
+    background: #38252f;
+    color: #ffcccc;
+}
+
+/* Вход для гостей */
+
+.account-login-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    border: 1px solid #8f7538;
+    border-radius: 8px;
+    color: #d4b45c;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+/* Адаптивность */
+
+@media (max-width: 850px) {
+    .account-dropdown {
+        margin-left: auto;
+    }
+
+    .account-dropdown-menu {
+        width: min(230px, calc(100vw - 32px));
+    }
+
+    .account-trigger .account-name {
+        display: none;
+    }
+
+    .account-trigger .account-avatar {
+        width: 32px;
+        height: 32px;
+    }
+}
+/* Shared location navigation on every applicant and administrator page. */
+.site-breadcrumbs { padding-top: 8px; padding-bottom: 8px; font-size: 13px; line-height: 1.5; border-top: 1px solid var(--line); }
+.site-breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 0; margin: 0; list-style: none; }
+.site-breadcrumbs li { display: flex; align-items: baseline; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.site-breadcrumbs li + li::before { content: '/'; color: var(--muted); }
+.site-breadcrumbs a { color: var(--gold); text-decoration: none; padding: 6px 0; }
+.site-breadcrumbs a:hover { text-decoration: underline; }
+.site-breadcrumbs [aria-current] { color: var(--muted); }
+.site-breadcrumbs a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
+html { scroll-padding-top: calc(var(--site-sticky-header-height) + 12px); }
+@media (max-width: 850px) { :root { --site-sticky-header-height: 123px; } }
+@media (max-width: 640px) { :root { --site-sticky-header-height: 119px; } }

@@ -1,86 +1,57 @@
-setTimeout(() => {
-
-    const notifications = document.querySelectorAll(".notification");
-
-    notifications.forEach(notification => {
-
-        notification.style.opacity = "0";
-        notification.style.transform = "translateX(-50%) translateY(20px)";
-
-        setTimeout(() => {
-            notification.remove();
-        }, 500);
-
-    });
-
-}, 5000);
-
-const searchInput = document.getElementById("programSearch");
-const searchResults = document.getElementById("searchResults");
-
-console.log("Search input:", searchInput);
-console.log("Search results:", searchResults);
-
-if (searchInput) {
-
-    searchInput.addEventListener("input", async function () {
-
-        const query = searchInput.value.trim();
-
-        if (query.length === 0) {
-            searchResults.innerHTML = "";
-            searchResults.classList.remove("show");
-            return;
-        }
-
-        try {
-
-            const response = await fetch(
-                `/search?query=${encodeURIComponent(query)}`
+(() => {
+    'use strict';
+    document.documentElement.classList.add('js-ready');
+    const header = document.querySelector('.site-header');
+    if (header) {
+        // Breadcrumbs may wrap or change with the active application tab.
+        // Keep pinned action bars below the full header at every viewport size.
+        const updateHeaderHeight = () => {
+            document.documentElement.style.setProperty(
+                '--site-sticky-header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`
             );
-
-            const data = await response.json();
-
-            searchResults.innerHTML = "";
-
-            if (data.programs.length === 0) {
-
-                searchResults.innerHTML = `
-                    <div class="no-results">
-                        Программы не найдены
-                    </div>
-                `;
-
-            } else {
-
-                data.programs.forEach(program => {
-
-                    const result = document.createElement("a");
-
-                    result.href = "javascript:void(0);";
-                    result.className = "search-result";
-
-                    result.innerHTML = `
-                        <span class="program-code">
-                            ${program.code}
-                        </span>
-
-                        <span class="program-name">
-                            ${program.name}
-                        </span>
-                    `;
-
-                    searchResults.appendChild(result);
-                });
+        };
+        updateHeaderHeight();
+        if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+        else window.addEventListener('resize', updateHeaderHeight);
+    }
+    const menu = document.getElementById('menuToggle');
+    const nav = document.getElementById('site-navigation');
+    if (menu && nav) {
+        menu.addEventListener('click', () => {
+            const open = menu.getAttribute('aria-expanded') !== 'true';
+            menu.setAttribute('aria-expanded', String(open));
+            nav.classList.toggle('is-open', open);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+                menu.setAttribute('aria-expanded', 'false');
+                nav.classList.remove('is-open');
+                menu.focus();
             }
-
-            searchResults.classList.add("show");
-
-        } catch (error) {
-
-            console.error("Search error:", error);
-
-        }
-
+        });
+    }
+    document.querySelectorAll('[data-dismiss]').forEach(button => {
+        button.addEventListener('click', () => button.closest('.notice').remove());
     });
-}
+    document.querySelectorAll('[data-password-toggle]').forEach(button => {
+        button.addEventListener('click', () => {
+            const input = document.getElementById(button.dataset.passwordToggle);
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            button.textContent = show ? 'Скрыть' : 'Показать';
+            button.setAttribute('aria-label', show ? 'Скрыть пароль' : 'Показать пароль');
+            button.setAttribute('aria-pressed', String(show));
+        });
+    });
+    document.querySelectorAll('[data-chat-open], [data-chat-question]').forEach(button => {
+        button.addEventListener('click', () => {
+            const launcher = document.getElementById('chatLauncher');
+            const panel = document.getElementById('chatPanel');
+            const input = document.getElementById('chatInput');
+            if (!launcher || !panel || !input) return;
+            if (panel.hidden) launcher.click();
+            if (button.dataset.chatQuestion) input.value = button.dataset.chatQuestion;
+            input.focus();
+        });
+    });
+})();

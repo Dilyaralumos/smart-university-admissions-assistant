@@ -1,0 +1,53 @@
+<article class="program-card" id="program-{{ program.code }}">
+  <div class="card-top">
+    <span class="area-tag {{ program.area }}">{{ program.area_label }}
+    </span>
+    <span class="program-code">{{ program.code }}
+    </span>
+  </div>
+  <h3>
+    <a href="{{ url_for('program_detail', code=program.code) }}">{{ program.name }}
+    </a>
+  </h3>
+  <p class="card-description">{{ program.description_short }}
+  </p>
+  <dl class="card-facts">
+    <div>
+      <dt>Обучение
+      </dt>
+      <dd>{{ program.duration or 'Уточняется' }}
+      </dd>
+    </div>
+    <div>
+      <dt>Язык
+      </dt>
+      <dd>{{ program.language_label }}
+      </dd>
+    </div>
+  </dl>
+  <div class="card-subject">
+    <span>Предметы ЕНТ
+    </span>
+    <p>{{ program.subject_label }}
+    </p>
+  </div>
+  {% if program.score_note %}
+  <p class="score-note {{ program.score_note.tone }}">{{ program.score_note.text }}
+  </p>
+  {% endif %}
+  <div class="card-actions">
+    <a class="text-link" href="{{ url_for('program_detail', code=program.code) }}">О программе
+      <span aria-hidden="true">↗
+      </span>
+    </a>
+    <form method="post" action="{{ url_for('compare_toggle', code=program.code) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ request.full_path }}#program-{{ program.code }}">
+      <button class="compare-button {% if program.code in compare_codes %}selected{% endif %}" type="submit" aria-label="{% if program.code in compare_codes %}Убрать {{ program.name }} ({{ program.code }}) из сравнения{% else %}Добавить {{ program.name }} ({{ program.code }}) в сравнение{% endif %}">
+        {% if program.code in compare_codes %}✓ В сравнении{% else %}
+        <span aria-hidden="true">+
+        </span> Сравнить{% endif %}
+      </button>
+    </form>
+  </div>
+</article>

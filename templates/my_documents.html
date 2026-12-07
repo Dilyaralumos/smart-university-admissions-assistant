@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Мои документы — SDU Guide{% endblock %}
+{% block content %}
+<div class="shell page-space">
+  <div class="page-heading">
+    <p class="eyebrow">ДОКУМЕНТЫ</p>
+    <h1>Мои <em>документы.</em></h1>
+    <p class="lead">Загруженные файлы и статус их проверки.</p>
+  </div>
+  {% if documents %}
+  <div class="comparison-scroll" tabindex="0" role="region" aria-label="Список загруженных документов">
+    <table class="comparison-table">
+      <caption class="sr-only">Загруженные документы</caption>
+      <thead>
+        <tr>
+          <th scope="col">Тип</th>
+          <th scope="col">Файл</th>
+          <th scope="col">Размер</th>
+          <th scope="col">Загружен</th>
+          <th scope="col">Статус</th>
+          <th scope="col">Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in documents %}
+        <tr>
+          <th scope="row">{{ document_types.get(d.doc_type, d.doc_type) }}</th>
+          <td>{{ d.original_filename }}</td>
+          <td>{% if d.file_size >= 1048576 %}{{ '%.1f'|format(d.file_size / 1048576) }} МБ{% else %}{{ (d.file_size / 1024)|round|int }} КБ{% endif %}</td>
+          <td>{{ d.uploaded_at|local_time }}</td>
+          <td>{{ statuses.get(d.status, d.status) }}</td>
+          <td>
+            <a class="text-link" href="{{ url_for('download_document', doc_id=d.id) }}">Скачать</a>
+            {% if d.locked %}<small style="display:block; margin-top:8px">В отправленной заявке · удаление недоступно</small>{% else %}
+            <form action="{{ url_for('delete_document', doc_id=d.id) }}" method="post" style="display:inline; margin-left:16px" onsubmit="return confirm('Удалить этот документ?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="text-button" type="submit">Удалить</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="button-row" style="margin-top: 24px">
+    <a class="button primary" href="{{ url_for('upload_document') }}">Загрузить ещё <span aria-hidden="true">→</span></a>
+    <a class="button secondary" href="{{ url_for('home') }}">← На главную</a>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h2>Документов пока нет</h2>
+    <p>Загрузите документы, необходимые для поступления.</p>
+    <a class="button primary" href="{{ url_for('upload_document') }}">Загрузить документ <span aria-hidden="true">→</span></a>
+    <a class="button secondary" href="{{ url_for('home') }}">На главную</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

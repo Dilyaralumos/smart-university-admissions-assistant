@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Сравнение программ — SDU Guide{% endblock %}
+{% block content %}
+<div class="shell page-space">
+  <a class="back-link" href="{{ url_for('programs') }}">← Каталог программ
+  </a>
+  <div class="page-heading">
+    <p class="eyebrow">ВЫБИРАЙТЕ ОСОЗНАННО
+    </p>
+    <h1>Посмотрите на варианты
+      <br>
+      <em>рядом.
+      </em>
+    </h1>
+    <p class="lead">До трёх программ в одном сравнении. Только данные каталога.
+    </p>
+  </div>
+  {% if programs %}
+  {% if programs|length == 1 %}
+  <div class="info-panel">
+    <span aria-hidden="true">+
+    </span>
+    <p>Пока выбрана одна программа.
+      <a href="{{ url_for('programs') }}">Добавьте ещё одну из каталога
+      </a>, чтобы сравнить условия.
+    </p>
+  </div>
+  {% endif %}
+  <p class="mobile-hint">На небольшом экране таблицу можно прокручивать по горизонтали.
+  </p>
+  <div class="comparison-scroll" tabindex="0" role="region" aria-label="Таблица сравнения программ">
+    <table class="comparison-table">
+      <caption class="sr-only">Сравнение выбранных программ SDU
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Программа
+          </th>
+          {% for program in programs %}
+          <th scope="col">
+            <span class="program-code">{{ program.code }}
+            </span>
+            <a href="{{ url_for('program_detail', code=program.code) }}">{{ program.name }} ↗
+            </a>
+            <form action="{{ url_for('compare_toggle', code=program.code) }}" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button class="text-button" type="submit" aria-label="Убрать {{ program.name }} из сравнения">Убрать ×
+              </button>
+            </form>
+          </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for title, field in [('Направление', 'area_label'), ('Срок обучения', 'duration'), ('Язык', 'language_label'), ('Предметы ЕНТ', 'subject_label'), ('Грант: ориентир каталога', 'grant_score'), ('Платное: ориентир каталога', 'paid_score'), ('Содержание', 'description_short')] %}
+        <tr>
+          <th scope="row">{{ title }}
+          </th>
+          {% for program in programs %}
+          <td>{{ program[field] if program[field] is not none and program[field] != '' else 'Нет данных' }}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="data-note">Год действия баллов в каталоге не указан. Значения не являются гарантией зачисления или гранта. Актуальные условия уточняйте в
+    <a href="https://sdu.edu.kz/ru/admission/" target="_blank" rel="noopener noreferrer">приёмной комиссии SDU ↗
+    </a>.
+  </p>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-symbol" aria-hidden="true">⇄
+    </span>
+    <h2>Выберите, что сравнить
+    </h2>
+    <p>Нажмите «Сравнить» на карточках двух или трёх программ. Они появятся здесь.
+    </p>
+    <a class="button primary" href="{{ url_for('programs') }}">Перейти к программам →
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

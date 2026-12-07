@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Заявки абитуриентов — SDU Guide{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}">{% endblock %}
+{% block content %}
+<div class="admissions-shell officer-queue-shell">
+  <div class="admissions-heading officer-queue-heading">
+    <div><p class="admissions-kicker">ПРИЁМНАЯ КОМИССИЯ</p><h1>Заявки абитуриентов</h1></div>
+  </div>
+
+  <form class="admissions-filter officer-search" method="get" action="{{ url_for('review.officer_applications') }}">
+    <div class="field officer-search-query">
+      <label for="application-search">Номер заявки, программа или абитуриент</label>
+      <input id="application-search" type="search" name="q" value="{{ search }}"
+             placeholder="Например, 125 или Информатика" maxlength="100" autocomplete="off">
+    </div>
+    <div class="field officer-search-status">
+      <label for="status-filter">Статус</label>
+      <select id="status-filter" name="status">
+        <option value="">Все статусы</option>
+        {% for key, label in application_statuses.items() if key != 'Draft' %}
+        <option value="{{ key }}" {% if status_filter == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="officer-search-actions">
+      <button class="button primary" type="submit">Найти</button>
+      {% if search or status_filter %}<a class="button secondary officer-search-reset" href="{{ url_for('review.officer_applications') }}">Сбросить</a>{% endif %}
+    </div>
+  </form>
+
+  <div class="officer-queue-meta">
+    <p class="admissions-note">Найдено: <strong>{{ total }}</strong> · На странице: {{ applications|length }}</p>
+    {% if pages > 1 %}
+    <nav class="admissions-pagination officer-queue-pagination" aria-label="Страницы заявок">
+      {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_applications', q=search, status=status_filter, page=page-1) }}">← Назад</a>{% endif %}
+      <span>{{ page }} / {{ pages }}</span>
+      {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_applications', q=search, status=status_filter, page=page+1) }}">Далее →</a>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
+
+  {% if applications %}
+  <div class="admissions-table-wrap">
+    <table class="admissions-table">
+      <caption class="sr-only">Найденные заявки абитуриентов</caption>
+      <thead><tr><th scope="col">№</th><th scope="col">Абитуриент</th><th scope="col">Программа</th><th scope="col">Статус</th><th scope="col">Отправлена</th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead>
+      <tbody>{% for application in applications %}
+        <tr>
+          <td data-label="№"><span class="application-number">{{ application.id }}</span></td>
+          <td data-label="Абитуриент">{{ application.applicant_name }}</td>
+          <td data-label="Программа"><span class="application-program">{{ application.program_name }}</span><small>{{ application.program_code }}</small></td>
+          <td data-label="Статус"><span class="admissions-status">{{ application_statuses.get(application.status, application.status) }}</span></td>
+          <td data-label="Отправлена">{{ application.submitted_at|local_time }}</td>
+          <td data-label="Действие"><a class="text-link" href="{{ url_for('review.officer_application', application_id=application.id) }}">Открыть →</a></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="admissions-empty officer-queue-empty">
+    <h2>{% if search or status_filter %}Заявки не найдены{% else %}Заявок пока нет{% endif %}</h2>
+    <p>{% if search or status_filter %}Измените запрос или сбросьте фильтры.{% else %}Здесь появятся заявки после отправки абитуриентами.{% endif %}</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

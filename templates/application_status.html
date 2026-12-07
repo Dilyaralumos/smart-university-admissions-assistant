@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Статус заявки №{{ application.id }} — SDU Guide{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}">{% endblock %}
+{% block content %}
+<div class="admissions-shell">
+  <a class="text-link" href="{{ url_for('my_applications') }}">← Мои заявки</a>
+  <div class="admissions-heading">
+    <div><p class="admissions-kicker">ЗАЯВКА №{{ application.id }}</p><h1>Статус заявки</h1>
+      <p>{{ application.program_code }} · {{ application.program_name }}</p></div>
+    <span class="admissions-status">{{ application_statuses.get(application.status, application.status) }}</span>
+  </div>
+  <section class="admissions-panel"><h2>Что дальше</h2>
+    <p>{{ next_steps.get(application.status, 'Уточните состояние заявки в приёмной комиссии.') }}</p>
+    {% if application.status in ['Accepted', 'Rejected'] and decision_note %}
+    <div class="decision-note"><strong>Комментарий комиссии</strong><p>{{ decision_note }}</p></div>
+    {% endif %}
+    <div class="button-row">
+    {% if application.status == 'Draft' %}<a class="button primary" href="{{ url_for('application_detail', application_id=application.id) }}">Продолжить оформление →</a>
+    {% else %}<a class="button secondary" href="{{ url_for('review.status', application_id=application.id) }}">Обновить статус</a>{% endif %}
+    </div>
+    <p class="admissions-note">Статус загружается из базы при открытии или обновлении страницы. Время указано по Алматы.</p>
+  </section>
+  <div class="admissions-grid">
+    <details class="admissions-panel admissions-foldout"><summary>История заявки · {{ events|length + 1 }}</summary>
+      <div class="foldout-content">
+      <ol class="admissions-timeline">
+        <li><strong>Черновик создан</strong><time>{{ application.created_at|local_time }}</time></li>
+        {% for event in events %}<li><strong>{{ application_statuses.get(event.status, event.status) }}</strong><time>{{ event.occurred_at|local_time }}</time>{% if event.note %}<p class="admissions-event-note">{{ event.note }}</p>{% endif %}</li>{% endfor %}
+        {% if application.status != 'Draft' and not events %}<li><strong>{{ application_statuses.get(application.status, application.status) }}</strong><time>{{ application.submitted_at|local_time }}</time></li>{% endif %}
+      </ol>
+      </div>
+    </details>
+    <section class="admissions-panel"><h2>Данные заявки</h2>{% include 'partials/application_facts.html' %}</section>
+  </div>
+  <details class="admissions-panel admissions-foldout"><summary>Документы заявки · {{ documents|length }}</summary>
+    <div class="foldout-content">
+    {% if application.status != 'Draft' %}<p class="admissions-note">Прикреплённые файлы защищены от удаления после отправки.</p>{% endif %}
+    <ul class="admissions-list">{% for document in documents %}<li>
+      <div>{{ document_types.get(document.doc_type, document.doc_type) }}<small>{{ document.original_filename }}</small></div>
+      <a class="text-link" href="{{ url_for('download_document', doc_id=document.id) }}" aria-label="Скачать {{ document.original_filename }}">Скачать ↓</a>
+    </li>{% else %}<li>Документы пока не прикреплены.</li>{% endfor %}</ul>
+    </div>
+  </details>
+</div>
+{% endblock %}

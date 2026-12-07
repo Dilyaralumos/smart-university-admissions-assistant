@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}Шаг {{ step }} из 4: {{ step_labels[step-1] }} — SDU Guide{% endblock %}
+{% block body_class %}wizard-page{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='preference_quiz.css') }}">
+<script src="{{ url_for('static', filename='preference_quiz.js') }}" defer>
+</script>
+{% endblock %}
+{% block content %}
+<div class="shell wizard-layout">
+  <aside class="wizard-sidebar">
+    <a class="back-link" href="{{ url_for('preference_quiz') }}">← О подборе
+    </a>
+    <p class="eyebrow">ВАШ МАРШРУТ
+    </p>
+    <h2>Один шаг
+      <br>к ясности.
+    </h2>
+    <p>Только ваши предпочтения и условия обучения.
+    </p>
+    <ol class="step-list" aria-label="Шаги подбора">
+      {% for label in step_labels %}
+      <li class="{% if loop.index < step %}done{% elif loop.index == step %}current{% endif %}" {% if loop.index == step %}aria-current="step"{% endif %}>
+        <span class="step-number">
+          {% if loop.index < step %}✓{% else %}{{ loop.index }}{% endif %}
+        </span>
+        {% if loop.index < step %}
+        <a href="{{ url_for('selection_step', step=loop.index) }}">{{ label }}
+        </a>
+        {% else %}
+        <span>{{ label }}
+        </span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="wizard-privacy">Без регистрации и ИИН.
+      <br>Ответы сохраняются в текущей сессии браузера.
+    </p>
+  </aside>
+  <section class="wizard-main" aria-labelledby="stepTitle">
+    <div class="step-meta">
+      <span>Шаг {{ step }} из 4
+      </span>
+      <span>
+        {% if step == 4 %}Можно пропустить{% else %}Один вариант{% endif %}
+      </span>
+    </div>
+    <progress value="{{ step }}" max="4" aria-label="Шаг {{ step }} из 4">{{ step }} из 4
+    </progress>
+    <form method="post" novalidate class="step-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h1 class="step-title" id="stepTitle">{{ title }}
+      </h1>
+      <p class="field-hint" id="stepHint">{{ hint }}</p>
+      {% if error %}
+      <p class="field-error" id="stepError" role="alert">{{ error }}</p>
+      {% endif %}
+      <fieldset class="step-options" aria-labelledby="stepTitle" aria-describedby="stepHint{% if error %} stepError{% endif %}">
+        <legend class="sr-only">Варианты ответа</legend>
+        {% if step < 4 %}
+        <div class="choice-grid {% if step == 2 %}compact-choices{% endif %}">
+          {% for option in options %}
+          <label class="choice">
+            <input type="radio" name="{{ field }}" value="{{ option.value }}" {% if value == option.value %}checked{% endif %} {% if error %}aria-invalid="true"{% endif %}>
+            <span class="choice-content">
+              {% if option.symbol %}
+              <span class="choice-icon" aria-hidden="true">{{ option.symbol }}
+              </span>
+              {% endif %}
+              <strong>{{ option.label }}
+              </strong>
+              {% if option.description %}
+              <span>{{ option.description }}
+              </span>
+              {% endif %}
+            </span>
+            <span class="choice-indicator" aria-hidden="true">
+            </span>
+          </label>
+          {% endfor %}
+          <label class="choice choice-any">
+            <input type="radio" name="{{ field }}" value="any" {% if value == 'any' %}checked{% endif %}>
+            <span class="choice-content">
+              <strong>Пока не определился
+              </strong>
+              <span>Показать все варианты на этом шаге
+              </span>
+            </span>
+            <span class="choice-indicator" aria-hidden="true">
+            </span>
+          </label>
+        </div>
+        {% else %}
+        <div class="score-entry">
+          <label for="selection-score">Общий балл ЕНТ
+            <span class="optional">· необязательно
+            </span>
+          </label>
+          <input id="selection-score" name="score" type="number" min="0" max="140" step="1" inputmode="numeric" placeholder="Например, 110" value="{{ value }}" aria-describedby="scoreHelp{% if error %} stepError{% endif %}" {% if error %}aria-invalid="true"{% endif %}>
+          <p id="scoreHelp" class="field-hint">От 0 до 140. Можно указать ожидаемый результат.
+          </p>
+        </div>
+        <div class="info-panel">
+          <span aria-hidden="true">i
+          </span>
+          <p>В каталоге не указан год действия баллов. Сравнение служит ориентиром: оно не подтверждает возможность зачисления или получения гранта.
+          </p>
+        </div>
+        {% endif %}
+      </fieldset>
+      <div class="wizard-actions">
+        <button class="button primary" type="submit" name="action" value="next">
+          {% if step == 4 %}Показать программы{% else %}Продолжить{% endif %}
+          <span aria-hidden="true">→
+          </span>
+        </button>
+        <button class="button secondary" type="submit" name="action" value="back" formnovalidate>← Назад
+        </button>
+      </div>
+      {% if step == 4 %}
+      <button class="skip-step" type="submit" name="action" value="skip" formnovalidate>Балла ещё нет — показать без него</button>
+      {% endif %}
+    </form>
+    <button class="wizard-help text-button" type="button" data-chat-open aria-controls="chatPanel">Есть вопрос о поступлении? Открыть помощника ↗
+    </button>
+  </section>
+</div>
+{% endblock %}

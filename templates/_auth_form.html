@@ -1,0 +1,75 @@
+<div class="shell auth-layout">
+  <aside class="auth-aside">
+    <p class="eyebrow">SDU GUIDE
+    </p>
+    <h1>Ваш следующий шаг
+      <br>
+      <em>начинается здесь.
+      </em>
+    </h1>
+    <p>Знакомьтесь с программами и выбирайте свой маршрут к поступлению.
+    </p>
+    <div class="auth-aside-symbol" aria-hidden="true">✳
+    </div>
+    <a href="{{ url_for('programs') }}" class="text-link">Продолжить без аккаунта ↗
+    </a>
+  </aside>
+  <section class="auth-panel" aria-labelledby="authTitle">
+    <p class="eyebrow">АККАУНТ ПРОЕКТА
+    </p>
+    <h2 id="authTitle">
+      {% if registering %}Создать аккаунт{% else %}С возвращением.{% endif %}
+    </h2>
+    <p class="auth-description">Каталог, подбор, сравнение и чат доступны без регистрации.
+    </p>
+    {% if errors.get('form') %}
+    <p class="field-error form-error" role="alert">{{ errors.form }}
+    </p>
+    {% endif %}
+    <form method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% set identity_fields = [('iin', 'ИИН', '12 цифр', 'off'), ('username', 'Имя пользователя', 'Ваш логин', 'username')] if registering else [('username', 'Имя пользователя', 'Ваш логин', 'username')] %}
+      {% for key, label, placeholder, autocomplete in identity_fields %}
+      <div class="field">
+        <label for="{{ key }}">{{ label }}
+        </label>
+        <input type="text" id="{{ key }}" name="{{ key }}" value="{{ values.get(key, '') }}" placeholder="{{ placeholder }}" autocomplete="{{ autocomplete }}" {% if key == 'iin' %}inputmode="numeric" maxlength="12"{% else %}maxlength="50"{% endif %} required {% if errors.get(key) %}aria-invalid="true" aria-describedby="{{ key }}Error"{% endif %}>
+        {% if errors.get(key) %}
+        <p id="{{ key }}Error" class="field-error" role="alert">{{ errors[key] }}
+        </p>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div class="field">
+        <label for="password">Пароль
+        </label>
+        <div class="password-field">
+          <input type="password" id="password" name="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" {% if registering %}minlength="8"{% endif %} maxlength="128" required aria-describedby="passwordHint{% if errors.get('password') %} passwordError{% endif %}" {% if errors.get('password') %}aria-invalid="true"{% endif %}>
+          <button type="button" data-password-toggle="password" aria-label="Показать пароль" aria-pressed="false">Показать
+          </button>
+        </div>
+        <p class="field-hint" id="passwordHint">
+          {% if registering %}От 8 до 128 символов. Используйте уникальный пароль.{% else %}Введите пароль вашего аккаунта.{% endif %}
+        </p>
+        {% if errors.get('password') %}
+        <p class="field-error" id="passwordError" role="alert">{{ errors.password }}
+        </p>
+        {% endif %}
+      </div>
+      <button class="button primary full-width" type="submit">
+        {% if registering %}Создать аккаунт{% else %}Войти{% endif %}
+        <span aria-hidden="true">→
+        </span>
+      </button>
+    </form>
+    <p class="auth-switch">
+      {% if registering %}Уже есть аккаунт?
+      <a href="{{ url_for('login') }}">Войти
+      </a>
+      {% else %}Нет аккаунта?
+      <a href="{{ url_for('signup') }}">Зарегистрироваться
+      </a>
+      {% endif %}
+    </p>
+  </section>
+</div>

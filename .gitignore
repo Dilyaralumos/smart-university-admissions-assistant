@@ -5,3 +5,22 @@ venv/
 __pycache__/
 *.pyc
 .DS_Store
+.env.*
+!.env.example
+data/knowledge/
+instance/
+.pytest_cache/
+.local-backups/
+test-results/
+
+.local-dev/
+
+# Hosting metadata, tooling and private runtime artifacts
+.railway/
+.local-tools/
+tmp/
+dist/
+*.log
+*.sqlite*
+*.dump
+*.backup

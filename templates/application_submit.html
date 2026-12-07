@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Проверка и отправка заявки №{{ application.id }} — SDU Guide{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}">{% endblock %}
+{% block content %}
+<div class="admissions-shell">
+  <a class="text-link" href="{{ url_for('application_detail', application_id=application.id, tab='checklist') }}">← К оформлению заявки</a>
+  <div class="admissions-heading">
+    <div><p class="admissions-kicker">ПОСЛЕДНИЙ ШАГ · ЗАЯВКА №{{ application.id }}</p>
+      <h1>Проверьте и отправьте</h1><p>{{ application.program_code }} · {{ application.program_name }}</p></div>
+    <span class="admissions-status">Черновик</span>
+  </div>
+  {% if errors %}
+  <section class="admissions-errors" aria-labelledby="submission-errors">
+    <h2 id="submission-errors">Что нужно перед отправкой</h2><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    <a class="text-link" href="{{ url_for('application_detail', application_id=application.id, tab='checklist') }}">Вернуться к чек-листу →</a>
+  </section>
+  {% endif %}
+  <div class="admissions-grid">
+    <section class="admissions-panel"><h2>Данные заявки</h2>{% include 'partials/application_facts.html' %}
+      <p><a class="text-link" href="{{ url_for('review.edit', application_id=application.id) }}">Изменить данные →</a></p></section>
+    <section class="admissions-panel"><h2>Обязательные документы</h2>
+      <ul class="admissions-list">{% for item in checklist %}<li><span>{{ item.name }}</span>
+        <span class="{{ 'admissions-ready' if item.uploaded else 'admissions-missing' }}">{{ 'Прикреплён' if item.uploaded else 'Нужен файл' }}</span></li>{% endfor %}</ul>
+      <p class="admissions-note">Файл прикреплён — это ещё не результат проверки комиссией.</p>
+    </section>
+  </div>
+  <section class="admissions-panel">
+    <h2>Подтверждение отправки</h2>
+    <p>После отправки сотрудник приёмной комиссии увидит заявку и прикреплённые файлы. Данные и документы этой заявки станут недоступны для изменения.</p>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="admissions-confirm"><input type="checkbox" name="confirm" value="yes" required>
+        <span>Я проверил(а) данные и прикреплённые документы и хочу отправить заявку.</span></label>
+      <div class="button-row"><button class="button primary" type="submit">Отправить заявку →</button>
+        <a class="button secondary" href="{{ url_for('application_detail', application_id=application.id) }}">Вернуться к заявке</a></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

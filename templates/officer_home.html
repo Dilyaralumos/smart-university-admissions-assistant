@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Главная администратора — SDU Guide{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}">{% endblock %}
+{% block content %}
+<div class="admissions-shell officer-home">
+  <header class="admissions-heading">
+    <div><p class="admissions-kicker">ПРИЁМНАЯ КОМИССИЯ</p><h1>Кабинет администратора</h1>
+      <p>Рассматривайте заявки и обновляйте программы университета.</p></div>
+  </header>
+  <div class="officer-home-cards">
+    <section class="admissions-panel officer-home-card" aria-labelledby="applications-title">
+      <p class="admissions-kicker">ЗАЯВКИ</p>
+      <h2 id="applications-title">Заявки абитуриентов</h2>
+      <a class="button primary officer-primary-action" href="{{ url_for('review.officer_applications') }}">Открыть заявки →</a>
+      <dl class="officer-home-stats">
+        <div><dt>Ожидают рассмотрения</dt><dd>{{ application_counts.submitted }}</dd></div>
+        <div><dt>На рассмотрении</dt><dd>{{ application_counts.in_review }}</dd></div>
+        <div><dt>Решение принято</dt><dd>{{ application_counts.completed }}</dd></div>
+      </dl>
+      <p class="admissions-note">Всего отправленных заявок: {{ application_counts.total }}</p>
+    </section>
+    <section class="admissions-panel officer-home-card" aria-labelledby="programs-title">
+      <p class="admissions-kicker">КАТАЛОГ</p>
+      <h2 id="programs-title">Программы университета</h2>
+      <a class="button primary officer-primary-action" href="{{ url_for('review.officer_programs') }}">Открыть программы →</a>
+      <dl class="officer-home-stats">
+        <div><dt>Опубликованы</dt><dd>{{ program_counts.active }}</dd></div>
+        <div><dt>В архиве</dt><dd>{{ program_counts.archived }}</dd></div>
+      </dl>
+      <p class="admissions-note">Добавление, редактирование и публикация программ.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

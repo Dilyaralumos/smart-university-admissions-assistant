@@ -1,0 +1,381 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Мои заявки — SDU University
+{% endblock %}
+
+{% block content %}
+
+<style>
+.app-page {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 28px 24px 44px;
+}
+
+.app-eyebrow {
+    color: #d4b45c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin: 0 0 8px;
+}
+
+.app-title {
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 0 0 8px;
+}
+
+.app-subtitle {
+    font-size: 14px;
+    color: #9fafc2;
+    margin: 0 0 22px;
+}
+
+.app-card {
+    background: #102337;
+    border: 1px solid #294257;
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+}
+
+.app-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.app-number {
+    font-size: 11px;
+    color: #aabbd0;
+    letter-spacing: 1px;
+    margin: 0 0 6px;
+}
+
+.app-program {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+
+.app-code {
+    color: #9fafc2;
+    font-size: 13px;
+    margin: 0;
+}
+
+.app-status {
+    display: inline-block;
+    background: #4a3c21;
+    color: #eac56c;
+    border: 1px solid #756039;
+    padding: 7px 14px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.app-status.submitted {
+    background: #183b36;
+    border-color: #346b5b;
+    color: #a2e5c8;
+}
+
+.app-status.review {
+    background: #223957;
+    border-color: #466b96;
+    color: #b7d6ff;
+}
+
+.app-status.rejected {
+    background: #482b32;
+    border-color: #86505b;
+    color: #ffc2cb;
+}
+
+.app-divider {
+    border: 0;
+    border-top: 1px solid #294257;
+    margin: 16px 0;
+}
+
+.app-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.app-label {
+    font-size: 12px;
+    color: #9fafc2;
+    margin: 0 0 5px;
+}
+
+.app-value {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 500;
+    margin: 0;
+}
+
+.app-button {
+    display: inline-block;
+    background: #d4b45c;
+    color: #071525;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.app-button:hover {
+    background: #e8c970;
+    color: #071525;
+}
+
+.app-hint {
+    margin: 14px 0 0;
+    color: #b8c7d6;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.app-empty {
+    padding: 38px 26px;
+    text-align: center;
+    border-radius: 14px;
+    background: #102337;
+    border: 1px solid #294257;
+}
+
+.app-empty h2 {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.app-empty p {
+    color: #9fafc2;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 600px) {
+    .app-page {
+        padding: 24px 16px 40px;
+    }
+
+    .app-card {
+        padding: 18px;
+    }
+
+    .app-program {
+        font-size: 18px;
+    }
+
+    .app-card-header {
+        flex-wrap: wrap;
+    }
+
+    .app-card-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .app-button {
+        text-align: center;
+        white-space: normal;
+    }
+}
+</style>
+
+<div class="app-page">
+
+  <p class="app-eyebrow">
+    ЛИЧНЫЙ КАБИНЕТ / ПОСТУПЛЕНИЕ
+  </p>
+
+  <h1 class="app-title">
+    Мои заявки
+  </h1>
+
+  <p class="app-subtitle">
+    {% if total %}Показано {{ (page - 1) * 4 + 1 }}–{{ [page * 4, total]|min }} из {{ total }} заявок.{% else %}Здесь будут отображаться ваши заявки на поступление в университет.{% endif %}
+  </p>
+
+  {% if applications %}
+
+    {% for application in applications %}
+
+      <article class="app-card">
+
+        <div class="app-card-header">
+
+          <div>
+
+            <p class="app-number">
+              ЗАЯВКА №{{ application.id }}
+              · {{ application.program_code }}
+            </p>
+
+            <h2 class="app-program">
+              {{ application.program_name }}
+            </h2>
+
+          </div>
+
+          {% set status = application.status %}
+
+          <span class="app-status
+            {% if status == 'Submitted' or status == 'Accepted' %}
+              submitted
+            {% elif status == 'Under Review' %}
+              review
+            {% elif status == 'Rejected' %}
+              rejected
+            {% endif %}
+          ">
+
+            {% if status == 'Draft' %}
+              Черновик
+            {% elif status == 'Submitted' %}
+              Отправлена
+            {% elif status == 'Under Review' %}
+              На рассмотрении
+            {% elif status == 'Accepted' %}
+              Принята
+            {% elif status == 'Rejected' %}
+              Отклонена
+            {% else %}
+              {{ status }}
+            {% endif %}
+
+          </span>
+
+        </div>
+
+{% if application.ent_score is not none %}
+
+<div class="app-hint">
+    <strong>Балл ЕНТ:</strong>
+    {{ application.ent_score }}
+
+    <span style="margin: 0 10px;">·</span>
+
+    <strong>Финансирование:</strong>
+
+    {% if application.financing_plan == 'grant' %}
+        Грант
+    {% elif application.financing_plan == 'paid' %}
+        Платное обучение
+    {% elif application.financing_plan == 'both' %}
+        Оба варианта
+    {% else %}
+        Не указано
+    {% endif %}
+</div>
+
+{% endif %}
+
+
+        <hr class="app-divider">
+
+        <div class="app-card-bottom">
+
+          <div>
+            <p class="app-label">
+              Дата создания
+            </p>
+
+            <p class="app-value">
+              {{ application.created_at | local_time }}
+            </p>
+          </div>
+
+          
+{% if application.status == 'Draft' %}
+
+<a
+    href="{{ url_for(
+        'application_detail',
+        application_id=application.id
+    ) }}"
+    class="app-button"
+>
+    Продолжить оформление &rarr;
+</a>
+
+{% else %}
+
+<a
+    href="{{ url_for(
+        'review.status',
+        application_id=application.id
+    ) }}"
+    class="app-button"
+>
+    Отследить заявку &rarr;
+</a>
+
+{% endif %}
+
+
+        </div>
+
+        {% if application.status == 'Draft' %}
+
+          <p class="app-hint">
+            Заявка сохранена как черновик
+            и пока не отправлена.
+            Вы сможете продолжить оформление позже.
+          </p>
+
+        {% endif %}
+
+      </article>
+
+    {% endfor %}
+
+  {% else %}
+
+    <section class="app-empty">
+
+      <h2>У вас пока нет заявок</h2>
+
+      <p>
+        Выберите образовательную программу,
+        чтобы начать процесс поступления.
+      </p>
+
+      <a
+        href="{{ url_for('programs') }}"
+        class="app-button"
+      >
+        Выбрать программу &rarr;
+      </a>
+
+    </section>
+
+  {% endif %}
+
+  {% if pages > 1 %}
+  <nav class="app-pagination" aria-label="Страницы заявок">
+    {% if page > 1 %}<a class="app-button app-button-secondary" href="{{ url_for('my_applications', page=page - 1) }}">← Назад</a>{% else %}<span></span>{% endif %}
+    <span>Страница {{ page }} из {{ pages }}</span>
+    {% if page < pages %}<a class="app-button" href="{{ url_for('my_applications', page=page + 1) }}">Дальше →</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+
+</div>
+
+{% endblock %}

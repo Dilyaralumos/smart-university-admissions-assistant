@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — SDU Guide{% endblock %}
+{% block content %}
+<div class="shell page-space">
+  <div class="empty-state">
+    <span class="empty-symbol" aria-hidden="true">↗
+    </span>
+    <h1>{{ title }}
+    </h1>
+    <p>{{ message }}
+    </p>
+    <div class="button-row">
+      <a class="button primary" href="{{ url_for('home') }}">На главную
+      </a>
+      <a class="button secondary" href="{{ url_for('programs') }}">Каталог программ
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

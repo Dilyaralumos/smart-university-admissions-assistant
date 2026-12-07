@@ -1,0 +1,7 @@
+<nav class="site-breadcrumbs shell" aria-label="Вы находитесь здесь">
+  <ol>
+    {% for label, href in breadcrumb_items() %}
+    <li>{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}<span aria-current="page" {% if request.endpoint == 'application_detail' %}data-application-tab-crumb{% endif %}>{{ label }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</nav>

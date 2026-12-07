@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}{{ program.name }} — SDU Guide{% endblock %}
+{% block content %}
+<div class="shell page-space">
+  <div class="detail-header">
+    <div>
+      <span class="area-tag {{ program.area }}">{{ program.area_label }}
+      </span>
+      <h1>{{ program.name }}
+      </h1>
+      <p class="lead">{{ program.degree or 'Степень уточняется' }} · {{ program.code }}
+      </p>
+    </div>
+    <form action="{{ url_for('compare_toggle', code=program.code) }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <button class="button primary" type="submit">
+        {% if program.code in compare_codes %}✓ Убрать из сравнения{% else %}+ Добавить в сравнение{% endif %}
+      </button>
+    </form>
+  </div>
+  <div class="detail-layout">
+    <div class="detail-content">
+      <section>
+        <h2>О программе
+        </h2>
+        <p class="preserve-lines">{{ program.description or 'Описание пока не добавлено. Уточните содержание программы на сайте SDU.' }}
+        </p>
+      </section>
+      {% for title, value in [('Что будете изучать', program.directions), ('Практические навыки', program.skills), ('Дисциплины', program.disciplines), ('Карьерные направления', program.career)] %}
+      {% if value %}
+      <section>
+        <h2>{{ title }}
+        </h2>
+        <p class="preserve-lines">{{ value }}
+        </p>
+      </section>
+      {% endif %}
+      {% endfor %}
+      <section class="detail-next">
+        <p class="eyebrow">СЛЕДУЮЩИЙ ШАГ
+        </p>
+        <h2>Программа заинтересовала?
+        </h2>
+        <p>Сравните её с другими вариантами и проверьте актуальные требования приёмной комиссии.
+        </p>
+        
+<div class="button-row">
+
+ 
+<a
+    class="button primary"
+    href="{{ url_for('start_application', code=program.code) }}"
+>
+    Начать подачу заявки
+    <span aria-hidden="true">→</span>
+</a>
+
+
+  <a
+    class="button secondary"
+    href="{{ url_for('admission') }}"
+  >
+    Как поступить
+    <span aria-hidden="true">↗</span>
+  </a>
+
+</div>
+
+      </section>
+    </div>
+    <aside class="detail-sidebar">
+      <div class="facts-panel">
+        <h2>Коротко о программе
+        </h2>
+        <dl>
+          <div>
+            <dt>Срок обучения
+            </dt>
+            <dd>{{ program.duration or 'Уточняется' }}
+            </dd>
+          </div>
+          <div>
+            <dt>Язык обучения
+            </dt>
+            <dd>{{ program.language_label }}
+            </dd>
+          </div>
+          <div>
+            <dt>Запись о языке в каталоге
+            </dt>
+            <dd>{{ program.language or 'Не указана' }}
+            </dd>
+          </div>
+          <div>
+            <dt>Предметы ЕНТ
+            </dt>
+            <dd>{{ program.subject_label }}
+            </dd>
+          </div>
+          {% if program.ects %}
+          <div>
+            <dt>Кредиты ECTS
+            </dt>
+            <dd>{{ program.ects }}
+            </dd>
+          </div>
+          {% endif %}
+        </dl>
+      </div>
+      <div class="facts-panel score-panel">
+        <h2>Баллы в каталоге
+        </h2>
+        <div class="score-pair">
+          <div>
+            <strong>{{ program.grant_score if program.grant_score is not none else '—' }}
+            </strong>
+            <span>Грант
+            </span>
+          </div>
+          <div>
+            <strong>{{ program.paid_score if program.paid_score is not none else '—' }}
+            </strong>
+            <span>Платное
+            </span>
+          </div>
+        </div>
+        <p>Год действия не указан. Эти значения не гарантируют поступление. «—» означает отсутствие данных.
+        </p>
+        <a href="https://sdu.edu.kz/ru/admission/" target="_blank" rel="noopener noreferrer">Проверить условия в SDU ↗
+        </a>
+      </div>
+      <button class="help-button" type="button" data-chat-open>Есть вопрос о поступлении?
+        <span>Спросить помощника ↗
+        </span>
+      </button>
+    </aside>
+  </div>
+</div>
+{% endblock %}

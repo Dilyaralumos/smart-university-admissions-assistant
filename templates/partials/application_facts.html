@@ -1,0 +1,6 @@
+<dl class="admissions-facts">
+  <div><dt>Абитуриент</dt><dd>{{ application.applicant_name }}</dd></div>
+  <div><dt>Балл ЕНТ</dt><dd>{{ application.ent_score if application.ent_score is not none else 'Не указан' }}</dd></div>
+  <div><dt>Профильные предметы</dt><dd>{{ application.profile_subjects|subject_label }}</dd></div>
+  <div><dt>Финансирование</dt><dd>{{ financing_labels.get(application.financing_plan, 'Не указано') }}</dd></div>
+</dl>

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Загрузка документов — SDU Guide{% endblock %}
+{% block content %}
+<div class="shell page-space">
+  <div class="page-heading">
+    <p class="eyebrow">ДОКУМЕНТЫ</p>
+    <h1>Загрузите документы <em>для поступления.</em></h1>
+    <p class="lead">Форматы PDF, JPG или PNG, до {{ max_mb }} МБ на файл.</p>
+  </div>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% if application_id %}
+    <input type="hidden" name="application_id" value="{{ application_id }}">
+    {% endif %}
+
+    <div class="field">
+      <label for="doc_type">Тип документа</label>
+      <select id="doc_type" name="doc_type" required>
+        <option value="">Выберите тип</option>
+        {% for key, label in document_types.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="file">Файл</label>
+      <input type="file" id="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required>
+      <p class="field-hint">PDF, JPG или PNG, не больше {{ max_mb }} МБ.</p>
+    </div>
+    <div class="button-row">
+      <button class="button primary" type="submit">Загрузить <span aria-hidden="true">→</span></button>
+      {% if application_id %}<a class="button secondary" href="{{ url_for('application_detail', application_id=application_id, tab='checklist') }}">← К заявке</a>
+      {% else %}<a class="button secondary" href="{{ url_for('my_documents') }}">← Мои документы</a>{% endif %}
+      <a class="button secondary" href="{{ url_for('home') }}">На главную</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

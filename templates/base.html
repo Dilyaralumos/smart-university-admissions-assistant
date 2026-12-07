@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071525">
+
+  <title>{% block title %}SDU University — поступление{% endblock %}</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+  {% block head %}{% endblock %}
+</head>
+
+{% set is_officer = session.get('username') and session.get('role') == 'officer' %}
+<body class="{% if is_officer %}officer-workspace{% endif %} {% if not is_officer and compare_codes and request.endpoint not in ['compare', 'selection_step'] %}has-comparison{% endif %} {% block body_class %}{% endblock %}">
+
+  <a class="skip-link" href="#main-content">
+    Перейти к содержимому
+  </a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="shell header-inner">
+
+      <!-- Логотип -->
+      <a
+        class="brand"
+        href="{{ url_for('review.officer_home') if is_officer else url_for('home') }}"
+        aria-label="SDU University — главная"
+      >
+        <span class="brand-mark">SDU</span>
+        <span class="brand-caption">
+          <strong>SDU</strong>
+          <small>University</small>
+        </span>
+      </a>
+
+      <!-- Основная навигация -->
+      <nav
+        class="main-nav"
+        id="site-navigation"
+        aria-label="Основная навигация"
+      >
+
+        {% if is_officer %}
+        <a href="{{ url_for('review.officer_home') }}" {% if request.endpoint == 'review.officer_home' %}aria-current="page"{% endif %}>Главная</a>
+        <a
+          href="{{ url_for('review.officer_applications') }}"
+          {% if request.endpoint in ['review.officer_applications', 'review.officer_application', 'review.decide_application'] %}aria-current="page"{% endif %}
+        >
+          Заявки абитуриентов
+        </a>
+        <a
+          href="{{ url_for('review.officer_programs') }}"
+          {% if request.endpoint in ['review.officer_programs', 'review.officer_program_create', 'review.officer_program_edit'] %}aria-current="page"{% endif %}
+        >
+          Программы
+        </a>
+        {% else %}
+        <a
+          href="{{ url_for('programs') }}"
+          {% if active_nav == 'programs' %}
+            aria-current="page"
+          {% endif %}
+        >
+          Программы
+        </a>
+
+        <a
+          href="{{ url_for('preference_quiz') }}"
+          {% if active_nav == 'selection' %}
+            aria-current="page"
+          {% endif %}
+        >
+          Подбор программы
+        </a>
+
+        <a
+          href="{{ url_for('admission') }}"
+          {% if active_nav == 'admission' %}
+            aria-current="page"
+          {% endif %}
+        >
+          Как поступить
+        </a>
+
+        <a
+          class="nav-compare"
+          href="{{ url_for('compare') }}"
+        >
+          Сравнение
+          <span class="count-badge">
+            {{ compare_codes|length }}
+          </span>
+        </a>
+
+        {% endif %}
+      </nav>
+
+      <!-- Личный кабинет -->
+      {% if session.get('username') %}
+
+      <details class="account-dropdown">
+
+        <summary
+          class="account-trigger"
+          aria-label="Личный кабинет пользователя {{ session['username'] }}"
+        >
+
+          <span class="account-avatar" aria-hidden="true">
+            {{ session['username'][:1]|upper }}
+          </span>
+
+          <span class="account-name">
+            {{ session['username'] }}
+          </span>
+
+          <span class="account-chevron" aria-hidden="true">
+            ▾
+          </span>
+
+        </summary>
+
+        <div class="account-dropdown-menu">
+
+          <div class="account-menu-heading">
+            ЛИЧНЫЙ КАБИНЕТ
+          </div>
+
+          {% if not is_officer %}
+          <a
+            href="{{ url_for('my_applications') }}"
+            {% if active_nav == 'applications' %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span aria-hidden="true">▤</span>
+            Мои заявки
+          </a>
+
+          <a
+            href="{{ url_for('my_documents') }}"
+            {% if active_nav == 'documents' %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span aria-hidden="true">▧</span>
+            Мои документы
+          </a>
+
+          <div class="account-menu-divider"></div>
+          {% endif %}
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="account-logout"
+          >
+            <span aria-hidden="true">↪</span>
+            Выйти
+          </a>
+
+        </div>
+
+      </details>
+
+      {% else %}
+
+      <!-- Кнопка входа для гостей -->
+      <a
+        class="account-login-button"
+        href="{{ url_for('login') }}"
+      >
+        Войти ↗
+      </a>
+
+      {% endif %}
+
+      <!-- Мобильное меню -->
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        id="menuToggle"
+      >
+        Меню
+        <span aria-hidden="true">☰</span>
+      </button>
+
+    </div>
+    {% include 'partials/breadcrumbs.html' %}
+  </header>
+
+  <!-- Уведомления -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+
+    <div class="shell notices" aria-live="polite">
+
+      {% for category, message in messages %}
+
+      <div class="notice {{ category }}">
+        {{ message }}
+
+        <button
+          type="button"
+          data-dismiss
+          aria-label="Закрыть уведомление"
+        >
+          ×
+        </button>
+      </div>
+
+      {% endfor %}
+
+    </div>
+
+    {% endif %}
+  {% endwith %}
+
+  <!-- Основной контент -->
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="shell footer-top">
+
+      <div>
+
+        <a
+          class="brand footer-brand"
+          href="{{ url_for('home') }}"
+        >
+          SDU
+          <span>University</span>
+        </a>
+
+        <p>
+          Помогаем разобраться.<br>
+          Выбор остаётся за вами.
+        </p>
+
+      </div>
+
+      <nav aria-label="Навигация в подвале">
+
+        {% if is_officer %}
+        <a href="{{ url_for('review.officer_home') }}">Главная</a>
+        <a href="{{ url_for('review.officer_applications') }}">Заявки абитуриентов</a>
+        <a href="{{ url_for('review.officer_programs') }}">Программы</a>
+        {% else %}
+        <a href="{{ url_for('programs') }}">
+          Каталог программ
+        </a>
+
+        <a href="{{ url_for('preference_quiz') }}">
+          Подбор по условиям
+        </a>
+
+        <a href="{{ url_for('admission') }}">
+          Шаги поступления
+        </a>
+        {% endif %}
+
+      </nav>
+
+      <div class="footer-help">
+
+        <span class="eyebrow">
+          ОСТАЛИСЬ ВОПРОСЫ?
+        </span>
+
+        <a
+          href="https://sdu.edu.kz/ru/admission/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Приёмная комиссия SDU ↗
+
+          <span class="sr-only">
+            — откроется в новой вкладке
+          </span>
+        </a>
+
+        <p>
+          Актуальные сроки и условия —<br>
+          на официальном сайте университета.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="shell footer-bottom">
+
+      <span>
+        © 2026 · SDU University
+      </span>
+
+      <span>
+        Учебный проект. Не официальный сервис
+        приёмной комиссии.
+      </span>
+
+    </div>
+
+  </footer>
+
+  <!-- Панель сравнения -->
+  {% if not is_officer and compare_codes and request.endpoint not in ['compare', 'selection_step'] %}
+
+  <aside
+    class="compare-tray"
+    aria-label="Выбранные для сравнения программы"
+  >
+
+    <span>
+      В сравнении
+      <strong>{{ compare_codes|length }} из 3</strong>
+    </span>
+
+    <a href="{{ url_for('compare') }}">
+      Сравнить
+      <span aria-hidden="true">↗</span>
+    </a>
+
+  </aside>
+
+  {% endif %}
+
+  <!-- Чат-бот -->
+  {% include '_chat_widget.html' %}
+
+</body>
+</html>

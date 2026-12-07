@@ -1,256 +1,228 @@
-<!DOCTYPE html>
-<html lang="ru">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SDU University — Поступление</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-
-<body>
-
-    <!-- Notifications -->
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <div class="notifications">
-                {% for category, message in messages %}
-                    <div class="notification {{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
-    {% endwith %}
-
-
-    <!-- Navigation -->
-
-    <header class="navbar">
-
-    <div class="logo">
-
-        <span>
-            SDU
+{% extends 'base.html' %}
+{% block content %}
+<div class="shell">
+  <section class="home-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="live-dot" aria-hidden="true">
+        </span> ВАШ ГИД ПО ПОСТУПЛЕНИЮ В SDU
+      </p>
+      <h1>Твоё будущее
+        <br>
+        <em>начинается здесь.
+        </em>
+      </h1>
+      <p class="hero-description">Разберитесь в программах, сравните варианты
+        <br class="desktop-break"> и составьте свой маршрут к поступлению.
+      </p>
+      <div class="button-row">
+        <a class="button primary" href="{{ url_for('programs') }}">Изучить программы
+          <span aria-hidden="true">↗
+          </span>
+        </a>
+        <a class="button secondary" href="{{ url_for('preference_quiz') }}">Помогите с выбором
+          <span aria-hidden="true">→
+          </span>
+        </a>
+      </div>
+      <p class="hero-footnote">
+        <span aria-hidden="true">✓
+        </span> Без регистрации
+        <span class="small-dot">·
+        </span> В своём темпе
+      </p>
+    </div>
+    <div class="route-visual" aria-label="Три этапа: изучить программы, сравнить варианты, подготовиться к поступлению">
+      <div class="route-top">
+        <span>ВАШ СЛЕДУЮЩИЙ ШАГ
         </span>
-
+        <span aria-hidden="true">↗
+        </span>
+      </div>
+      <div class="route-orbit" aria-hidden="true">
+        <span>SDU
+        </span>
+        <div class="orbit-dot">
+        </div>
+      </div>
+      <div class="route-stop stop-one">
+        <span class="route-index">01
+        </span>
         <div>
-            <strong>SDU</strong>
-            <small>University</small>
+          <strong>Найдите направление
+          </strong>
+          <span>Что вам интересно изучать?
+          </span>
         </div>
-
+        <span aria-hidden="true">↗
+        </span>
+      </div>
+      <div class="route-stop stop-two">
+        <span class="route-index">02
+        </span>
+        <div>
+          <strong>Сравните программы
+          </strong>
+          <span>Предметы, язык, содержание
+          </span>
+        </div>
+        <span aria-hidden="true">⇄
+        </span>
+      </div>
+      <div class="route-stop stop-three">
+        <span class="route-index">03
+        </span>
+        <div>
+          <strong>Подготовьтесь к поступлению
+          </strong>
+          <span>Условия и документы SDU
+          </span>
+        </div>
+        <span aria-hidden="true">✓
+        </span>
+      </div>
+      <div class="route-bottom">
+        <span>С ВАШЕГО ИНТЕРЕСА
+          <br>НАЧИНАЕТСЯ МАРШРУТ
+        </span>
+        <span aria-hidden="true">✳
+        </span>
+      </div>
     </div>
-
-
-    <nav>
-
-        <a
-            href="{{ url_for('home_page') }}"
-            class="active"
-        >
-            Главная
-        </a>
-
-        <a href="{{ url_for('programs') }}">
-            Программы
-        </a>
-
-        <a href="{{ url_for('preference_quiz') }}">
-            Тест предпочтений
-        </a>
-
-    </nav>
-
-
-    <div class="user-menu">
-
-        {% if session.get("username") %}
-
-            <span class="navbar-user">
-                {{ session.get("username") }}
-            </span>
-
-        {% endif %}
-
-        <a
-            href="{{ url_for('logout') }}"
-            class="logout-button"
-        >
-            Выйти
-        </a>
-
+  </section>
+  <div class="trust-strip">
+    <div>
+      <span aria-hidden="true">⌘
+      </span> Программы в одном каталоге
     </div>
-
-</header>
-
-
-    <!-- Hero -->
-
-    <main>
-
-        <section class="hero">
-
-            <div class="hero-text">
-
-                <p class="hero-label">
-                    SDU UNIVERSITY ADMISSION 
-                </p>
-
-                <h1>
-                    Твоё будущее
-                    <span>начинается здесь.</span>
-                </h1>
-
-                <p class="hero-description">
-                    Ознакомьтесь с образовательными программами
-                    SDU University и найдите направление,
-                    которое соответствует вашим интересам и целям.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="/programs" class="primary-button">
-                        Посмотреть программы →
-                    </a>
-                    <a href="{{ url_for('preference_quiz') }}" class="gold-button">
-                        Подобрать программу →
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <div class="hero-card">
-
-                <div class="gold-symbol">
-                    ✦
-                </div>
-
-                <p>
-                    SDU UNIVERSITY
-                </p>
-
-                <h2>
-                    Учись.
-                    Развивайся.
-                    Достигай.
-                </h2>
-
-                <div class="gold-line"></div>
-
-                <span>
-                    Открой новые возможности
-                    и сделай первый шаг
-                    к своему будущему.
-                </span>
-
-            </div>
-
-        </section>
-
-
-        <!-- About -->
-
-        <section class="about-section">
-
-            <div class="about-title">
-
-                <p class="section-label">
-                    ОБ SDU
-                </p>
-
-                <h2>
-                    Построй своё
-                    будущее вместе с SDU.
-                </h2>
-
-            </div>
-
-
-            <div class="about-text">
-
-                <p>
-                    SDU University предлагает современную
-                    образовательную среду и широкий выбор
-                    образовательных программ для студентов,
-                    которые хотят развивать свои знания и навыки.
-                </p>
-
-                <p>
-                    Изучите доступные программы и найдите
-                    направление, которое подходит именно вам.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- Programs preview -->
-
-<!-- Programs preview -->
-
-<section class="program-preview">
-
-    <div class="program-search">
-
-        <p class="section-label">
-            ОБРАЗОВАТЕЛЬНЫЕ ПРОГРАММЫ
+    <div>
+      <span aria-hidden="true">⇄
+      </span> Сравнение по понятным критериям
+    </div>
+    <div>
+      <span aria-hidden="true">↗
+      </span> Ответы со ссылками на источники
+    </div>
+  </div>
+  <section class="section-block">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">НАЧНИТЕ С ТОГО, ЧТО ВАЖНО ВАМ
         </p>
-
-        <h2>
-            Найдите свою программу.
+        <h2>На каком вы этапе?
         </h2>
-
-        <div class="search-container">
-
-            <div class="search-form">
-
-                <input
-                    type="text"
-                    id="programSearch"
-                    placeholder="Введите название или код программы..."
-                    autocomplete="off"
-                >
-
-                <button type="button">
-                    Поиск
-                </button>
-
-            </div>
-
-            <div id="searchResults" class="search-dropdown"></div>
-
-        </div>
-
+      </div>
+      <p>Не обязательно знать все ответы.
+        <br>Выберите удобную точку входа.
+      </p>
     </div>
-
-</section>
-
-    </main>
-
-
-    <!-- Footer -->
-
-    <footer>
-
-        <p>
-            © 2026 SDU University
+    <div class="entry-grid">
+      <a class="entry-card" href="{{ url_for('programs') }}">
+        <span class="entry-number">01 / ИЗУЧИТЬ
+        </span>
+        <span class="entry-icon" aria-hidden="true">⌘
+        </span>
+        <h3>Уже знаю,
+          <br>что мне интересно
+        </h3>
+        <p>Найдите программу по названию, направлению или предметам ЕНТ.
         </p>
-
-        <p>
-            Система поступления
+        <span class="entry-link">Открыть каталог
+          <span aria-hidden="true">↗
+          </span>
+        </span>
+      </a>
+      <a class="entry-card featured" href="{{ url_for('preference_quiz') }}">
+        <span class="entry-number">02 / ВЫБРАТЬ
+        </span>
+        <span class="entry-icon" aria-hidden="true">✳
+        </span>
+        <h3>Пока выбираю
+          <br>своё направление
+        </h3>
+        <p>Четыре простых шага помогут сузить список. Без тестов личности.
         </p>
-
-    </footer>
-
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-
-</body>
-
-</html>
+        <span class="entry-link">Начать подбор
+          <span aria-hidden="true">↗
+          </span>
+        </span>
+      </a>
+      <a class="entry-card" href="{{ url_for('admission') }}">
+        <span class="entry-number">03 / ПОДГОТОВИТЬСЯ
+        </span>
+        <span class="entry-icon" aria-hidden="true">↗
+        </span>
+        <h3>Хочу разобраться
+          <br>с поступлением
+        </h3>
+        <p>Посмотрите порядок действий и узнайте, где проверить документы и сроки.
+        </p>
+        <span class="entry-link">Посмотреть шаги
+          <span aria-hidden="true">↗
+          </span>
+        </span>
+      </a>
+    </div>
+  </section>
+  <section class="search-band">
+    <div>
+      <p class="eyebrow">КАТАЛОГ БАКАЛАВРИАТА
+      </p>
+      <h2>Есть программа на примете?
+      </h2>
+    </div>
+    <form action="{{ url_for('programs') }}" method="get" class="home-search" role="search">
+      <label class="sr-only" for="homeSearch">Название или код программы
+      </label>
+      <input id="homeSearch" type="search" name="q" placeholder="Например, компьютерные науки">
+      <button type="submit" aria-label="Найти программу">→
+      </button>
+    </form>
+  </section>
+  <section class="section-block directions-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ОТ ИНТЕРЕСА К ПРОГРАММЕ
+        </p>
+        <h2>Найдите свою область.
+        </h2>
+      </div>
+      <a class="text-link" href="{{ url_for('programs') }}">Все программы ↗
+      </a>
+    </div>
+    <div class="direction-links">
+      {% for key, area in areas.items() %}
+      <a href="{{ url_for('programs', area=key) }}">
+        <span class="direction-symbol" aria-hidden="true">{{ area[2] }}
+        </span>
+        <span>
+          <strong>{{ area[0] }}
+          </strong>
+          <small>{{ area[1] }}
+          </small>
+        </span>
+        <span class="direction-arrow" aria-hidden="true">↗
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="assistant-banner">
+    <div class="assistant-emblem" aria-hidden="true">✳
+    </div>
+    <div>
+      <p class="eyebrow">НЕ ОСТАВАЙТЕСЬ С ВОПРОСАМИ
+      </p>
+      <h2>Давайте разберёмся вместе.
+      </h2>
+      <p>Помощник найдёт информацию в материалах SDU
+        <br class="desktop-break"> и добавит ссылки, чтобы вы могли проверить ответ.
+      </p>
+    </div>
+    <button class="button light" type="button" data-chat-open>Задать вопрос
+      <span aria-hidden="true">↗
+      </span>
+    </button>
+  </section>
+</div>
+{% endblock %}

@@ -1,578 +1,82 @@
-<!DOCTYPE html>
-<html lang="ru">
-
-<head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Результаты теста — SDU</title>
-
-    <!-- Основные стили проекта -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
-
-    <!-- Стили теста -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='preference_quiz.css') }}"
-    >
-</head>
-
-<body>
-
-
-<!-- =========================
-     NAVBAR
-========================= -->
-
-<header class="navbar">
-
-    <div class="logo">
-
-        <span>
-            SDU
+{% extends 'base.html' %}
+{% block title %}Ваш список программ — SDU Guide{% endblock %}
+{% block content %}
+<div class="shell page-space">
+  <div class="page-heading">
+    <p class="eyebrow">ПОДБОР ЗАВЕРШЁН
+    </p>
+    <h1>Ваш список
+      <br>
+      <em>для знакомства.
+      </em>
+    </h1>
+    <p class="lead">
+      {% if programs %}Под выбранные условия подходят программы: {{ programs|length }}. Изучите их содержание и сравните варианты.{% else %}Пока нет программ, которые отвечают всем выбранным условиям.{% endif %}
+    </p>
+  </div>
+  <section class="selection-summary" aria-labelledby="summaryTitle">
+    <div class="summary-heading">
+      <h2 id="summaryTitle">Какие условия учтены
+      </h2>
+      <span>Нажмите на условие, чтобы изменить
+      </span>
+    </div>
+    <div class="summary-grid">
+      {% for item in labels %}
+      <a href="{{ url_for('selection_step', step=item.step) }}">
+        <span>{{ item.title }}
         </span>
-
-        <div>
-
-            <strong>
-                SDU
-            </strong>
-
-            <small>
-                University
-            </small>
-
-        </div>
-
+        <strong>{{ item.label }}
+        </strong>
+        <span class="summary-edit">Изменить ↗
+        </span>
+      </a>
+      {% endfor %}
     </div>
-
-
-    <nav>
-
-        <a href="{{ url_for('home_page') }}">
-            Главная
-        </a>
-
-        <a href="{{ url_for('programs') }}">
-            Программы
-        </a>
-
-        <a
-            href="{{ url_for('preference_quiz') }}"
-            class="active"
-        >
-            Тест предпочтений
-        </a>
-
-    </nav>
-
-</header>
-
-
-
-<!-- =========================
-     RESULT PAGE
-========================= -->
-
-<main class="programs-page">
-
-
-    <!-- =========================
-         RESULT HEADER
-    ========================== -->
-
-    <div class="programs-header">
-
-        <p class="section-label">
-            ТЕСТ ЗАВЕРШЁН
-        </p>
-
-        <h1>
-            Ваши предпочтения
-        </h1>
-
-        <p>
-            Ваши ответы успешно сохранены.
-            На основе ваших интересов, любимых предметов
-            и карьерных целей мы подобрали программы SDU,
-            которые могут вам подойти.
-        </p>
-
-    </div>
-
-
-
-    <!-- =========================
-         USER ANSWERS
-    ========================== -->
-
-    <div class="program-item">
-
-        <div class="program-details">
-
-            <div class="program-info-grid">
-
-
-                <!-- INTEREST AREA -->
-
-                <div class="info-card">
-
-                    <span>
-                        Область интересов
-                    </span>
-
-                    <strong>
-
-                        {% if quiz.interest_area == "Technology and IT" %}
-
-                            Технологии и IT
-
-                        {% elif quiz.interest_area == "Mathematics and Data" %}
-
-                            Математика и данные
-
-                        {% elif quiz.interest_area == "Business and Finance" %}
-
-                            Бизнес и финансы
-
-                        {% elif quiz.interest_area == "Law and International Relations" %}
-
-                            Право и международные отношения
-
-                        {% elif quiz.interest_area == "Education and Psychology" %}
-
-                            Образование и психология
-
-                        {% elif quiz.interest_area == "Languages and Communication" %}
-
-                            Языки и коммуникации
-
-                        {% elif quiz.interest_area == "Science" %}
-
-                            Наука
-
-                        {% elif quiz.interest_area == "Media and Journalism" %}
-
-                            Медиа и журналистика
-
-                        {% else %}
-
-                            {{ quiz.interest_area }}
-
-                        {% endif %}
-
-                    </strong>
-
-                </div>
-
-
-
-                <!-- FAVORITE SUBJECTS -->
-
-                <div class="info-card">
-
-                    <span>
-                        Любимые предметы
-                    </span>
-
-                    <strong>
-
-                        {% for subject in quiz.favorite_subjects %}
-
-                            {% if subject == "Mathematics" %}
-
-                                Математика
-
-                            {% elif subject == "Informatics" %}
-
-                                Информатика
-
-                            {% elif subject == "Physics" %}
-
-                                Физика
-
-                            {% elif subject == "Biology" %}
-
-                                Биология
-
-                            {% elif subject == "Chemistry" %}
-
-                                Химия
-
-                            {% elif subject == "Geography" %}
-
-                                География
-
-                            {% elif subject == "English" %}
-
-                                Английский язык
-
-                            {% elif subject == "History" %}
-
-                                История
-
-                            {% elif subject == "Languages and Literature" %}
-
-                                Языки и литература
-
-                            {% elif subject == "Economics and Business" %}
-
-                                Экономика и бизнес
-
-                            {% else %}
-
-                                {{ subject }}
-
-                            {% endif %}
-
-                            {% if not loop.last %}, {% endif %}
-
-                        {% endfor %}
-
-                    </strong>
-
-                </div>
-
-
-
-                <!-- PREFERRED ACTIVITY -->
-
-                <div class="info-card">
-
-                    <span>
-                        Предпочитаемая деятельность
-                    </span>
-
-                    <strong>
-
-                        {% if quiz.preferred_activity == "Programming" %}
-
-                            Программирование
-
-                        {% elif quiz.preferred_activity == "Data Analysis" %}
-
-                            Анализ данных
-
-                        {% elif quiz.preferred_activity == "Creative Work" %}
-
-                            Творческая работа
-
-                        {% elif quiz.preferred_activity == "Working with People" %}
-
-                            Работа с людьми
-
-                        {% elif quiz.preferred_activity == "Teaching" %}
-
-                            Преподавание
-
-                        {% elif quiz.preferred_activity == "Business" %}
-
-                            Бизнес
-
-                        {% elif quiz.preferred_activity == "Writing" %}
-
-                            Тексты и коммуникации
-
-                        {% elif quiz.preferred_activity == "Law" %}
-
-                            Право
-
-                        {% elif quiz.preferred_activity == "Research" %}
-
-                            Исследования
-
-                        {% else %}
-
-                            {{ quiz.preferred_activity }}
-
-                        {% endif %}
-
-                    </strong>
-
-                </div>
-
-
-
-                <!-- CAREER PRIORITY -->
-
-                <div class="info-card">
-
-                    <span>
-                        Карьерный приоритет
-                    </span>
-
-                    <strong>
-
-                        {% if quiz.career_priority == "Career Opportunities" %}
-
-                            Хорошие карьерные возможности
-
-                        {% elif quiz.career_priority == "Technology" %}
-
-                            Работа в сфере технологий
-
-                        {% elif quiz.career_priority == "Creativity" %}
-
-                            Творчество
-
-                        {% elif quiz.career_priority == "Helping People" %}
-
-                            Помощь людям
-
-                        {% elif quiz.career_priority == "International Career" %}
-
-                            Международная карьера
-
-                        {% elif quiz.career_priority == "Leadership" %}
-
-                            Бизнес и лидерство
-
-                        {% elif quiz.career_priority == "Research" %}
-
-                            Исследования и аналитика
-
-                        {% elif quiz.career_priority == "Teaching" %}
-
-                            Преподавание
-
-                        {% else %}
-
-                            {{ quiz.career_priority }}
-
-                        {% endif %}
-
-                    </strong>
-
-                </div>
-
-
-
-                <!-- FINANCING -->
-
-                <div class="info-card">
-
-                    <span>
-                        Финансирование
-                    </span>
-
-                    <strong>
-
-                        {% if quiz.financing_plan == "grant" %}
-
-                            Государственный грант
-
-                        {% elif quiz.financing_plan == "scholarship" %}
-
-                            Стипендия SDU
-
-                        {% elif quiz.financing_plan == "both" %}
-
-                            Грант или платное обучение
-
-                        {% elif quiz.financing_plan == "paid" %}
-
-                            Платное обучение
-
-                        {% else %}
-
-                            Пока не определено
-
-                        {% endif %}
-
-                    </strong>
-
-                </div>
-
-
-
-                <!-- BUDGET -->
-
-                <div class="info-card">
-
-                    <span>
-                        Бюджет
-                    </span>
-
-                    <strong>
-
-                        {% if quiz.budget %}
-
-                            {{ quiz.budget }} ₸ / год
-
-                        {% else %}
-
-                            Не указан
-
-                        {% endif %}
-
-                    </strong>
-
-                </div>
-
-
-            </div>
-
-
-
-            <!-- =========================
-                 RECOMMENDATIONS
-            ========================== -->
-
-            <section class="program-section">
-
-                <p class="section-label">
-                    РЕКОМЕНДОВАНО ДЛЯ ВАС
-                </p>
-
-                <h2>
-                    Программы, которые соответствуют вашим предпочтениям
-                </h2>
-
-                <p>
-                    Процент совпадения рассчитывается на основе
-                    ваших интересов, любимых предметов,
-                    предпочтительной деятельности и карьерных целей.
-                </p>
-
-
-                <div class="recommendations-list">
-
-                    {% for program in recommendations %}
-
-                        <div class="recommendation-card">
-
-
-                            <div>
-
-                                <span class="match-label">
-                                    СОВПАДЕНИЕ
-                                </span>
-
-
-                                <h3>
-
-                                    {% if program.name == "Computer Science" %}
-
-                                        Компьютерные науки
-
-                                    {% elif program.name == "Software Engineering" %}
-
-                                        Программная инженерия
-
-                                    {% elif program.name == "Information Systems" %}
-
-                                        Информационные системы
-
-                                    {% elif program.name == "Statistics and Data Science" %}
-
-                                        Статистика и Data Science
-
-                                    {% elif program.name == "Mathematical and Computer Modelling" %}
-
-                                        Математическое и компьютерное моделирование
-
-                                    {% elif program.name == "Multimedia Science" %}
-
-                                        Мультимедийные науки
-
-                                    {% elif program.name == "Finance" %}
-
-                                        Финансы
-
-                                    {% elif program.name == "Management" %}
-
-                                        Менеджмент
-
-                                    {% elif program.name == "International Relations" %}
-
-                                        Международные отношения
-
-                                    {% elif program.name == "Applied Psychology" %}
-
-                                        Прикладная психология
-
-                                    {% else %}
-
-                                        {{ program.name }}
-
-                                    {% endif %}
-
-                                </h3>
-
-                            </div>
-
-
-                            <strong class="match-score">
-                                {{ program.score }}%
-                            </strong>
-
-
-                        </div>
-
-                    {% endfor %}
-
-                </div>
-
-            </section>
-
-
-
-            <!-- =========================
-                 ACTION BUTTONS
-            ========================== -->
-
-            <div class="result-actions">
-
-                <a
-                    href="{{ url_for('programs') }}"
-                    class="primary-button"
-                >
-                    Посмотреть программы →
-                </a>
-
-
-                <a
-                    href="{{ url_for('preference_quiz') }}"
-                    class="gold-button"
-                >
-                    Пройти тест заново
-                </a>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</main>
-
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    <span>
-        Умный помощник для поступления
+  </section>
+  <div class="result-explanation">
+    <span aria-hidden="true">i
     </span>
-
-    <span>
-        SDU University
+    <p>Все программы ниже соответствуют выбранным направлению, предметам и языку. Если вы пропустили условие, оно не ограничивает список. Балл используется только для справочного сравнения. Это не оценка способностей и не гарантия поступления.
+    </p>
+  </div>
+  {% if programs %}
+  <div class="results-heading">
+    <h2>Программы для изучения
+      <span>{{ programs|length }}
+      </span>
+    </h2>
+    <span>В алфавитном порядке
     </span>
-
-</footer>
-
-
-</body>
-
-</html>
+  </div>
+  <div class="program-grid result-grid">
+    {% for program in programs %}
+    {% include '_program_card.html' %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-symbol" aria-hidden="true">⇄
+    </span>
+    <h2>Попробуем чуть шире?
+    </h2>
+    <p>Измените направление, предметы или язык выше. Мы не подменяем выбранные вами условия, если точных совпадений нет.
+    </p>
+    <a class="button primary" href="{{ url_for('selection_step', step=1) }}">Изменить условия
+    </a>
+    <a class="text-link" href="{{ url_for('programs') }}">Посмотреть все программы ↗
+    </a>
+  </div>
+  {% endif %}
+  <div class="result-bottom">
+    <div>
+      <h2>Дальше — сравнить и уточнить.
+      </h2>
+      <p>Добавьте интересующие программы в сравнение и проверьте актуальные требования SDU.
+      </p>
+    </div>
+    <a class="button secondary" href="{{ url_for('admission') }}">Как поступить ↗
+    </a>
+  </div>
+</div>
+{% endblock %}

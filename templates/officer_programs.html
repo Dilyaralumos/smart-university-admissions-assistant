@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Каталог программ — SDU Guide{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}">{% endblock %}
+{% block content %}
+<div class="admissions-shell">
+  <div class="admissions-heading">
+    <div><p class="admissions-kicker">ПРИЁМНАЯ КОМИССИЯ</p><h1>Управление программами</h1><p>Добавляйте и редактируйте каталог. Архивирование скрывает программу, сохраняя историю заявок.</p></div>
+    <a class="button primary" href="{{ url_for('review.officer_program_create') }}">Добавить программу →</a>
+  </div>
+  <p class="admissions-note">Всего записей: {{ total }} · Страница {{ page }} из {{ pages }}</p>
+  {% if pages > 1 %}<nav class="admissions-pagination" aria-label="Страницы программ">
+    {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_programs', page=page - 1) }}">← Назад</a>{% else %}<span></span>{% endif %}
+    <span>Страница {{ page }} из {{ pages }}</span>
+    {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_programs', page=page + 1) }}">Дальше →</a>{% else %}<span></span>{% endif %}
+  </nav>{% endif %}
+  <div class="program-admin-list">
+    {% for program in programs %}
+    <article class="admissions-panel program-admin-card">
+      <div class="program-admin-info">
+        <p class="admissions-kicker">{{ program.code }}</p>
+        <h2>{{ program.name }}</h2>
+        <p class="admissions-note">{{ program.degree or 'Степень не указана' }}</p>
+      </div>
+      <div class="program-admin-actions">
+        {% if program.is_active %}<span class="admissions-status status-active">В каталоге</span>
+        {% else %}<span class="admissions-status status-inactive">В архиве</span>{% endif %}
+        <a class="button secondary" href="{{ url_for('review.officer_program_edit', program_id=program.id) }}">Изменить</a>
+        {% if program.is_active %}
+        <form method="post" action="{{ url_for('review.officer_program_archive', program_id=program.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button quiet-danger" type="submit">В архив</button>
+        </form>
+        {% else %}
+        <form method="post" action="{{ url_for('review.officer_program_restore', program_id=program.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button secondary" type="submit">Вернуть в каталог</button>
+        </form>
+        {% endif %}
+      </div>
+    </article>
+    {% else %}
+    <div class="admissions-empty"><h2>Каталог пока пуст</h2><p>Добавьте первую программу, чтобы она появилась для абитуриентов.</p></div>
+    {% endfor %}
+  </div>
+  {% if pages > 1 %}
+  <nav class="admissions-pagination" aria-label="Страницы программ">
+    {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_programs', page=page - 1) }}">← Назад</a>{% endif %}
+    <span>Страница {{ page }} из {{ pages }}</span>
+    {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_programs', page=page + 1) }}">Дальше →</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}
