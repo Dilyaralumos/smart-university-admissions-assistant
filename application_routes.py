@@ -332,6 +332,9 @@ def register_application_routes(app, connect, login_required, check_csrf):
     @review.get('/officer/programs')
     @officer_required
     def officer_programs():
+        search = request.args.get('q', '').strip()
+        if len(search) > 100:
+            abort(400, description='Поисковый запрос не должен быть длиннее 100 символов.')
         try:
             page = int(request.args.get('page', '1'))
         except (TypeError, ValueError):
@@ -339,17 +342,22 @@ def register_application_routes(app, connect, login_required, check_csrf):
         if not 1 <= page <= 100000:
             abort(400, description='Неверный номер страницы.')
         per_page = 4
+        where, params = '', []
+        if search:
+            pattern = '%' + search.replace('!', '!!').replace('%', '!%').replace('_', '!_') + '%'
+            where = " WHERE (name ILIKE %s ESCAPE '!' OR code ILIKE %s ESCAPE '!')"
+            params.extend((pattern, pattern))
         with closing(connect()) as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
-            cur.execute('SELECT COUNT(*) AS total FROM programs')
+            cur.execute('SELECT COUNT(*) AS total FROM programs' + where, params)
             total = cur.fetchone()['total']
             pages = max(1, ceil(total / per_page))
             page = min(page, pages)
-            cur.execute('''SELECT id, code, name, degree, is_active FROM programs
-                ORDER BY is_active DESC, name, id LIMIT %s OFFSET %s''',
-                (per_page, (page - 1) * per_page))
+            cur.execute('SELECT id, code, name, degree, is_active FROM programs' + where +
+                ' ORDER BY is_active DESC, name, id LIMIT %s OFFSET %s',
+                [*params, per_page, (page - 1) * per_page])
             programs = cur.fetchall()
         return render_template('officer_programs.html', programs=programs,
-            page=page, pages=pages, total=total, active_nav='officer')
+            page=page, pages=pages, total=total, search=search, active_nav='officer')
 
     @review.route('/officer/programs/new', methods=['GET', 'POST'])
     @officer_required

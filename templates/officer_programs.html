@@ -7,11 +7,22 @@
     <div><p class="admissions-kicker">ПРИЁМНАЯ КОМИССИЯ</p><h1>Управление программами</h1><p>Добавляйте и редактируйте каталог. Архивирование скрывает программу, сохраняя историю заявок.</p></div>
     <a class="button primary" href="{{ url_for('review.officer_program_create') }}">Добавить программу →</a>
   </div>
-  <p class="admissions-note">Всего записей: {{ total }} · Страница {{ page }} из {{ pages }}</p>
+  <form class="admissions-filter officer-search programs-search" role="search" aria-label="Поиск программ" method="get" action="{{ url_for('review.officer_programs') }}">
+    <div class="field officer-search-query">
+      <label for="program-search">Название или код программы</label>
+      <input id="program-search" type="search" name="q" value="{{ search }}"
+             placeholder="Например, Информатика или 6B06101" maxlength="100" autocomplete="off">
+    </div>
+    <div class="officer-search-actions">
+      <button class="button primary" type="submit">Найти</button>
+      {% if search %}<a class="button secondary" href="{{ url_for('review.officer_programs') }}">Сбросить</a>{% endif %}
+    </div>
+  </form>
+  <p class="admissions-note">{% if search %}Найдено{% else %}Всего записей{% endif %}: {{ total }} · Страница {{ page }} из {{ pages }}</p>
   {% if pages > 1 %}<nav class="admissions-pagination" aria-label="Страницы программ">
-    {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_programs', page=page - 1) }}">← Назад</a>{% else %}<span></span>{% endif %}
+    {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_programs', q=search, page=page - 1) }}">← Назад</a>{% else %}<span></span>{% endif %}
     <span>Страница {{ page }} из {{ pages }}</span>
-    {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_programs', page=page + 1) }}">Дальше →</a>{% else %}<span></span>{% endif %}
+    {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_programs', q=search, page=page + 1) }}">Дальше →</a>{% else %}<span></span>{% endif %}
   </nav>{% endif %}
   <div class="program-admin-list">
     {% for program in programs %}
@@ -39,14 +50,17 @@
       </div>
     </article>
     {% else %}
-    <div class="admissions-empty"><h2>Каталог пока пуст</h2><p>Добавьте первую программу, чтобы она появилась для абитуриентов.</p></div>
+    <div class="admissions-empty">
+      <h2>{% if search %}Программы не найдены{% else %}Каталог пока пуст{% endif %}</h2>
+      <p>{% if search %}Измените название или код программы либо сбросьте поиск.{% else %}Добавьте первую программу, чтобы она появилась для абитуриентов.{% endif %}</p>
+    </div>
     {% endfor %}
   </div>
   {% if pages > 1 %}
   <nav class="admissions-pagination" aria-label="Страницы программ">
-    {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_programs', page=page - 1) }}">← Назад</a>{% endif %}
+    {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_programs', q=search, page=page - 1) }}">← Назад</a>{% endif %}
     <span>Страница {{ page }} из {{ pages }}</span>
-    {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_programs', page=page + 1) }}">Дальше →</a>{% endif %}
+    {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_programs', q=search, page=page + 1) }}">Дальше →</a>{% endif %}
   </nav>
   {% endif %}
 </div>
