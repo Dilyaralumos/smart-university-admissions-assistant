@@ -96,9 +96,15 @@
 }
 
 .app-status.rejected {
-    background: #482b32;
+    background: transparent;
     border-color: #86505b;
     color: #ffc2cb;
+}
+
+.app-status.accepted {
+    background: transparent;
+    border-color: #477d60;
+    color: #b8dfc6;
 }
 
 .app-divider {
@@ -237,7 +243,9 @@
           {% set status = application.status %}
 
           <span class="app-status
-            {% if status == 'Submitted' or status == 'Accepted' %}
+            {% if status == 'Accepted' %}
+              accepted
+            {% elif status == 'Submitted' %}
               submitted
             {% elif status == 'Under Review' %}
               review

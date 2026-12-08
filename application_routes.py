@@ -26,10 +26,15 @@ PROGRAM_TEXT_FIELDS = {
     'career': 4000, 'disciplines': 4000,
 }
 PROGRAM_FIELD_LABELS = {
+    'code': 'Код программы', 'name': 'Название', 'ects': 'Кредиты ECTS',
+    'grant_score': 'Балл для гранта', 'paid_score': 'Балл для платного обучения',
     'degree': 'Степень', 'duration': 'Срок обучения', 'language': 'Язык обучения',
     'description': 'Краткое описание', 'directions': 'Направления', 'skills': 'Навыки',
     'career': 'Карьерные возможности', 'disciplines': 'Дисциплины',
 }
+PROGRAM_REQUIRED_FIELDS = ('code', 'name', 'degree', 'duration', 'language',
+                           'ects', 'grant_score', 'paid_score', 'description')
+PROGRAM_CODE_PATTERN = r'[A-Za-z0-9]{1,7}'
 
 
 def _program_values(form):
@@ -44,11 +49,12 @@ def _program_values(form):
 
 def _validate_program(cur, values, program_id=None, choices=None):
     errors = []
-    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,49}', values['code']):
-        errors.append('Код: используйте латинские буквы, цифры, точку, дефис или подчёркивание (до 50 символов).')
-    if not values['name']:
-        errors.append('Введите название программы.')
-    elif len(values['name']) > 200:
+    for key in PROGRAM_REQUIRED_FIELDS:
+        if not values[key]:
+            errors.append(f'Поле «{PROGRAM_FIELD_LABELS[key]}» обязательно для заполнения.')
+    if values['code'] and not re.fullmatch(PROGRAM_CODE_PATTERN, values['code']):
+        errors.append('Код: от 1 до 7 латинских букв и цифр, без пробелов, дефисов и других символов.')
+    if len(values['name']) > 200:
         errors.append('Название программы должно быть короче 200 символов.')
     for key, maximum in PROGRAM_TEXT_FIELDS.items():
         if len(encode_terms(values[key]) if key in MULTI_FIELDS else values[key]) > maximum:
@@ -61,15 +67,13 @@ def _validate_program(cur, values, program_id=None, choices=None):
         value = values[key]
         if value and (not value.isascii() or not value.isdigit() or len(value) > 3
                        or not minimum <= int(value) <= maximum):
-            errors.append(f'Поле «{label}»: укажите целое число от {minimum} до {maximum} или оставьте пустым.')
+            errors.append(f'Поле «{label}»: укажите целое число от {minimum} до {maximum}.')
     for key in (*SINGLE_CHOICES, *MULTI_FIELDS):
         selected = values[key] if key in MULTI_FIELDS else [values[key]]
         if any(value and value not in choices[key] for value in selected):
             label = PROGRAM_FIELD_LABELS.get(key, 'Кредиты ECTS')
             errors.append(f'Поле «{label}»: выберите значение из списка.')
-    if not values['degree']:
-        errors.append('Выберите степень обучения.')
-    if values['code'] and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,49}', values['code']):
+    if values['code'] and re.fullmatch(PROGRAM_CODE_PATTERN, values['code']):
         cur.execute('SELECT pg_advisory_xact_lock(846212, hashtext(LOWER(%s)))', (values['code'],))
         query = 'SELECT EXISTS (SELECT 1 FROM programs WHERE LOWER(code) = LOWER(%s)'
         params = [values['code']]

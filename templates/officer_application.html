@@ -5,7 +5,7 @@
 {% set can_decide = application.status in ['Submitted', 'Under Review'] %}
 <div class="admissions-shell officer-application">
   <div class="officer-breadcrumb">
-    <span class="admissions-status">{{ application_statuses.get(application.status, application.status) }}</span></div>
+    <span class="admissions-status status-{{ application.status|lower|replace(' ', '-') }}">{{ application_statuses.get(application.status, application.status) }}</span></div>
   <header class="officer-page-bar">
     <div><p class="admissions-kicker">ЗАЯВКА №{{ application.id }}</p><h1>{{ application.applicant_name }}</h1></div>
     {% if can_decide %}
@@ -51,7 +51,7 @@
       <h2 id="history-title">История статусов</h2>
       <ol class="admissions-timeline">
         <li><strong>Черновик создан</strong><time>{{ application.created_at|local_time }}</time></li>
-        {% for event in events %}<li><strong>{{ application_statuses.get(event.status, event.status) }}</strong><time>{{ event.occurred_at|local_time }}</time>{% if event.note %}<p class="admissions-event-note">{{ event.note }}</p>{% endif %}</li>{% endfor %}
+        {% for event in events %}<li><strong class="{% if event.status in ['Accepted', 'Rejected'] %}admissions-status status-{{ event.status|lower }}{% endif %}">{{ application_statuses.get(event.status, event.status) }}</strong><time>{{ event.occurred_at|local_time }}</time>{% if event.note %}<p class="admissions-event-note">{{ event.note }}</p>{% endif %}</li>{% endfor %}
       </ol>
     </section>
   {% else %}

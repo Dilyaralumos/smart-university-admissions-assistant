@@ -7,7 +7,7 @@
   <div class="admissions-heading">
     <div><p class="admissions-kicker">ЗАЯВКА №{{ application.id }}</p><h1>Статус заявки</h1>
       <p>{{ application.program_code }} · {{ application.program_name }}</p></div>
-    <span class="admissions-status">{{ application_statuses.get(application.status, application.status) }}</span>
+    <span class="admissions-status status-{{ application.status|lower|replace(' ', '-') }}">{{ application_statuses.get(application.status, application.status) }}</span>
   </div>
   <section class="admissions-panel"><h2>Что дальше</h2>
     <p>{{ next_steps.get(application.status, 'Уточните состояние заявки в приёмной комиссии.') }}</p>
@@ -25,8 +25,8 @@
       <div class="foldout-content">
       <ol class="admissions-timeline">
         <li><strong>Черновик создан</strong><time>{{ application.created_at|local_time }}</time></li>
-        {% for event in events %}<li><strong>{{ application_statuses.get(event.status, event.status) }}</strong><time>{{ event.occurred_at|local_time }}</time>{% if event.note %}<p class="admissions-event-note">{{ event.note }}</p>{% endif %}</li>{% endfor %}
-        {% if application.status != 'Draft' and not events %}<li><strong>{{ application_statuses.get(application.status, application.status) }}</strong><time>{{ application.submitted_at|local_time }}</time></li>{% endif %}
+        {% for event in events %}<li><strong class="{% if event.status in ['Accepted', 'Rejected'] %}admissions-status status-{{ event.status|lower }}{% endif %}">{{ application_statuses.get(event.status, event.status) }}</strong><time>{{ event.occurred_at|local_time }}</time>{% if event.note %}<p class="admissions-event-note">{{ event.note }}</p>{% endif %}</li>{% endfor %}
+        {% if application.status != 'Draft' and not events %}<li><strong class="{% if application.status in ['Accepted', 'Rejected'] %}admissions-status status-{{ application.status|lower }}{% endif %}">{{ application_statuses.get(application.status, application.status) }}</strong><time>{{ application.submitted_at|local_time }}</time></li>{% endif %}
       </ol>
       </div>
     </details>

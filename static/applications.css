@@ -59,7 +59,8 @@
 .program-admin-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
 .program-admin-actions form { margin: 0; }
 .program-admin-actions .admissions-status { padding: 7px 11px; }
-.status-active { color: #b8dfc6; border-color: #477d60; }
+.status-active, .status-accepted { color: #b8dfc6; border-color: #477d60; }
+.status-rejected { color: #ffc2cb; border-color: #86505b; }
 .status-inactive { color: #c0cada; border-color: #526273; }
 .button.quiet-danger { color: #ffd0c8; border-color: #86505b; background: transparent; }
 .button.quiet-danger:hover { background: #482b32; color: #fff; }

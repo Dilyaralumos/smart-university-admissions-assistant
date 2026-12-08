@@ -9,6 +9,7 @@ def form(**changes):
     values = dict(csrf_token='test-csrf', code='7M06199', name='Тест выбора',
                   degree='Магистратура', duration='2 года', ects='120', language='Английский',
                   grant_score='140', paid_score='0', skills=['Программирование', 'Анализ данных'],
+                  description='Описание тестовой программы',
                   disciplines=['Математика', 'Базы данных'], directions=['Информационные технологии'],
                   career=['Аналитик данных'])
     values.update(changes)
@@ -46,7 +47,10 @@ def test_legacy_choices_are_preserved_when_editing(db):
 
 
 @pytest.mark.parametrize('field,value', [('grant_score', '141'), ('paid_score', '999'),
-    ('degree', 'ошибка'), ('ects', '241'), ('skills', ['Программирование', 'неизвестный навык'])])
+    ('degree', 'ошибка'), ('ects', '241'), ('skills', ['Программирование', 'неизвестный навык']),
+    ('code', '7M-6199'), ('code', '7M061999'), ('code', '7М06199'),
+    ('code', ''), ('name', ''), ('degree', ''), ('duration', ''), ('language', ''),
+    ('ects', ''), ('grant_score', ''), ('paid_score', ''), ('description', '   ')])
 def test_invalid_edit_does_not_change_existing_program(db, field, value):
     original = db.query('SELECT * FROM programs WHERE id = 1', one=True)
     response = db.client(3, 'officer').post('/officer/programs/1/edit', data=form(**{field: value}))

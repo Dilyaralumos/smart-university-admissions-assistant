@@ -49,7 +49,7 @@
           <td data-label="№"><span class="application-number">{{ application.id }}</span></td>
           <td data-label="Абитуриент">{{ application.applicant_name }}</td>
           <td data-label="Программа"><span class="application-program">{{ application.program_name }}</span><small>{{ application.program_code }}</small></td>
-          <td data-label="Статус"><span class="admissions-status">{{ application_statuses.get(application.status, application.status) }}</span></td>
+          <td data-label="Статус"><span class="admissions-status status-{{ application.status|lower|replace(' ', '-') }}">{{ application_statuses.get(application.status, application.status) }}</span></td>
           <td data-label="Отправлена">{{ application.submitted_at|local_time }}</td>
           <td data-label="Действие"><a class="text-link" href="{{ url_for('review.officer_application', application_id=application.id) }}">Открыть →</a></td>
         </tr>

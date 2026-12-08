@@ -15,8 +15,8 @@ def decision(client, application_id, status, note='', **extra):
 
 def program_form(**extra):
     return dict(csrf_token='test-csrf', code='6B06199', name='Тестовая программа',
-                degree='Бакалавриат', language='Английский', ects='240',
-                grant_score='120', paid_score='50', **extra)
+                degree='Бакалавриат', duration='4 года', language='Английский', ects='240',
+                grant_score='120', paid_score='50', description='Описание тестовой программы') | extra
 
 
 def sent_application(db):
@@ -173,6 +173,10 @@ def test_catalog_observes_changes_made_by_another_worker(db, real_catalog):
 
 @pytest.mark.parametrize('field,value', [
     ('code', '6b06101'), ('code', 'bad/code'), ('name', ''), ('name', 'a' * 201),
+    ('code', '6B061999'), ('code', '6B-6101'), ('code', '6B_6101'), ('code', '6B.6101'),
+    ('code', '6Б06101'), ('code', '6B 6101'), ('code', '6B0610!'), ('code', ''),
+    ('name', '   '), ('duration', ''), ('language', ''), ('ects', ''),
+    ('grant_score', ''), ('paid_score', ''), ('description', ''), ('description', '   '),
     ('grant_score', '141'), ('paid_score', '-1'), ('ects', '0'), ('ects', '501'),
     ('grant_score', '1.5'), ('paid_score', '９９'), ('degree', 'x' * 81),
     ('degree', 'Бакалвр'), ('degree', ''), ('ects', '241'), ('duration', 'много лет'),

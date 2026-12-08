@@ -11,30 +11,34 @@
     </div>
   </header>
   <p class="admissions-note">{% if editing and not program.is_active %}Программа останется в архиве. Вернуть её в каталог можно в списке программ.{% else %}После сохранения программа появится в общем каталоге.{% endif %}</p>
+  <p class="admissions-note">Поля со звёздочкой (*) обязательны. Заполните их, чтобы {{ 'сохранить изменения' if editing else 'добавить программу' }}.</p>
   {% if errors %}<div class="admissions-errors" role="alert"><h2>Проверьте данные</h2><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
   <form id="officer-program-form" class="admissions-panel program-form" method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="admissions-form-grid">
-      <div class="field"><label for="program-code">Код программы</label><input id="program-code" name="code" value="{{ values.code }}" maxlength="50" required autocomplete="off"></div>
-      <div class="field"><label for="program-name">Название</label><input id="program-name" name="name" value="{{ values.name }}" maxlength="200" required></div>
+      <div class="field"><label for="program-code">Код программы *</label>
+        <input id="program-code" name="code" value="{{ values.code }}" maxlength="7" pattern="[A-Za-z0-9]{1,7}" required autocomplete="off" spellcheck="false" aria-describedby="hint-code" title="От 1 до 7 латинских букв и цифр, без пробелов и других символов">
+        <p class="field-hint" id="hint-code">До 7 латинских букв и цифр, например 6B06101. Без пробелов, дефисов и других символов.</p>
+      </div>
+      <div class="field"><label for="program-name">Название *</label><input id="program-name" name="name" value="{{ values.name }}" maxlength="200" required></div>
       {% for field, label in [('degree', 'Степень'), ('duration', 'Срок обучения'), ('language', 'Язык обучения'), ('ects', 'Кредиты ECTS за всю программу')] %}
       <div class="field">
-        <label for="program-{{ field }}">{{ label }}{% if field == 'degree' %} *{% endif %}</label>
-        <select id="program-{{ field }}" name="{{ field }}" {% if field == 'degree' %}required{% endif %}>
-          <option value="">{{ 'Выберите степень' if field == 'degree' else 'Не указано' }}</option>
+        <label for="program-{{ field }}">{{ label }} *</label>
+        <select id="program-{{ field }}" name="{{ field }}" required>
+          <option value="">{{ {'degree': 'Выберите степень', 'duration': 'Выберите срок обучения', 'language': 'Выберите язык', 'ects': 'Выберите кредиты ECTS'}[field] }}</option>
           {% for option in choices[field] %}<option value="{{ option }}" {% if values[field] == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
         </select>
         {% if field == 'ects' %}<p class="field-hint">Общий объём обучения. Выберите значение из учебного плана программы.</p>{% endif %}
       </div>
       {% endfor %}
       {% for field, label in [('grant_score', 'Балл для гранта'), ('paid_score', 'Балл для платного обучения')] %}
-      <div class="field"><label for="program-{{ field }}">{{ label }}</label>
-        <input id="program-{{ field }}" name="{{ field }}" type="number" inputmode="numeric" min="0" max="140" step="1" value="{{ values[field] }}" placeholder="0–140" aria-describedby="hint-{{ field }}">
+      <div class="field"><label for="program-{{ field }}">{{ label }} *</label>
+        <input id="program-{{ field }}" name="{{ field }}" type="number" inputmode="numeric" min="0" max="140" step="1" value="{{ values[field] }}" placeholder="0–140" aria-describedby="hint-{{ field }}" required>
         <p class="field-hint" id="hint-{{ field }}">От 0 до 140 включительно.</p>
       </div>
       {% endfor %}
     </div>
-    <div class="field"><label for="program-description">Краткое описание</label><textarea id="program-description" name="description" rows="4" maxlength="8000">{{ values.description }}</textarea></div>
+    <div class="field"><label for="program-description">Краткое описание *</label><textarea id="program-description" name="description" rows="4" maxlength="8000" required>{{ values.description }}</textarea></div>
     <section class="program-choice-section" aria-labelledby="extra-title">
       <h2 id="extra-title">Дополнительные сведения</h2>
       <p class="admissions-note">Отметьте подходящие варианты. Можно выбрать несколько или оставить раздел пустым.</p>
