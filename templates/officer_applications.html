@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% block title %}Заявки абитуриентов — SDU Guide{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}"><script src="{{ url_for('static', filename='live_search.js') }}" defer></script>{% endblock %}
 {% block content %}
 <div class="admissions-shell officer-queue-shell">
   <div class="admissions-heading officer-queue-heading">
     <div><p class="admissions-kicker">ПРИЁМНАЯ КОМИССИЯ</p><h1>Заявки абитуриентов</h1></div>
   </div>
 
-  <form class="admissions-filter officer-search" method="get" action="{{ url_for('review.officer_applications') }}">
+  <form data-live-search class="admissions-filter officer-search" role="search" aria-label="Поиск заявок" method="get" action="{{ url_for('review.officer_applications') }}">
     <div class="field officer-search-query">
       <label for="application-search">Номер заявки, программа или абитуриент</label>
       <input id="application-search" type="search" name="q" value="{{ search }}"
@@ -24,15 +24,17 @@
     </div>
     <div class="officer-search-actions">
       <button class="button primary" type="submit">Найти</button>
-      {% if search or status_filter %}<a class="button secondary officer-search-reset" href="{{ url_for('review.officer_applications') }}">Сбросить</a>{% endif %}
+      <a data-search-reset {% if not search and not status_filter %}hidden{% endif %} class="button secondary officer-search-reset" href="{{ url_for('review.officer_applications') }}">Сбросить</a>
     </div>
   </form>
+  <p class="admissions-note live-search-message" data-search-message role="status" aria-live="polite">Результаты обновляются при вводе.</p>
+  <div data-live-results aria-busy="false" data-results-url="{{ url_for('review.officer_applications', **queue_params) }}" data-results-total="{{ total }}">
 
   <div class="officer-queue-meta">
     <p class="admissions-note">Найдено: <strong>{{ total }}</strong> · На странице: {{ applications|length }}</p>
     {% if pages > 1 %}
     <nav class="admissions-pagination officer-queue-pagination" aria-label="Страницы заявок">
-      {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_applications', q=search, status=status_filter, page=page-1) }}">← Назад</a>{% endif %}
+      {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_applications', q=search, status=status_filter, page=page-1) }}">← Предыдущая</a>{% endif %}
       <span>{{ page }} / {{ pages }}</span>
       {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_applications', q=search, status=status_filter, page=page+1) }}">Далее →</a>{% endif %}
     </nav>
@@ -51,7 +53,7 @@
           <td data-label="Программа"><span class="application-program">{{ application.program_name }}</span><small>{{ application.program_code }}</small></td>
           <td data-label="Статус"><span class="admissions-status status-{{ application.status|lower|replace(' ', '-') }}">{{ application_statuses.get(application.status, application.status) }}</span></td>
           <td data-label="Отправлена">{{ application.submitted_at|local_time }}</td>
-          <td data-label="Действие"><a class="text-link" href="{{ url_for('review.officer_application', application_id=application.id) }}">Открыть →</a></td>
+          <td data-label="Действие"><a class="text-link" href="{{ url_for('review.officer_application', application_id=application.id, **queue_params) }}">Открыть →</a></td>
         </tr>
       {% endfor %}</tbody>
     </table>
@@ -62,5 +64,6 @@
     <p>{% if search or status_filter %}Измените запрос или сбросьте фильтры.{% else %}Здесь появятся заявки после отправки абитуриентами.{% endif %}</p>
   </div>
   {% endif %}
+  </div>
 </div>
 {% endblock %}

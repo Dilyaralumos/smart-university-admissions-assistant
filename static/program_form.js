@@ -18,9 +18,19 @@
     document.querySelectorAll('[data-choice-group]').forEach(group => {
         const search = group.querySelector('[data-choice-filter]');
         const count = group.querySelector('[data-selection-count]');
+        const hint = group.querySelector('[data-selection-hint]');
+        const limit = Number(group.dataset.selectionLimit);
         const options = [...group.querySelectorAll('.program-choice')];
         const update = () => {
-            count.textContent = options.filter(option => option.querySelector('input').checked).length;
+            const selected = options.filter(option => option.querySelector('input').checked).length;
+            count.textContent = selected;
+            hint.textContent = selected > limit ? `Снимите лишние отметки: максимум ${limit}.` :
+                selected === limit ? 'Чтобы выбрать другой вариант, снимите одну отметку.' : '';
+            options.forEach(option => {
+                const input = option.querySelector('input');
+                input.disabled = !input.checked && selected >= limit;
+                input.setCustomValidity(input.checked && selected > limit ? `Выберите не больше ${limit} вариантов в этой группе.` : '');
+            });
         };
         group.addEventListener('change', update);
         search.addEventListener('input', () => {

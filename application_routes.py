@@ -13,7 +13,7 @@ from services.applications import (
     submission_checklist, submission_errors,
 )
 from services.catalog import SUBJECTS_BY_CODE, subject_label
-from services.program_choices import MULTI_FIELDS, SINGLE_CHOICES, encode_terms, program_choices, selected_terms
+from services.program_choices import MAX_SELECTIONS, MULTI_FIELDS, SINGLE_CHOICES, encode_terms, program_choices, selected_terms
 from services.navigation import breadcrumb_items
 
 STATUS_TRANSITIONS = {
@@ -37,6 +37,16 @@ PROGRAM_REQUIRED_FIELDS = ('code', 'name', 'degree', 'duration', 'language',
 PROGRAM_CODE_PATTERN = r'[A-Za-z0-9]{1,7}'
 
 
+def _search_condition(columns, search):
+    # C-locale PostgreSQL databases do not case-fold Cyrillic with ILIKE.
+    # Fold Russian/Kazakh explicitly so local and hosted databases agree.
+    upper = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
+    lower = upper.lower()
+    pattern = '%' + search.lower().replace('!', '!!').replace('%', '!%').replace('_', '!_') + '%'
+    condition = ' OR '.join(f"translate({column}, '{upper}', '{lower}') ILIKE %s ESCAPE '!'" for column in columns)
+    return '(' + condition + ')', [pattern] * len(columns)
+
+
 def _program_values(form):
     values = {'code': form.get('code', '').strip(), 'name': form.get('name', '').strip()}
     values.update({key: form.get(key, '').strip() for key in PROGRAM_TEXT_FIELDS if key not in MULTI_FIELDS})
@@ -49,6 +59,9 @@ def _program_values(form):
 
 def _validate_program(cur, values, program_id=None, choices=None):
     errors = []
+    for key in MULTI_FIELDS:
+        if len(values[key]) > MAX_SELECTIONS:
+            errors.append(f'Поле «{PROGRAM_FIELD_LABELS[key]}»: выберите не больше {MAX_SELECTIONS} вариантов.')
     for key in PROGRAM_REQUIRED_FIELDS:
         if not values[key]:
             errors.append(f'Поле «{PROGRAM_FIELD_LABELS[key]}» обязательно для заполнения.')
@@ -96,9 +109,28 @@ def _program_db_values(values):
             *(encode_terms(values[key]) or None for key in MULTI_FIELDS)]
 
 
+def _officer_queue_params(args):
+    """Keep only validated queue filters; never accept a client-provided return URL."""
+    search = args.get('q', '').strip()
+    status = args.get('status_filter', '') if request.method == 'POST' else args.get('status', '')
+    if len(search) > 100:
+        abort(400, description='Поисковый запрос не должен быть длиннее 100 символов.')
+    if status and status not in set(STATUS_LABELS) - {'Draft'}:
+        abort(400, description='Выберите статус из списка.')
+    try:
+        page = int(args.get('page', '1'))
+    except ValueError:
+        abort(400, description='Неверный номер страницы.')
+    if not 1 <= page <= 100000:
+        abort(400, description='Неверный номер страницы.')
+    return {**({'q': search} if search else {}), **({'status': status} if status else {}),
+            **({'page': page} if page > 1 else {})}
+
+
 def register_application_routes(app, connect, login_required, check_csrf):
     review = Blueprint('review', __name__)
     app.jinja_env.globals['breadcrumb_items'] = breadcrumb_items
+    app.jinja_env.globals['program_selection_limit'] = MAX_SELECTIONS
 
     @review.before_request
     def program_form_limit():
@@ -239,31 +271,22 @@ def register_application_routes(app, connect, login_required, check_csrf):
     @review.get('/officer/applications')
     @officer_required
     def officer_applications():
-        status_filter = request.args.get('status', '')
-        search = request.args.get('q', '').strip()
-        if len(search) > 100:
-            abort(400, description='Поисковый запрос не должен быть длиннее 100 символов.')
-        if status_filter and status_filter not in set(STATUS_LABELS) - {'Draft'}:
-            abort(400, description='Выберите статус из списка.')
-        try:
-            page = int(request.args.get('page', '1'))
-        except ValueError:
-            abort(400, description='Неверный номер страницы.')
-        if not 1 <= page <= 100000:
-            abort(400, description='Неверный номер страницы.')
+        queue_params = _officer_queue_params(request.args)
+        status_filter = queue_params.get('status', '')
+        search = queue_params.get('q', '')
+        page = queue_params.get('page', 1)
         where, params = "a.status <> 'Draft'", []
         if status_filter:
             where += ' AND a.status = %s'
             params.append(status_filter)
         if search:
-            where += ' AND ('
             if search.isascii() and search.isdigit() and len(search) <= 10:
-                where += 'a.id = %s OR '
+                where += ' AND a.id = %s'
                 params.append(int(search))
-            # Treat wildcard characters as literal characters in the search.
-            pattern = '%' + search.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%'
-            where += 'p.name ILIKE %s OR p.code ILIKE %s OR u.username ILIKE %s)'
-            params.extend((pattern, pattern, pattern))
+            else:
+                condition, search_params = _search_condition(('p.name', 'p.code', 'u.username'), search)
+                where += ' AND ' + condition
+                params.extend(search_params)
         with closing(connect()) as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
             cur.execute('''SELECT COUNT(*) AS total FROM applications a
                 JOIN users u ON u.id = a.user_id JOIN programs p ON p.id = a.program_id
@@ -279,13 +302,17 @@ def register_application_routes(app, connect, login_required, check_csrf):
                 ORDER BY a.submitted_at DESC NULLS LAST, a.id DESC LIMIT %s OFFSET %s''',
                 [*params, per_page, (page - 1) * per_page])
             applications = cur.fetchall()
+        queue_params.pop('page', None)
+        if page > 1:
+            queue_params['page'] = page
         return render_template('officer_applications.html', applications=applications,
             status_filter=status_filter, search=search, page=page, pages=pages,
-            total=total, active_nav='officer')
+            total=total, queue_params=queue_params, active_nav='officer')
 
     @review.get('/officer/applications/<int:application_id>')
     @officer_required
     def officer_application(application_id):
+        queue_params = _officer_queue_params(request.args)
         active_tab = request.args.get('tab', 'overview')
         if active_tab not in {'overview', 'history', 'documents'}:
             abort(404)
@@ -301,17 +328,19 @@ def register_application_routes(app, connect, login_required, check_csrf):
             events = cur.fetchall()
         return render_template('officer_application.html', application=application,
                                documents=documents, events=events, active_tab=active_tab,
-                               active_nav='officer')
+                               queue_params=queue_params, active_nav='officer')
 
     @review.post('/officer/applications/<int:application_id>/decision')
     @officer_required
     def decide_application(application_id):
         check_csrf()
+        queue_params = _officer_queue_params(request.form)
+        detail_url = url_for('review.officer_application', application_id=application_id, **queue_params)
         target_status = request.form.get('status', '').strip()
         note = request.form.get('note', '').strip()
         if len(note) > 500:
             flash('Комментарий должен быть не длиннее 500 символов.', 'error')
-            return redirect(url_for('review.officer_application', application_id=application_id))
+            return redirect(detail_url)
         with closing(connect()) as conn, conn, conn.cursor() as cur:
             cur.execute('SELECT status FROM applications WHERE id = %s FOR UPDATE', (application_id,))
             row = cur.fetchone()
@@ -320,10 +349,10 @@ def register_application_routes(app, connect, login_required, check_csrf):
             allowed = STATUS_TRANSITIONS.get(row[0], set())
             if target_status not in allowed:
                 flash('Этот переход статуса недоступен. Обновите страницу и проверьте заявку.', 'error')
-                return redirect(url_for('review.officer_application', application_id=application_id))
+                return redirect(detail_url)
             if target_status == 'Rejected' and not note:
                 flash('При отклонении укажите причину для абитуриента.', 'error')
-                return redirect(url_for('review.officer_application', application_id=application_id))
+                return redirect(detail_url)
             cur.execute('''UPDATE applications SET status = %s,
                 updated_at = CURRENT_TIMESTAMP AT TIME ZONE 'UTC' WHERE id = %s''',
                 (target_status, application_id))
@@ -331,7 +360,7 @@ def register_application_routes(app, connect, login_required, check_csrf):
                 (application_id, status, actor_id, note) VALUES (%s, %s, %s, %s)''',
                 (application_id, target_status, session['user_id'], note or None))
         flash('Статус заявки обновлён. Абитуриент увидит запись в истории.', 'success')
-        return redirect(url_for('review.officer_application', application_id=application_id))
+        return redirect(detail_url)
 
     @review.get('/officer/programs')
     @officer_required
@@ -348,9 +377,8 @@ def register_application_routes(app, connect, login_required, check_csrf):
         per_page = 4
         where, params = '', []
         if search:
-            pattern = '%' + search.replace('!', '!!').replace('%', '!%').replace('_', '!_') + '%'
-            where = " WHERE (name ILIKE %s ESCAPE '!' OR code ILIKE %s ESCAPE '!')"
-            params.extend((pattern, pattern))
+            condition, params = _search_condition(('name', 'code'), search)
+            where = ' WHERE ' + condition
         with closing(connect()) as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
             cur.execute('SELECT COUNT(*) AS total FROM programs' + where, params)
             total = cur.fetchone()['total']

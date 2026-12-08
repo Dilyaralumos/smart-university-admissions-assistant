@@ -2,6 +2,7 @@
 import re
 
 MULTI_FIELDS = ('directions', 'skills', 'career', 'disciplines')
+MAX_SELECTIONS = 5
 SINGLE_CHOICES = {
     'degree': ('Бакалавриат', 'Магистратура', 'Докторантура'),
     'duration': ('1 год', '1,5 года', '2 года', '3 года', '4 года', '5 лет', '6 лет'),

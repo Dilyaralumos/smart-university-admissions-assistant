@@ -145,6 +145,11 @@
 .program-choice:hover, .program-choice:has(input:checked) { background: #192e42; }
 .program-choice input { width: 18px; height: 18px; flex-shrink: 0; margin: 2px 0 0; accent-color: var(--gold); }
 .program-choice[hidden] { display: none; }
+.program-choice:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.live-search-message { min-height: 22px; margin: -8px 0 12px; }
+.live-search-message[data-error] { color: #ffc2cb; }
+[data-search-reset][hidden] { display: none; }
+[data-live-results][aria-busy="true"] { opacity: .55; }
 .program-choice-search:focus-visible, .program-choice input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 850px) {
   .officer-page-bar { gap: 16px; }
@@ -181,8 +186,8 @@
   .officer-primary-action { min-height: 52px; font-size: 15px; }
   .officer-tabs { gap: 4px; padding: 4px; }
   .officer-tabs a { font-size: 12px; padding: 10px 6px; flex-wrap: wrap; gap: 4px; }
-  .officer-queue-meta { align-items: flex-start; }
-  .officer-queue-pagination { justify-content: flex-end; }
+  .officer-queue-meta { align-items: flex-start; flex-wrap: wrap; }
+  .officer-queue-pagination { width: 100%; justify-content: space-between; }
   .admissions-table-wrap { border: 0; background: transparent; overflow: visible; }
   .admissions-table, .admissions-table tbody { display: block; }
   .admissions-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
@@ -195,5 +200,5 @@
   .admissions-table td[data-label="Программа"] { grid-column: 1 / -1; padding: 4px 0; }
   .admissions-table td[data-label="Статус"] { grid-column: 1; }
   .admissions-table td[data-label="Отправлена"] { grid-column: 2; text-align: right; font-size: 12px; }
-  .admissions-table td[data-label="Действие"] { grid-column: 1 / -1; text-align: right; padding-top: 4px; }
+  .admissions-table td[data-label="Действие"] { grid-column: 1 / -1; text-align: left; padding-top: 4px; }
 }

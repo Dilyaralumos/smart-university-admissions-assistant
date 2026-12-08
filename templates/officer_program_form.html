@@ -41,12 +41,12 @@
     <div class="field"><label for="program-description">Краткое описание *</label><textarea id="program-description" name="description" rows="4" maxlength="8000" required>{{ values.description }}</textarea></div>
     <section class="program-choice-section" aria-labelledby="extra-title">
       <h2 id="extra-title">Дополнительные сведения</h2>
-      <p class="admissions-note">Отметьте подходящие варианты. Можно выбрать несколько или оставить раздел пустым.</p>
+      <p class="admissions-note">В каждой группе можно выбрать до {{ program_selection_limit }} вариантов или оставить её пустой.</p>
       <div class="program-choice-grid">
         {% for field, label in [('directions', 'Направления'), ('skills', 'Навыки'), ('career', 'Карьерные возможности'), ('disciplines', 'Дисциплины')] %}
-        <fieldset class="program-choice-group" data-choice-group>
+        <fieldset class="program-choice-group" data-choice-group data-selection-limit="{{ program_selection_limit }}">
           <legend>{{ label }}</legend>
-          <p class="field-hint">Выбрано: <span data-selection-count>{{ values[field]|length }}</span></p>
+          <p class="field-hint" aria-live="polite" aria-atomic="true">Выбрано: <span data-selection-count>{{ values[field]|length }}</span> из {{ program_selection_limit }}. <span data-selection-hint></span></p>
           <label class="choice-search-label" for="filter-{{ field }}">Найти вариант</label>
           <input type="search" id="filter-{{ field }}" class="program-choice-search" data-choice-filter placeholder="Поиск по списку" autocomplete="off">
           <div class="program-choice-options">

@@ -5,19 +5,20 @@
 {% set can_decide = application.status in ['Submitted', 'Under Review'] %}
 <div class="admissions-shell officer-application">
   <div class="officer-breadcrumb">
+    <a class="text-link" href="{{ url_for('review.officer_applications', **queue_params) }}" data-back-to-queue>← К списку заявок</a>
     <span class="admissions-status status-{{ application.status|lower|replace(' ', '-') }}">{{ application_statuses.get(application.status, application.status) }}</span></div>
   <header class="officer-page-bar">
     <div><p class="admissions-kicker">ЗАЯВКА №{{ application.id }}</p><h1>{{ application.applicant_name }}</h1></div>
     {% if can_decide %}
       {% if active_tab == 'overview' %}<button class="button primary officer-primary-action" type="submit" form="decision-form">Сохранить решение →</button>
-      {% else %}<a class="button primary officer-primary-action" href="{{ url_for('review.officer_application', application_id=application.id) }}#decision-panel">Перейти к решению →</a>{% endif %}
+      {% else %}<a class="button primary officer-primary-action" href="{{ url_for('review.officer_application', application_id=application.id, **queue_params) }}#decision-panel">Перейти к решению →</a>{% endif %}
     {% endif %}
   </header>
   <p class="admissions-note officer-program-caption">{{ application.program_code }} · {{ application.program_name }}</p>
   <nav class="officer-tabs" aria-label="Разделы заявки">
-    <a href="{{ url_for('review.officer_application', application_id=application.id) }}" {% if active_tab == 'overview' %}aria-current="page"{% endif %}>Данные и решение</a>
-    <a href="{{ url_for('review.officer_application', application_id=application.id, tab='history') }}" {% if active_tab == 'history' %}aria-current="page"{% endif %}>История статусов <span>{{ events|length }}</span></a>
-    <a href="{{ url_for('review.officer_application', application_id=application.id, tab='documents') }}" {% if active_tab == 'documents' %}aria-current="page"{% endif %}>Документы <span>{{ documents|length }}</span></a>
+    <a href="{{ url_for('review.officer_application', application_id=application.id, **queue_params) }}" {% if active_tab == 'overview' %}aria-current="page"{% endif %}>Данные и решение</a>
+    <a href="{{ url_for('review.officer_application', application_id=application.id, tab='history', **queue_params) }}" {% if active_tab == 'history' %}aria-current="page"{% endif %}>История статусов <span>{{ events|length }}</span></a>
+    <a href="{{ url_for('review.officer_application', application_id=application.id, tab='documents', **queue_params) }}" {% if active_tab == 'documents' %}aria-current="page"{% endif %}>Документы <span>{{ documents|length }}</span></a>
   </nav>
 
   {% if active_tab == 'overview' %}
@@ -27,6 +28,7 @@
       <p class="admissions-note">{% if application.status == 'Submitted' %}Начните рассмотрение заявки. Абитуриент увидит обновление в своей истории.{% else %}Выберите итоговый статус. При отклонении обязательно укажите причину.{% endif %}</p>
       <form id="decision-form" method="post" action="{{ url_for('review.decide_application', application_id=application.id) }}" class="decision-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for key, value in queue_params.items() %}<input type="hidden" name="{{ 'status_filter' if key == 'status' else key }}" value="{{ value }}">{% endfor %}
         <div class="field">
           <label for="decision-status">Новый статус</label>
           <select id="decision-status" name="status" required>

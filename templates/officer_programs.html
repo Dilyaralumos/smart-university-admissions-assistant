@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% block title %}Каталог программ — SDU Guide{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='applications.css') }}"><script src="{{ url_for('static', filename='live_search.js') }}" defer></script>{% endblock %}
 {% block content %}
 <div class="admissions-shell">
   <div class="admissions-heading">
     <div><p class="admissions-kicker">ПРИЁМНАЯ КОМИССИЯ</p><h1>Управление программами</h1><p>Добавляйте и редактируйте каталог. Архивирование скрывает программу, сохраняя историю заявок.</p></div>
     <a class="button primary" href="{{ url_for('review.officer_program_create') }}">Добавить программу →</a>
   </div>
-  <form class="admissions-filter officer-search programs-search" role="search" aria-label="Поиск программ" method="get" action="{{ url_for('review.officer_programs') }}">
+  <form data-live-search class="admissions-filter officer-search programs-search" role="search" aria-label="Поиск программ" method="get" action="{{ url_for('review.officer_programs') }}">
     <div class="field officer-search-query">
       <label for="program-search">Название или код программы</label>
       <input id="program-search" type="search" name="q" value="{{ search }}"
@@ -15,9 +15,11 @@
     </div>
     <div class="officer-search-actions">
       <button class="button primary" type="submit">Найти</button>
-      {% if search %}<a class="button secondary" href="{{ url_for('review.officer_programs') }}">Сбросить</a>{% endif %}
+      <a data-search-reset {% if not search %}hidden{% endif %} class="button secondary" href="{{ url_for('review.officer_programs') }}">Сбросить</a>
     </div>
   </form>
+  <p class="admissions-note live-search-message" data-search-message role="status" aria-live="polite">Результаты обновляются при вводе.</p>
+  <div data-live-results aria-busy="false" data-results-url="{{ url_for('review.officer_programs', q=search, page=page) }}" data-results-total="{{ total }}">
   <p class="admissions-note">{% if search %}Найдено{% else %}Всего записей{% endif %}: {{ total }} · Страница {{ page }} из {{ pages }}</p>
   {% if pages > 1 %}<nav class="admissions-pagination" aria-label="Страницы программ">
     {% if page > 1 %}<a class="button secondary" href="{{ url_for('review.officer_programs', q=search, page=page - 1) }}">← Назад</a>{% else %}<span></span>{% endif %}
@@ -63,5 +65,6 @@
     {% if page < pages %}<a class="button secondary" href="{{ url_for('review.officer_programs', q=search, page=page + 1) }}">Дальше →</a>{% endif %}
   </nav>
   {% endif %}
+  </div>
 </div>
 {% endblock %}

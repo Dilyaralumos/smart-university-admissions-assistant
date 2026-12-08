@@ -24,10 +24,11 @@ def breadcrumb_items(context):
             program = context.get('program') or {}
             add('Редактирование · ' + str(program.get('code', 'программа')))
     elif endpoint in {'review.officer_applications', 'review.officer_application', 'review.decide_application'}:
-        add('Заявки абитуриентов', 'review.officer_applications')
+        queue_params = context.get('queue_params') or {}
+        add('Заявки абитуриентов', 'review.officer_applications', **queue_params)
         application = context.get('application')
         if application:
-            add(f'Заявка №{application["id"]}', 'review.officer_application', application_id=application['id'])
+            add(f'Заявка №{application["id"]}', 'review.officer_application', application_id=application['id'], **queue_params)
             tab = context.get('active_tab')
             if tab in {'history', 'documents'}:
                 add('История статусов' if tab == 'history' else 'Документы')
